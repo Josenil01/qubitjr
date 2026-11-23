@@ -1,8 +1,8 @@
 {
-    "name": "ScratchJr",
-    "productName": "ScratchJr",
+    "name": "qubitjr",
+    "productName": "QubitJr",
     "version": "1.3.2",
-    "description": "ScratchJr Web Edition",
+    "description": "QubitJr — web-based creative programming environment for young children, built on top of the open-source ScratchJr engine",
     "scripts": {
         "start": "npm run dev",
         "dev": "concurrently \"npm run backend\" \"npm run frontend:vite\"",
@@ -18,9 +18,9 @@
         "test": "vitest run"
     },
     "keywords": [],
-    "author": "ScratchJr - Open Source Community Port",
-    "license": "MIT",
-    "app-copyright": "Copyright (c) 2016, MIT",
+    "author": "QubitJr Team",
+    "license": "BSD-3-Clause",
+    "app-copyright": "Portions Copyright (c) 2016, Massachusetts Institute of Technology (original ScratchJr engine, see LICENSE). Portions Copyright (c) 2026, QubitJr.",
     "eslintConfig": {
         "extends": "eslint-config-airbnb",
         "parserOptions": {

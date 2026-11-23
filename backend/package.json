@@ -1,15 +1,15 @@
 {
-  "name": "scratchjr-backend",
+  "name": "qubitjr-backend",
   "version": "1.0.0",
-  "description": "Backend para ScratchJr Web Edition",
+  "description": "Backend para o QubitJr Web Edition",
   "main": "src/index.js",
   "scripts": {
     "start": "node src/index.js",
     "dev": "nodemon src/index.js",
     "test": "jest"
   },
-  "author": "ScratchJr Web Team",
-  "license": "MIT",
+  "author": "QubitJr Web Team",
+  "license": "BSD-3-Clause",
   "dependencies": {
     "@anthropic-ai/sdk": "^0.127.0",
     "@supabase/supabase-js": "^2.39.8",

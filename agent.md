@@ -376,7 +376,7 @@ Never introduce new globals. Always use module imports.
 - Backend: Use Express middleware pattern. Throw errors with `.status` property. Use `next(err)` or the global error handler in `api/index.js`.
 - Backend: Multi-tenant checks (`OWNER_TABLES`) must verify `req.userId` before mutations.
 - Frontend: `WebInterface` uses try/catch with `console.error`. Original codebase uses callback patterns with `null` returns on failure.
-- Database mutations: The backend enforces daily project creation limits (1 per user per UTC day) — returns `DAILY_LIMIT_EXCEEDED` with HTTP 429.
+- Database mutations: The backend enforces daily project creation limits — **100 per user per UTC day** (`backend/src/routes/db.js:179-212`; raised from 1 to 100 on 2026-11-14 at the user's request, explicitly marked permanent in the code comment, not temporary). Teacher/admin accounts and projects with `assignment_id` set are exempt. Returns `DAILY_LIMIT_EXCEEDED` with HTTP 429.
 
 ### Code Style (Enforced by ESLint)
 
@@ -510,6 +510,19 @@ The Supabase schema is defined in `backend/supabase-setup.sql`. Tables:
 | `media` | id, project_id (FK), name, type, data (BYTEA) | Media associated with projects |
 | `app_users` | user_id (PK), role, turma_id, first_seen_at, last_seen_at | Persisted role (`professor`/`admin`/NULL=aluno) and first/last-seen timestamps per user — added in `backend/migrations/20261118_analytics.sql`, fed by `trackUserSeen()` on every authenticated request. No data before 2026-11-18. |
 | `usage_events` | id, project_id (FK), owner, delta_seconds, created_at | One row per accepted editing heartbeat (see `increment_project_time`). Added in the same migration; feeds `GET /api/public/analytics/usage-time`. |
+| `assignments` | id, turma_id, project_name, requirements (JSONB), active, template_id, generated_by_ai, is_official, created_at | Missions: a teacher's example project becomes a mission; `template_id` self-references a shared template row across classrooms (`backend/src/services/assignmentResolver.js`). See `backend/src/routes/assignments.js`. |
+| `live_sessions` | id, teacher_id, student_id, turma_id, project_id, device_id, channel_token, started_at, ended_at, end_reason | Real-time teacher observation sessions (50min cap, `SESSION_DURATION_MS` in `backend/src/routes/teacher.js`), surfaced to the frontend via `src/app/src/editor/LiveWatch.js` / `LiveMirror.js`. |
+| `hint_events` | id, student_id, assignment_id, turma_id, hint_id, event_type | Logs when an AI-generated, teacher-approved hint was shown/dismissed to a student (`src/app/src/editor/ui/HintEngine.js`, `AssignmentBadge.js`). |
+
+### Missions, AI content generation, and live observation (undocumented system — added after initial architecture)
+
+Not covered elsewhere in this file. See `backend/src/routes/{assignments,teacher,share}.js`, `backend/src/services/{hintsGeneration,activityGeneration,activityProjectBuilder,llmProvider,assignmentScoring,credits}.js`, `shared/{assignmentScoring,detailedManifest}.mjs`, and `src/app/src/editor/{LiveWatch,LiveMirror}.js` / `src/app/src/editor/ui/{HintEngine,AssignmentBadge,GalleryRestriction}.js` for implementation. A sales-facing fact sheet with full citations lives in [DOSSIE_FATOS_VENDA_QUBITJR.md](DOSSIE_FATOS_VENDA_QUBITJR.md) — consult it for what is/isn't actually confirmed in this system before describing it to anyone outside engineering. Key points for engineering purposes:
+
+- Teachers build an example project and publish it as a classroom mission (`assignments` table); students' progress is compared structurally against it (`assignmentScoring.mjs`), not pedagogically graded.
+- Two LLM integrations exist, both provider-selectable via `ACTIVITY_GENERATION_PROVIDER` in `llmProvider.js` (DeepSeek default, Anthropic optional): hint generation (teacher-only trigger, always drafts for teacher approval before a student ever sees them) and theme-to-activity generation (HelloYotta-triggered, server-to-server). Student free-text never reaches either prompt.
+- `GalleryRestriction.js` restricts the sprite/background library to what the teacher's example project uses until the mission is completed.
+- Teacher-side live observation (`LiveWatch.js` + `routes/teacher.js`) streams stage state (not pixels/video) over Supabase Realtime every 200ms, with a 50-minute session cap and a control-handoff protocol; `GET /api/public/projects/:projectId/captures` (`backend/src/routes/publicProjectCaptures.js`) is the separate, fully public endpoint that returns signed (600s) image URLs of a project's scenes/actors/scripts for external consumption — not the same thing as live observation.
+- There is no Stripe/billing in this repo: the teacher AI-credit balance/pricing is fully delegated to HelloYotta (`services/credits.js` is a read cache + audit log only).
 
 Multi-tenant tables (require `owner` for all operations): `projects`, `usershapes`, `userbkgs`.
 

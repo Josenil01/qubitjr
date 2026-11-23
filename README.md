@@ -135,6 +135,17 @@ Special thanks to the libraries this project builds on:
 - **Supabase** — database, storage, and realtime infrastructure
 - **Vercel** — hosting and deployment
 
+## License
+
+BSD-3-Clause. The original ScratchJr engine this project ports and extends is
+licensed under the BSD-3-Clause terms in [LICENSE](LICENSE), which must be
+retained as-is in any redistribution of that code (see its clause 1). The
+QubitJr brand, the Qubit Jr character library, and the classroom/HelloYotta
+integration code added on top of the original engine are separate
+contributions by the QubitJr project — see the `LICENSE` preamble and
+`package.json`'s `app-copyright` field for that boundary. This is a plain
+description for contributors, not legal advice.
+
 ## Disclaimers
 
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
