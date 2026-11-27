@@ -560,5 +560,12 @@
     "BACKGROUND_HY-Cenario-EstacaoEspacial.svg": "Estação espacial por dentro",
     "BACKGROUND_HY-Cenario-IlhaPirata.svg": "Ilha dos piratas",
     "BACKGROUND_HY-Cenario-CasteloInterior.svg": "Castelo por dentro",
-    "BACKGROUND_HY-Cenario-PracaVila.svg": "Praça de uma vila brasileira"
+    "BACKGROUND_HY-Cenario-PracaVila.svg": "Praça de uma vila brasileira",
+    "BACKGROUND_HY-Cenario-EstacaoTrem.svg": "Estação de trem",
+    "CHARACTER_HY-Trem.svg": "Locomotiva",
+    "CHARACTER_HY-VagaoTrem.svg": "Vagão de passageiros",
+    "CHARACTER_HY-Trilhos.svg": "Trilhos de trem",
+    "CHARACTER_HY-MalaViagem.svg": "Mala de viagem",
+    "CHARACTER_HY-BilheteTrem.svg": "Bilhete de trem",
+    "CHARACTER_HY-RelogioEstacao.svg": "Relógio de estação"
 }

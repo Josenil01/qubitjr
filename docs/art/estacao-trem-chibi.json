@@ -1,0 +1,158 @@
+{
+  "tool": "image_gen built-in",
+  "assets": [
+    {
+      "id": "HY-Cenario-EstacaoTrem",
+      "name": "Estação de trem",
+      "en": "Train station",
+      "background": true,
+      "category": "01 Cidade",
+      "prompt": "Use case: illustration-story. Chibi children's ScratchJr game asset. Match established style: clean warm dark-brown outlines, rounded toy-like shapes, gentle soft shading, small restrained highlights, cheerful harmonious colors, polished 2D illustration. No faces, no characters, no watermark, no logo, no words. Full-bleed opaque 4:3 landscape game BACKGROUND: small welcoming village train station, cream and muted teal building across rear with terracotta tiled canopy, ticket window and plain round wall clock, benches at side edges, distant trees and blue sky. Broad clear platform center and foreground for movable characters. A single horizontal track near bottom edge seen from platform, runs perfectly left-to-right. Straight-on side view of platform and station, no diagonal vanishing tracks. NO trains or luggage baked into background. Keep key scenery inside safe margins. Style reference attached is rendering only, do not replicate village square.",
+      "width": 480,
+      "height": 360,
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "masterSha256": "2045f4daeff5a92e97db6b05f60a69e01229693e4c036b9e68551adc3db327a1",
+      "pngSha256": "437a07f1ac2336593d70353ba22d2b9c2aeee2a250dfce7ac326d2ee9f980ef8",
+      "svgSha256": "4695507a6a6eeab169d218f1ad6ca57409b1d45787f1f6c7ccef550b9fe91822"
+    },
+    {
+      "id": "HY-Trem",
+      "name": "Locomotiva",
+      "en": "Locomotive",
+      "category": "24 Transportes",
+      "prompt": "Use case: illustration-story. Chibi children's ScratchJr game asset. Match established style: clean warm dark-brown outlines, rounded toy-like shapes, gentle soft shading, small restrained highlights, cheerful harmonious colors, polished 2D illustration. No faces, no characters, no watermark, no logo, no words. One isolated red-and-cream small steam locomotive with navy trim, strict SIDE PROFILE, facing RIGHT. Boiler at right, cabin at left, exactly three visible circular wheels in one horizontal row, clean mechanically plausible silhouette, short chimney with NO smoke, small coupling at left rear for separate passenger wagon. No wagon attached. True transparent background, no floor, no shadow outside silhouette. Entire object inside image with generous transparent margins.",
+      "width": 360,
+      "height": 240,
+      "sourceSize": [
+        1536,
+        1024
+      ],
+      "masterSha256": "8348e661d8c329748aaccf3bbc261efe912c56d41585d1dc212c6600ccb7bcf5",
+      "pngSha256": "4ead796ff3cabc4f2d5d4e7fceaf4f80f8ddc3e3e3852de4da3665a5bd6a25b7",
+      "svgSha256": "4b4bb834a87095ef41d7e7b00cf34364ebbb522d2e02975979f931c2bf8f970d"
+    },
+    {
+      "id": "HY-VagaoTrem",
+      "name": "Vagão de passageiros",
+      "en": "Passenger carriage",
+      "category": "24 Transportes",
+      "prompt": "Use case: illustration-story. Chibi children's ScratchJr game asset. Match established style: clean warm dark-brown outlines, rounded toy-like shapes, gentle soft shading, small restrained highlights, cheerful harmonious colors, polished 2D illustration. No faces, no characters, no watermark, no logo, no words. One isolated cream-and-red railway passenger carriage with navy roof and trim. Strict SIDE PROFILE, aligned horizontally, two visible wheel assemblies at bottom, three clear blue rectangular windows, small rear door, short coupling on BOTH left and right sides. Compatible toy-like proportions with small steam locomotive. No engine, no people, no tracks. True transparent background, no floor, no external shadow, generous margins.",
+      "width": 300,
+      "height": 220,
+      "sourceSize": [
+        1536,
+        1024
+      ],
+      "masterSha256": "f3d45ebbb1037c32b463f5e4e0dad32092e53949d5ba9624cf746a550b53c636",
+      "pngSha256": "548f589849143315df720826163e4a32136480fb76adb2ed74e5872bb823df43",
+      "svgSha256": "284e5f923df49f1c44724835f817e8e3d0872afe14e77af59ff6dbce63df239b"
+    },
+    {
+      "id": "HY-Trilhos",
+      "name": "Trilhos de trem",
+      "en": "Railway track",
+      "category": "24 Transportes",
+      "prompt": "Use case: illustration-story. Chibi children's ScratchJr game asset. Match established style: clean warm dark-brown outlines, rounded toy-like shapes, gentle soft shading, small restrained highlights, cheerful harmonious colors, polished 2D illustration. No faces, no characters, no watermark, no logo, no words. One isolated horizontal straight section of railway track, two parallel dark gray steel rails separated by evenly spaced brown wooden sleepers. Shallow elevated side view: both rails visible and parallel left-to-right, never converging or curving. Wide low composition, simple easily readable 2D sprite. No gravel or ground, no train. True transparent background, generous transparent margins.",
+      "width": 480,
+      "height": 100,
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "masterSha256": "40fdd3d0b43127cd22f07390892beee74d969953eda9685f8580d537f3753226",
+      "pngSha256": "41d8dfbb0a9d547ef07479981f9bbf80d382ba2144e23c36851056801877448f",
+      "svgSha256": "d39b0a3d3d867827c65aa96a349ca23ecbcbd52163152fdff32c91070edc8a6d"
+    },
+    {
+      "id": "HY-MalaViagem",
+      "name": "Mala de viagem",
+      "en": "Suitcase",
+      "category": "23 Objetos",
+      "prompt": "Use case: illustration-story. Chibi children's ScratchJr game asset. Match established style: clean warm dark-brown outlines, rounded toy-like shapes, gentle soft shading, small restrained highlights, cheerful harmonious colors, polished 2D illustration. No faces, no characters, no watermark, no logo, no words. One isolated rounded vintage teal travel suitcase, front view slightly three-quarter, brown leather handle and two brown straps, brass clasps, ONE tiny blank cream luggage tag. No stickers or writing. True transparent background, no floor or shadow outside object. Full object, generous margins.",
+      "width": 180,
+      "height": 200,
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "masterSha256": "8765d665bef23b8906e19663fb378ccc1079aaed8eadb4fea216fa85234dbc27",
+      "pngSha256": "91b76e363f9b7bc9f00249ac3c1f1449f752cfa33f5c59eb08f392175d016290",
+      "svgSha256": "a9f44370ddaa86db4fa7052d8514af3282bd8f30dcd2104058f5fec3627e229f"
+    },
+    {
+      "id": "HY-BilheteTrem",
+      "name": "Bilhete de trem",
+      "en": "Train ticket",
+      "category": "23 Objetos",
+      "prompt": "Use case: illustration-story. Chibi children's ScratchJr game asset. Match established style: clean warm dark-brown outlines, rounded toy-like shapes, gentle soft shading, small restrained highlights, cheerful harmonious colors, polished 2D illustration. No faces, no characters, no watermark, no logo, no words. One isolated cream-and-peach paper train ticket, horizontal rectangle with gently rounded corners and small semicircular notches at sides, SIMPLE tiny navy locomotive pictogram at left, two decorative short strokes and perforation at right. No words, letters or numbers. Front view, slight playful tilt. True transparent background, no floor, no external shadow, generous margins.",
+      "width": 180,
+      "height": 100,
+      "sourceSize": [
+        1536,
+        1024
+      ],
+      "masterSha256": "cc2d1015a61d50741c5362baf9c27d1666e23fb45b52417e505fb431b05f987c",
+      "pngSha256": "598a7ebe0c27f822acb9a08c45db60c028e5712762a9a2df5e363d602dc4c54a",
+      "svgSha256": "e9c8572fdbfd566c4370946709595b73fa7f26cccd7127b1544e65d138a1a9fe"
+    },
+    {
+      "id": "HY-RelogioEstacao",
+      "name": "Relógio de estação",
+      "en": "Station clock",
+      "category": "23 Objetos",
+      "prompt": "Use case: illustration-story. Chibi children's ScratchJr game asset. Match established style: clean warm dark-brown outlines, rounded toy-like shapes, gentle soft shading, small restrained highlights, cheerful harmonious colors, polished 2D illustration. No faces, no characters, no watermark, no logo, no words. One isolated round railway station wall clock, brass round rim, cream face, twelve simple dark tick marks evenly spaced, exactly TWO navy hands meeting at central pin showing 10:10, small top mounting loop. No digits, no face or limbs. Front view, symmetry, true transparent background, no floor, no external shadow, full object with generous margins.",
+      "width": 180,
+      "height": 180,
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "masterSha256": "c72020eeb643b7608d60d5200c9f39f5069924ff99494994a915a1c946de0001",
+      "pngSha256": "95154f15d7fcb22f133477b7f91ade40f8a2df5bf8860538101364ff0f9d07e2",
+      "svgSha256": "fc6c119bc512f68833523b4f0650bc0a1b39fb7b268c69f5a55307857249ce44"
+    }
+  ],
+  "validation": {
+    "editorIntegration": [
+      {
+        "id": "HY-Cenario-EstacaoTrem",
+        "name": "Estação de trem",
+        "maskIoU": 1
+      },
+      {
+        "id": "HY-Trem",
+        "name": "Locomotiva",
+        "maskIoU": 1
+      },
+      {
+        "id": "HY-VagaoTrem",
+        "name": "Vagão de passageiros",
+        "maskIoU": 1
+      },
+      {
+        "id": "HY-Trilhos",
+        "name": "Trilhos de trem",
+        "maskIoU": 1
+      },
+      {
+        "id": "HY-MalaViagem",
+        "name": "Mala de viagem",
+        "maskIoU": 1
+      },
+      {
+        "id": "HY-BilheteTrem",
+        "name": "Bilhete de trem",
+        "maskIoU": 1
+      },
+      {
+        "id": "HY-RelogioEstacao",
+        "name": "Relógio de estação",
+        "maskIoU": 1
+      }
+    ],
+    "localizationTestsPassed": 2
+  }
+}

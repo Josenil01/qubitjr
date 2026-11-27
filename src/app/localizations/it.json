@@ -423,5 +423,12 @@
     "BACKGROUND_HY-Cenario-EstacaoEspacial.svg": "Space station interior",
     "BACKGROUND_HY-Cenario-IlhaPirata.svg": "Pirate island",
     "BACKGROUND_HY-Cenario-CasteloInterior.svg": "Castle interior",
-    "BACKGROUND_HY-Cenario-PracaVila.svg": "Brazilian village square"
+    "BACKGROUND_HY-Cenario-PracaVila.svg": "Brazilian village square",
+    "BACKGROUND_HY-Cenario-EstacaoTrem.svg": "Train station",
+    "CHARACTER_HY-Trem.svg": "Locomotive",
+    "CHARACTER_HY-VagaoTrem.svg": "Passenger carriage",
+    "CHARACTER_HY-Trilhos.svg": "Railway track",
+    "CHARACTER_HY-MalaViagem.svg": "Suitcase",
+    "CHARACTER_HY-BilheteTrem.svg": "Train ticket",
+    "CHARACTER_HY-RelogioEstacao.svg": "Station clock"
 }
