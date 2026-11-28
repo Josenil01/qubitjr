@@ -454,7 +454,9 @@ export default class Palette {
             newb.lift();
             dx += betweenblocks;
         }
-        if ((list.length < 6) && Record.available && newb) {
+        // Botão de gravar som oculto (desativado de propósito). Para reativar, troque false por true.
+        var showRecordSlot = false;
+        if (showRecordSlot && (list.length < 6) && Record.available && newb) {
             Palette.drawRecordSound(newb.div.offsetWidth, newb.div.offsetHeight, dx);
         }
     }

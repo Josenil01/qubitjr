@@ -89,7 +89,9 @@ const isLocal = window.location.hostname === 'localhost' || window.location.host
 const API_BASE_URL = window.API_URL || (isLocal ? 'http://localhost:5000/api' : (window.location.origin + '/api'));
 
 const IDLE_LABEL = '📋 Cadastrar aula';
-const ADMIN_EDIT_IDLE_LABEL = '💾 Salvar missão (admin)';
+// O clique faz PUT /assignments/:id/project: atualiza a MESMA missão (mesmo id,
+// mesmo projeto-molde), nunca cria uma nova - por isso "Atualizar", não "Salvar".
+const ADMIN_EDIT_IDLE_LABEL = '🔄 Atualizar missão (admin)';
 
 let barEl = null;
 let editHintsBtnEl = null;
@@ -368,8 +370,8 @@ export default class AssignmentAuthorBar {
                 return;
             }
             barEl.disabled = false;
-            barEl.textContent = '✅ Salvo!';
-            Alert.open(frame, barEl, 'Missão salva!', '#01bebc');
+            barEl.textContent = '✅ Atualizada!';
+            Alert.open(frame, barEl, 'Missão atualizada!', '#01bebc');
             window.setTimeout(function () {
                 Alert.close();
                 // Sem returnUrl/canReturn neste fluxo - admin não vem de um
