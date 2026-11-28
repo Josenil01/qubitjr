@@ -928,29 +928,332 @@
       "pngSha256": "4350a6ec1414ee180669922a44b14d85cae841e51aaf57d94b0bed56c8ee9dfa",
       "svgSha256": "76868d846ef10cdfe3f209484d0b86b37dedb276c3feb99d15a759da7dfe22a6",
       "exportMaskIoU": 1
+    },
+    {
+      "id": "HY-ConeSinalizacao",
+      "name": "Cone de sinalização",
+      "en": "Traffic cone",
+      "group": "Bombeiros",
+      "category": "23 Objetos",
+      "human": false,
+      "width": 220,
+      "height": 220,
+      "scale": 0.4,
+      "prompt": "Use case: illustration-story. Production art for a children's chibi ScratchJr game. Match style reference: clean warm dark-brown outlines, rounded toy-like forms, harmonious pastel colors, soft shading, restrained highlights, polished 2D storybook illustration. No writing, watermark, logo, border, or brand. One orange traffic cone with two cream reflective stripes and a wide stable square rubber base, mild three-quarter view. Single isolated game sprite on genuinely transparent background. Whole silhouette visible with generous clear margins. No floor, external drop shadow, surrounding scenery or extra objects. No faces on inanimate objects. Reference is style only; do not copy its subject.",
+      "sourceSize": [
+        1312,
+        1199
+      ],
+      "masterSha256": "3fd1170a60bf25f72a5737877897822181df128729326d04e44861b0bce484d8",
+      "pngSha256": "a453c98b6be2a537d56d2ff9863327a7740b16e35a509377489e2887971d1413",
+      "svgSha256": "6bdc64b7efa949afbd4de4b7aa4a47e9687051fdf720b9e8b3f79f4f49f5db34",
+      "exportMaskIoU": 1
+    },
+    {
+      "id": "HY-Cenario-MuseuDinossauros",
+      "name": "Museu de dinossauros",
+      "en": "Dinosaur museum",
+      "background": true,
+      "group": "MuseuDinossauros",
+      "category": "02 Ambientes internos",
+      "width": 480,
+      "height": 360,
+      "prompt": "Use case: illustration-story. Production art for a children's chibi ScratchJr game. Match style reference: clean warm dark-brown outlines, rounded toy-like forms, harmonious pastel colors, soft shading, restrained highlights, polished 2D storybook illustration. No writing, watermark, logo, border, or brand. Full bleed opaque 4:3 landscape game background. Warm children's natural history museum interior, high arched windows, cream stone walls, small fossil displays along back wall and edges, empty low display plinth at side. No large skeleton baked into background; leave central and lower floor clear for separate exhibits and characters. No written signage. Coherent straight-on or mild three-quarter stage perspective, no isometric board. Important elements inside safe margins. No faces on scenery. Reference is rendering style ONLY; do not repeat reference's objects.",
+      "scale": 1,
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "masterSha256": "37142ce9abee4abe8ba0bc4b804bf573c7cc11a18a93b5bab7e27cc17917b212",
+      "pngSha256": "c1512c4a4deed09a56b5965483ac18da09cffa985bc6739600ce7f0fb32d3011",
+      "svgSha256": "4ad4d83ce9b2f8d40f9f3dd74909bd68385b39794630fa8adda857eddf4609e2",
+      "exportMaskIoU": 1
+    },
+    {
+      "id": "HY-EsqueletoDinossauro",
+      "name": "Esqueleto de dinossauro",
+      "en": "Dinosaur skeleton",
+      "group": "MuseuDinossauros",
+      "category": "14 Fantasia e dinossauros",
+      "human": false,
+      "width": 360,
+      "height": 240,
+      "scale": 0.55,
+      "prompt": "Use case: illustration-story. Production art for a children's chibi ScratchJr game. Match style reference: clean warm dark-brown outlines, rounded toy-like forms, harmonious pastel colors, soft shading, restrained highlights, polished 2D storybook illustration. No writing, watermark, logo, border, or brand. One friendly educational stylized small dinosaur skeleton exhibit, side view facing right, coherent horizontal spine, skull at right, tail extending left, two hind legs supporting hips, two much smaller forelimbs, ribs attached below spine. Ivory bones with warm brown outlines. No extra limbs, no plinth, no skin, no scary styling. Single isolated game sprite on genuinely transparent background. Whole silhouette visible with generous clear margins. No floor, external drop shadow, surrounding scenery or extra objects. No faces on inanimate objects. Reference is style only; do not copy its subject.",
+      "sourceSize": [
+        1536,
+        1024
+      ],
+      "masterSha256": "56d0f95356ecc1ae4f173b09d30c2a270bec8e71b1a2cc056ed22e0a7e09be10",
+      "pngSha256": "88689cd06f6ba9e7492771d0b41cdbf4b7d175aeb9ce57685548acdbdc33dfc1",
+      "svgSha256": "fa393753bdf246e48e9925dc05fee475db19211d2f6abf15871365c81f7dda54",
+      "exportMaskIoU": 1
+    },
+    {
+      "id": "HY-MochilaTrilha",
+      "name": "Mochila de trilha",
+      "en": "Hiking backpack",
+      "group": "Acampamento",
+      "category": "23 Objetos",
+      "human": false,
+      "width": 220,
+      "height": 220,
+      "scale": 0.4,
+      "prompt": "Use case: illustration-story. Production art for a children's chibi ScratchJr game. Match style reference: clean warm dark-brown outlines, rounded toy-like forms, harmonious pastel colors, soft shading, restrained highlights, polished 2D storybook illustration. No writing, watermark, logo, border, or brand. One orange-and-teal hiking backpack, rounded main bag, front pocket, carry loop, two visible side straps, no attached loose items, three-quarter front view. Single isolated game sprite on genuinely transparent background. Whole silhouette visible with generous clear margins. No floor, external drop shadow, surrounding scenery or extra objects. No faces on inanimate objects. Reference is style only; do not copy its subject.",
+      "sourceSize": [
+        1263,
+        1246
+      ],
+      "masterSha256": "b4b183ce7080aa48a8506d9b2663065fd8d84860c754d256770ec43a9bdb771d",
+      "pngSha256": "ba79a2fd6f6f525f3fd492d67552ad7e237269f304258f60491ae0b0071eae24",
+      "svgSha256": "553670f691081b92a99c0d115a56a098e80455ee06c84dcd85373cfb254427f1",
+      "exportMaskIoU": 1
+    },
+    {
+      "id": "HY-LanternaTrilha",
+      "name": "Lanterna",
+      "en": "Flashlight",
+      "group": "Acampamento",
+      "category": "23 Objetos",
+      "human": false,
+      "width": 220,
+      "height": 220,
+      "scale": 0.4,
+      "prompt": "Use case: illustration-story. Production art for a children's chibi ScratchJr game. Match style reference: clean warm dark-brown outlines, rounded toy-like forms, harmonious pastel colors, soft shading, restrained highlights, polished 2D storybook illustration. No writing, watermark, logo, border, or brand. One navy handheld flashlight with yellow rim and pale lens, three-quarter side view pointing right, no emitted light beam. Single isolated game sprite on genuinely transparent background. Whole silhouette visible with generous clear margins. No floor, external drop shadow, surrounding scenery or extra objects. No faces on inanimate objects. Reference is style only; do not copy its subject.",
+      "sourceSize": [
+        1312,
+        1199
+      ],
+      "masterSha256": "f28b1f087be574ebd5c80311d911c9c49f288649ed374e84d32462b550cc94b4",
+      "pngSha256": "9ddbaf305f5644e6e362a1eb8eb6b3b2635c61bd895aa5177ce865f35a379467",
+      "svgSha256": "9b058cbe306326b937bb0ac0c2bc0aa8a422f245ecabe40b3b7c0a36b1fb28ce",
+      "exportMaskIoU": 1
+    },
+    {
+      "id": "HY-Bussola",
+      "name": "Bússola",
+      "en": "Compass",
+      "group": "Acampamento",
+      "category": "23 Objetos",
+      "human": false,
+      "width": 220,
+      "height": 220,
+      "scale": 0.4,
+      "prompt": "Use case: illustration-story. Production art for a children's chibi ScratchJr game. Match style reference: clean warm dark-brown outlines, rounded toy-like forms, harmonious pastel colors, soft shading, restrained highlights, polished 2D storybook illustration. No writing, watermark, logo, border, or brand. One brass round compass with cream dial and red/navy needle, four plain direction tick marks, no letters or digits, clear top view. Single isolated game sprite on genuinely transparent background. Whole silhouette visible with generous clear margins. No floor, external drop shadow, surrounding scenery or extra objects. No faces on inanimate objects. Reference is style only; do not copy its subject.",
+      "sourceSize": [
+        1261,
+        1247
+      ],
+      "masterSha256": "60512bac9f7ad317c7d997c5d660065f96c9ba497620e0e551cd7fadca521158",
+      "pngSha256": "04132c15bb374cb76ada827d67529de91e250d303646366081bb1b35acd915f4",
+      "svgSha256": "4842e82e746862529a67b806258206508124d7646f54cf9863e10cdb70a6f3f5",
+      "exportMaskIoU": 1
+    },
+    {
+      "id": "HY-CaixaRegistradora",
+      "name": "Caixa registradora",
+      "en": "Cash register",
+      "group": "Padaria",
+      "category": "23 Objetos",
+      "human": false,
+      "width": 220,
+      "height": 220,
+      "scale": 0.4,
+      "prompt": "Use case: illustration-story. Production art for a children's chibi ScratchJr game. Match style reference: clean warm dark-brown outlines, rounded toy-like forms, harmonious pastel colors, soft shading, restrained highlights, polished 2D storybook illustration. No writing, watermark, logo, border, or brand. One vintage mint cash register, cream blank display, simple round keys and closed drawer, no numbers, no writing, no money loose around. Single isolated game sprite on genuinely transparent background. Whole silhouette visible with generous clear margins. No floor, external drop shadow, surrounding scenery or extra objects. No faces on inanimate objects. Reference is style only; do not copy its subject.",
+      "sourceSize": [
+        1536,
+        1024
+      ],
+      "masterSha256": "29a967eb5e2e56c2a6605c4e5100718b4d2701f5555c84163dbc723e0ae6f174",
+      "pngSha256": "a6bdac10e94129f694b223da3d1c189263ccb627e09224542b6f136d7ba91d60",
+      "svgSha256": "8b17ac633f940182d59ee061672bed01f1d3924bab955f4bf39d7d947e726418",
+      "exportMaskIoU": 1
+    },
+    {
+      "id": "HY-RoboMaker",
+      "name": "Robô",
+      "en": "Robot",
+      "group": "EspacoMaker",
+      "category": "14 Fantasia e dinossauros",
+      "human": false,
+      "width": 220,
+      "height": 220,
+      "scale": 0.4,
+      "prompt": "Use case: illustration-story. Production art for a children's chibi ScratchJr game. Match style reference: clean warm dark-brown outlines, rounded toy-like forms, harmonious pastel colors, soft shading, restrained highlights, polished 2D storybook illustration. No writing, watermark, logo, border, or brand. One friendly small toy robot, rounded mint body, navy joints, one head with exactly two simple circular eyes and small smile, two attached arms with mitten hands and two legs with feet, simple cream belly panel. No antennas with stars, no eyelashes, coherent mechanical anatomy. Single isolated game sprite on genuinely transparent background. Whole silhouette visible with generous clear margins. No floor, external drop shadow, surrounding scenery or extra objects. No faces on inanimate objects. Reference is style only; do not copy its subject.",
+      "sourceSize": [
+        1312,
+        1199
+      ],
+      "masterSha256": "3707129e96e9a05a76533cb14c2b640c3ca927f0c3e224897a355959ec35e0fc",
+      "pngSha256": "1631406d701c879399a63e58ac35c1d2f3d97c13d1aeea64d11622041c7b25ba",
+      "svgSha256": "153360e3726328ed6858066539551a1a466c10583f8489dfebfe487f5de13c1b",
+      "exportMaskIoU": 1
+    },
+    {
+      "id": "HY-EngrenagemMaker",
+      "name": "Engrenagem",
+      "en": "Gear",
+      "group": "EspacoMaker",
+      "category": "23 Objetos",
+      "human": false,
+      "width": 220,
+      "height": 220,
+      "scale": 0.4,
+      "prompt": "Use case: illustration-story. Production art for a children's chibi ScratchJr game. Match style reference: clean warm dark-brown outlines, rounded toy-like forms, harmonious pastel colors, soft shading, restrained highlights, polished 2D storybook illustration. No writing, watermark, logo, border, or brand. One chunky brass gear with exactly eight evenly spaced teeth and one round central hole, front view, symmetrical solid mechanical shape. Single isolated game sprite on genuinely transparent background. Whole silhouette visible with generous clear margins. No floor, external drop shadow, surrounding scenery or extra objects. No faces on inanimate objects. Reference is style only; do not copy its subject.",
+      "sourceSize": [
+        1536,
+        1024
+      ],
+      "masterSha256": "69ea40467c7aad4a2e2b60a102eb7a46ae34ebb9404b29f505dc7732d70723fe",
+      "pngSha256": "9335741c7b00d6f0fcd9c95e4d00f1dee336b718bb0a8f85f54d4fb015d2df3c",
+      "svgSha256": "68211151741eebb9a3ad38e6c645605086a9688c12e1f58e0055ae62efe878d1",
+      "exportMaskIoU": 1
+    },
+    {
+      "id": "HY-ChaveBoca",
+      "name": "Chave de boca",
+      "en": "Open-end wrench",
+      "group": "EspacoMaker",
+      "category": "23 Objetos",
+      "human": false,
+      "width": 220,
+      "height": 220,
+      "scale": 0.4,
+      "prompt": "Use case: illustration-story. Production art for a children's chibi ScratchJr game. Match style reference: clean warm dark-brown outlines, rounded toy-like forms, harmonious pastel colors, soft shading, restrained highlights, polished 2D storybook illustration. No writing, watermark, logo, border, or brand. One silver open-end wrench with a continuous straight handle and U-shaped jaw at each end, front view slightly tilted, clear simple tool silhouette. Single isolated game sprite on genuinely transparent background. Whole silhouette visible with generous clear margins. No floor, external drop shadow, surrounding scenery or extra objects. No faces on inanimate objects. Reference is style only; do not copy its subject.",
+      "sourceSize": [
+        1024,
+        1536
+      ],
+      "masterSha256": "27f53739a4d3a4a1c0d78baf220321f82c18bbfa8991e6bf198f021645e7fc1e",
+      "pngSha256": "ffc17261ae3ba9345ca5b9827cfa58b5449048f06f9571f5440140c2cea88a54",
+      "svgSha256": "b9bd1c46038303f84382c6338ed6bf384a468ac5329c4825e105993bf6126141",
+      "exportMaskIoU": 1
+    },
+    {
+      "id": "HY-RodaMaker",
+      "name": "Roda",
+      "en": "Wheel",
+      "group": "EspacoMaker",
+      "category": "23 Objetos",
+      "human": false,
+      "width": 220,
+      "height": 220,
+      "scale": 0.4,
+      "prompt": "Use case: illustration-story. Production art for a children's chibi ScratchJr game. Match style reference: clean warm dark-brown outlines, rounded toy-like forms, harmonious pastel colors, soft shading, restrained highlights, polished 2D storybook illustration. No writing, watermark, logo, border, or brand. One isolated black rubber wheel with navy and cream central hub and five simple spokes, front view, round symmetric tire, no axle or vehicle. Single isolated game sprite on genuinely transparent background. Whole silhouette visible with generous clear margins. No floor, external drop shadow, surrounding scenery or extra objects. No faces on inanimate objects. Reference is style only; do not copy its subject.",
+      "sourceSize": [
+        1536,
+        1024
+      ],
+      "masterSha256": "593c44c08993511f6f63d82eb12a292d288869e82a446965f441ec2bda184891",
+      "pngSha256": "37806d7652f9558375642b6d5257e6a558646a31aefc9d686cc2c61583bb3acc",
+      "svgSha256": "82824e685c50a393f847540f312718e7110b162483bb584c404e4895edf74877",
+      "exportMaskIoU": 1
+    },
+    {
+      "id": "HY-PlacaSubmarina",
+      "name": "Placa submarina",
+      "en": "Underwater sign",
+      "group": "AldeiaSubmarina",
+      "category": "23 Objetos",
+      "human": false,
+      "width": 220,
+      "height": 220,
+      "scale": 0.4,
+      "prompt": "Use case: illustration-story. Production art for a children's chibi ScratchJr game. Match style reference: clean warm dark-brown outlines, rounded toy-like forms, harmonious pastel colors, soft shading, restrained highlights, polished 2D storybook illustration. No writing, watermark, logo, border, or brand. One small empty wooden arrow sign pointing right mounted on a short brown post, teal sea-weathered trim, no letters or symbols, no ground. Single isolated game sprite on genuinely transparent background. Whole silhouette visible with generous clear margins. No floor, external drop shadow, surrounding scenery or extra objects. No faces on inanimate objects. Reference is style only; do not copy its subject.",
+      "sourceSize": [
+        1312,
+        1199
+      ],
+      "masterSha256": "29840ccb4e909e82d16bbe89de363c1cf546d2b54ef86bf2a200706be07a98cf",
+      "pngSha256": "7932e2c646e5e9bff8ad12e3eece588cfccc2c40c4f8e5ec098579a308da7529",
+      "svgSha256": "e7014cffede6c18a9cbacab2ee171fbb88b2b2ea5bd1699b245cd14d38a23e5b",
+      "exportMaskIoU": 1
+    },
+    {
+      "id": "HY-Cenario-CidadeNuvens",
+      "name": "Cidade nas nuvens",
+      "en": "Cloud city",
+      "background": true,
+      "group": "CidadeNuvens",
+      "category": "08 Mundos imaginarios",
+      "width": 480,
+      "height": 360,
+      "prompt": "Use case: illustration-story. Production art for a children's chibi ScratchJr game. Match style reference: clean warm dark-brown outlines, rounded toy-like forms, harmonious pastel colors, soft shading, restrained highlights, polished 2D storybook illustration. No writing, watermark, logo, border, or brand. Full bleed opaque 4:3 landscape game background. Dreamy chibi city in the clouds, pastel sky with distant small cloud islands and tiny faraway roof silhouettes, one broad continuous fluffy cloud platform filling foreground/lower half as play surface, soft blue/pink daylight. Keep center open, no main castle, balloons or airship baked into background. No faces on clouds, no people. Coherent straight-on or mild three-quarter stage perspective, no isometric board. Important elements inside safe margins. No faces on scenery. Reference is rendering style ONLY; do not repeat reference's objects.",
+      "scale": 1,
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "masterSha256": "dc9c9c7f02cd2e9c96f0639c8c0974c950681336b14316e5705cc86e0c44cddf",
+      "pngSha256": "16b514f3bff9e697416a2bd60022d2849cfe8a93864a270ab6b950e202516995",
+      "svgSha256": "b0231272d112b87fb0e402bc8a252c6d88ac41e62cd2e3e2b0413f058ae3fc91",
+      "exportMaskIoU": 1
+    },
+    {
+      "id": "HY-PonteArcoIris",
+      "name": "Ponte de arco-íris",
+      "en": "Rainbow bridge",
+      "group": "CidadeNuvens",
+      "category": "20 Construcoes",
+      "human": false,
+      "width": 360,
+      "height": 300,
+      "scale": 0.6,
+      "prompt": "Use case: illustration-story. Production art for a children's chibi ScratchJr game. Match style reference: clean warm dark-brown outlines, rounded toy-like forms, harmonious pastel colors, soft shading, restrained highlights, polished 2D storybook illustration. No writing, watermark, logo, border, or brand. One complete rainbow bridge, seven soft colored bands forming a smooth walkable arch, low pale rounded handrails at edges and a small fluffy cloud support at each end. Side view, no sky, no faces. Single isolated game sprite on genuinely transparent background. Whole silhouette visible with generous clear margins. No floor, external drop shadow, surrounding scenery or extra objects. No faces on inanimate objects. Reference is style only; do not copy its subject.",
+      "sourceSize": [
+        1774,
+        887
+      ],
+      "masterSha256": "3e159b0e88075866f2fa6a907e7a3fd934165f85145900c157c50a2d37487f0a",
+      "pngSha256": "712d030c12ccdff97bb8d13a3635824e35c286212bb882d4ca6da36cba004ad8",
+      "svgSha256": "da378b1c97d8e64887caf3a63cae370649e45e92600b5c25f3ee646c0ab7a332",
+      "exportMaskIoU": 1
+    },
+    {
+      "id": "HY-BalaoViagem",
+      "name": "Balão",
+      "en": "Hot-air balloon",
+      "group": "CidadeNuvens",
+      "category": "24 Transportes",
+      "human": false,
+      "width": 360,
+      "height": 240,
+      "scale": 0.55,
+      "prompt": "Use case: illustration-story. Production art for a children's chibi ScratchJr game. Match style reference: clean warm dark-brown outlines, rounded toy-like forms, harmonious pastel colors, soft shading, restrained highlights, polished 2D storybook illustration. No writing, watermark, logo, border, or brand. One whole pastel peach/teal striped hot air balloon, correctly connected envelope with four suspension ropes and one small empty wicker basket, front view, no people or clouds. Single isolated game sprite on genuinely transparent background. Whole silhouette visible with generous clear margins. No floor, external drop shadow, surrounding scenery or extra objects. No faces on inanimate objects. Reference is style only; do not copy its subject.",
+      "sourceSize": [
+        1278,
+        1230
+      ],
+      "masterSha256": "f9cb47b3d24354c3def38303f44fda3beadbb390153912cd05b1691d00dd4650",
+      "pngSha256": "7466e2a141416c7c943bcc53dfcd08dff04bc04c48098414d03a04792543e6ad",
+      "svgSha256": "cee5b72f8c9f32de7e74a4764082bfa803a9646be51fe7b9a435717778756314",
+      "exportMaskIoU": 1
+    },
+    {
+      "id": "HY-Dirigivel",
+      "name": "Dirigível",
+      "en": "Airship",
+      "group": "CidadeNuvens",
+      "category": "24 Transportes",
+      "human": false,
+      "width": 360,
+      "height": 240,
+      "scale": 0.55,
+      "prompt": "Use case: illustration-story. Production art for a children's chibi ScratchJr game. Match style reference: clean warm dark-brown outlines, rounded toy-like forms, harmonious pastel colors, soft shading, restrained highlights, polished 2D storybook illustration. No writing, watermark, logo, border, or brand. One whimsical cream and mint airship, horizontal elongated rounded balloon, small fins at rear left and empty gondola securely attached below center, side profile facing right, no people, no sky. Single isolated game sprite on genuinely transparent background. Whole silhouette visible with generous clear margins. No floor, external drop shadow, surrounding scenery or extra objects. No faces on inanimate objects. Reference is style only; do not copy its subject.",
+      "sourceSize": [
+        1536,
+        1024
+      ],
+      "masterSha256": "02e591584cb785b12c78f88ba61106616d40b435e1cacbe99e668cab7942032e",
+      "pngSha256": "4b72ba0f31b4a9e9a3c5777a7bc49750ad28a378e09af401fa2effa918785726",
+      "svgSha256": "8322052fd560fd69841a8332927dd3aa8945e90089d4b9e2f3b3d042206550e3",
+      "exportMaskIoU": 1
     }
   ],
-  "skipped": [
-    "HY-ConeSinalizacao",
-    "HY-Cenario-MuseuDinossauros",
-    "HY-EsqueletoDinossauro",
-    "HY-MochilaTrilha",
-    "HY-LanternaTrilha",
-    "HY-Bussola",
-    "HY-CaixaRegistradora",
-    "HY-RoboMaker",
-    "HY-EngrenagemMaker",
-    "HY-ChaveBoca",
-    "HY-RodaMaker",
-    "HY-PlacaSubmarina",
-    "HY-Cenario-CidadeNuvens",
-    "HY-PonteArcoIris",
-    "HY-BalaoViagem",
-    "HY-Dirigivel"
-  ],
+  "skipped": [],
   "validation": {
     "editorIntegration": {
-      "passed": 43,
+      "passed": 59,
       "minimumMaskIoU": 1,
       "maximumMeanThumbnailDifference": 1.4955486111111111,
       "method": "Real Library.addLocalThumbChoose, Page.setBackground, Sprite.getAsset and SVG2Canvas.drawInCanvas via Chromium/Vite"

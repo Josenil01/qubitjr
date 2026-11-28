@@ -574,6 +574,30 @@
         "backgrounds",
         "04 Praias e aguas"
       ]
+    },
+    {
+      "md5": "HY-Cenario-MuseuDinossauros.svg",
+      "width": 480,
+      "height": 360,
+      "ext": "svg",
+      "name": "Museu de dinossauros",
+      "order": "backgrounds,02 Ambientes internos",
+      "tags": [
+        "backgrounds",
+        "02 Ambientes internos"
+      ]
+    },
+    {
+      "md5": "HY-Cenario-CidadeNuvens.svg",
+      "width": 480,
+      "height": 360,
+      "ext": "svg",
+      "name": "Cidade nas nuvens",
+      "order": "backgrounds,08 Mundos imaginarios",
+      "tags": [
+        "backgrounds",
+        "08 Mundos imaginarios"
+      ]
     }
   ],
   "sprites": [
@@ -4990,6 +5014,188 @@
       "tags": [
         "characters",
         "26 Gestos e simbolos"
+      ]
+    },
+    {
+      "md5": "HY-EsqueletoDinossauro.svg",
+      "width": 360,
+      "height": 240,
+      "ext": "svg",
+      "name": "Esqueleto de dinossauro",
+      "scale": 0.55,
+      "order": "characters,14 Fantasia e dinossauros",
+      "tags": [
+        "characters",
+        "14 Fantasia e dinossauros"
+      ]
+    },
+    {
+      "md5": "HY-RoboMaker.svg",
+      "width": 220,
+      "height": 220,
+      "ext": "svg",
+      "name": "Robô",
+      "scale": 0.4,
+      "order": "characters,14 Fantasia e dinossauros",
+      "tags": [
+        "characters",
+        "14 Fantasia e dinossauros"
+      ]
+    },
+    {
+      "md5": "HY-PonteArcoIris.svg",
+      "width": 360,
+      "height": 300,
+      "ext": "svg",
+      "name": "Ponte de arco-íris",
+      "scale": 0.6,
+      "order": "characters,20 Construcoes",
+      "tags": [
+        "characters",
+        "20 Construcoes"
+      ]
+    },
+    {
+      "md5": "HY-ConeSinalizacao.svg",
+      "width": 220,
+      "height": 220,
+      "ext": "svg",
+      "name": "Cone de sinalização",
+      "scale": 0.4,
+      "order": "characters,23 Objetos",
+      "tags": [
+        "characters",
+        "23 Objetos"
+      ]
+    },
+    {
+      "md5": "HY-MochilaTrilha.svg",
+      "width": 220,
+      "height": 220,
+      "ext": "svg",
+      "name": "Mochila de trilha",
+      "scale": 0.4,
+      "order": "characters,23 Objetos",
+      "tags": [
+        "characters",
+        "23 Objetos"
+      ]
+    },
+    {
+      "md5": "HY-LanternaTrilha.svg",
+      "width": 220,
+      "height": 220,
+      "ext": "svg",
+      "name": "Lanterna",
+      "scale": 0.4,
+      "order": "characters,23 Objetos",
+      "tags": [
+        "characters",
+        "23 Objetos"
+      ]
+    },
+    {
+      "md5": "HY-Bussola.svg",
+      "width": 220,
+      "height": 220,
+      "ext": "svg",
+      "name": "Bússola",
+      "scale": 0.4,
+      "order": "characters,23 Objetos",
+      "tags": [
+        "characters",
+        "23 Objetos"
+      ]
+    },
+    {
+      "md5": "HY-CaixaRegistradora.svg",
+      "width": 220,
+      "height": 220,
+      "ext": "svg",
+      "name": "Caixa registradora",
+      "scale": 0.4,
+      "order": "characters,23 Objetos",
+      "tags": [
+        "characters",
+        "23 Objetos"
+      ]
+    },
+    {
+      "md5": "HY-EngrenagemMaker.svg",
+      "width": 220,
+      "height": 220,
+      "ext": "svg",
+      "name": "Engrenagem",
+      "scale": 0.4,
+      "order": "characters,23 Objetos",
+      "tags": [
+        "characters",
+        "23 Objetos"
+      ]
+    },
+    {
+      "md5": "HY-ChaveBoca.svg",
+      "width": 220,
+      "height": 220,
+      "ext": "svg",
+      "name": "Chave de boca",
+      "scale": 0.4,
+      "order": "characters,23 Objetos",
+      "tags": [
+        "characters",
+        "23 Objetos"
+      ]
+    },
+    {
+      "md5": "HY-RodaMaker.svg",
+      "width": 220,
+      "height": 220,
+      "ext": "svg",
+      "name": "Roda",
+      "scale": 0.4,
+      "order": "characters,23 Objetos",
+      "tags": [
+        "characters",
+        "23 Objetos"
+      ]
+    },
+    {
+      "md5": "HY-PlacaSubmarina.svg",
+      "width": 220,
+      "height": 220,
+      "ext": "svg",
+      "name": "Placa submarina",
+      "scale": 0.4,
+      "order": "characters,23 Objetos",
+      "tags": [
+        "characters",
+        "23 Objetos"
+      ]
+    },
+    {
+      "md5": "HY-BalaoViagem.svg",
+      "width": 360,
+      "height": 240,
+      "ext": "svg",
+      "name": "Balão",
+      "scale": 0.55,
+      "order": "characters,24 Transportes",
+      "tags": [
+        "characters",
+        "24 Transportes"
+      ]
+    },
+    {
+      "md5": "HY-Dirigivel.svg",
+      "width": 360,
+      "height": 240,
+      "ext": "svg",
+      "name": "Dirigível",
+      "scale": 0.55,
+      "order": "characters,24 Transportes",
+      "tags": [
+        "characters",
+        "24 Transportes"
       ]
     }
   ],
