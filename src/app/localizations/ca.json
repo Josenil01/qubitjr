@@ -490,5 +490,14 @@
     "BACKGROUND_HY-Cenario-CidadeNuvens.svg": "Cloud city",
     "CHARACTER_HY-PonteArcoIris.svg": "Rainbow bridge",
     "CHARACTER_HY-BalaoViagem.svg": "Hot-air balloon",
-    "CHARACTER_HY-Dirigivel.svg": "Airship"
+    "CHARACTER_HY-Dirigivel.svg": "Airship",
+    "CHARACTER_HY-Mouse.svg": "Mouse",
+    "CHARACTER_HY-Desktop.svg": "Desktop computer",
+    "CHARACTER_HY-PlacaMae.svg": "Motherboard",
+    "CHARACTER_HY-MemoriaRam.svg": "RAM memory stick",
+    "CHARACTER_HY-Cooler.svg": "CPU cooler fan",
+    "CHARACTER_HY-Processador.svg": "Processor chip",
+    "CHARACTER_HY-Videogame.svg": "Game console",
+    "CHARACTER_HY-Monitor.svg": "Monitor",
+    "CHARACTER_HY-HD.svg": "Hard drive"
 }

@@ -1,0 +1,184 @@
+{
+  "tool": "image_gen built-in (single combined grid image, cropped per item via connected-component analysis to guarantee consistent style across all items)",
+  "groups": [
+    {
+      "key": "Informatica",
+      "name": "Informática",
+      "en": "Computer parts",
+      "category": "28 Informatica"
+    }
+  ],
+  "assets": [
+    {
+      "id": "HY-Mouse",
+      "name": "Mouse",
+      "en": "Mouse",
+      "category": "28 Informatica",
+      "prompt": "One computer mouse, cream-and-mint rounded chibi shape, two visible buttons and scroll wheel, short curly cable, three-quarter top view.",
+      "width": 160,
+      "height": 180,
+      "scale": 0.35,
+      "sourceSize": [
+        338,
+        424
+      ],
+      "masterSha256": "5ef1f96ec80179e3cc1e26957abf506fff455b88bd48fa03a2ac57f80c25d4d5",
+      "pngSha256": "e0fbe644211905c21a4aad72d57a1aa90ef83ddf58d34bd582e7e2533638f4fb",
+      "svgSha256": "70a6639021726093483298b0d914f327f5447a000db3575cc7353023b273e3c3",
+      "exportMaskIoU": 1
+    },
+    {
+      "id": "HY-Desktop",
+      "name": "Computador de mesa",
+      "en": "Desktop computer",
+      "category": "28 Informatica",
+      "prompt": "One desktop computer tower case, cream-and-mint rounded chibi rectangular shape, front panel with power button and two drive bays, three-quarter front view.",
+      "width": 200,
+      "height": 300,
+      "scale": 0.5,
+      "sourceSize": [
+        362,
+        439
+      ],
+      "masterSha256": "3c66fdd70394a2514b7197d0c7dd43970f9bf220fcf8b5acea17e08c031b2912",
+      "pngSha256": "601276e25317e267699587f1e248fc5588234454ddc03c932838f3f69debbb1b",
+      "svgSha256": "7aa09afc57a30fcd492d219f6065f5bf0cc87d6cf0aaf5678fa042984bfe692d",
+      "exportMaskIoU": 1
+    },
+    {
+      "id": "HY-PlacaMae",
+      "name": "Placa-mãe",
+      "en": "Motherboard",
+      "category": "28 Informatica",
+      "prompt": "One rectangular computer motherboard circuit board, mint-green board with simple rounded chibi chip and slot shapes and soft gold circuit lines, flat top view.",
+      "width": 260,
+      "height": 220,
+      "scale": 0.4,
+      "sourceSize": [
+        412,
+        321
+      ],
+      "masterSha256": "bfe60dfd8c09254c61b27db9d42c9246e35ffda408e006b4f1014cd3cd508e90",
+      "pngSha256": "8a0bcd138ffaa083bee9238c50b2bee7883028c26d6aab34b1a2ac46f5e8ea36",
+      "svgSha256": "711aeb3a2837228a5eeedc98d990215d820b21420dd6604806c8d0af5c9c3948",
+      "exportMaskIoU": 1
+    },
+    {
+      "id": "HY-MemoriaRam",
+      "name": "Memória RAM",
+      "en": "RAM memory stick",
+      "category": "28 Informatica",
+      "prompt": "One rectangular RAM memory stick, cream circuit board with small rounded mint chip shapes along the top edge, flat front view.",
+      "width": 240,
+      "height": 140,
+      "scale": 0.35,
+      "sourceSize": [
+        418,
+        217
+      ],
+      "masterSha256": "4347e8b99af9312f7a3fa421e58a8d1ab1a489031bf6b7f253115dc726fb1830",
+      "pngSha256": "f1731dcfc553a9a840d552f73dff31cfdcf7bc99663c6846738eba8479c5e5de",
+      "svgSha256": "862f48e82ebf79aa762293b26f51eefd957e5a7b87b6badd8f92166d912c3514",
+      "exportMaskIoU": 1
+    },
+    {
+      "id": "HY-Cooler",
+      "name": "Cooler",
+      "en": "CPU cooler fan",
+      "category": "28 Informatica",
+      "prompt": "One round computer cooling fan, cream frame with pastel-blue rounded fan blades visible through a simple grille, flat front view.",
+      "width": 220,
+      "height": 220,
+      "scale": 0.4,
+      "sourceSize": [
+        375,
+        371
+      ],
+      "masterSha256": "969d0c3ce7f63b6754ab55cc8c3ad71727d962b720d825512e6d13f2a64f06c1",
+      "pngSha256": "64a2a895c440ec5586c3652c66415eb4ee2dac5a6d99edfa313323defe33b822",
+      "svgSha256": "7940e5a2653df1c3f9287b8c7eaff6add16b48d84454677b9fa2187833fcf25c",
+      "exportMaskIoU": 1
+    },
+    {
+      "id": "HY-Processador",
+      "name": "Processador",
+      "en": "Processor chip",
+      "category": "28 Informatica",
+      "prompt": "One square computer processor chip, cream ceramic base with small rounded golden pins along the edges and a soft mint logo square in the center, flat top view.",
+      "width": 180,
+      "height": 180,
+      "scale": 0.35,
+      "sourceSize": [
+        382,
+        377
+      ],
+      "masterSha256": "aaafa71228590881964b9b15ddfbc81da89a702cbdb3d3518faf32b532d8adaa",
+      "pngSha256": "044e37f61462144fa460a55b6340264e9a56753fd5861d0c51b233ebaf8b1c9b",
+      "svgSha256": "6ed383f558e51cdf7987b94ae778ea8cdc5e3dc0e6e1d796ada569133ee29a4d",
+      "exportMaskIoU": 1
+    },
+    {
+      "id": "HY-Videogame",
+      "name": "Videogame",
+      "en": "Game console",
+      "category": "28 Informatica",
+      "prompt": "One rounded chibi game console with a short antenna and one matching wireless game controller leaning against it, cream-and-pastel-purple color, three-quarter front view.",
+      "width": 260,
+      "height": 220,
+      "scale": 0.45,
+      "sourceSize": [
+        425,
+        403
+      ],
+      "masterSha256": "3365f713056778331cb9f5672474dfd00b7cc055070e5d85e060d0344cf55260",
+      "pngSha256": "8d616ceb35057c4b213529029ab1c172784b94549cfdaef24bb76c244a1b4180",
+      "svgSha256": "49843953bf2bf97323d8ba3320b1700c9ee808c66fcbff884cfcd0bdfced1267",
+      "exportMaskIoU": 1
+    },
+    {
+      "id": "HY-Monitor",
+      "name": "Monitor",
+      "en": "Monitor",
+      "category": "28 Informatica",
+      "prompt": "One flat-screen computer monitor on a simple stand, pastel-blue screen bezel, rounded chibi shape, straight front view, no content on screen.",
+      "width": 280,
+      "height": 240,
+      "scale": 0.45,
+      "sourceSize": [
+        786,
+        773
+      ],
+      "masterSha256": "df758adbc3683d144bb5bf3c50755af2282c350f8d7ef7ac41ce20f0248a39ee",
+      "pngSha256": "593f7ab858520d343ff1c35beec6892871112f25a104a7a4bb03891568f3ee4c",
+      "svgSha256": "cda23eed04c82251b95f26b83b20c84861bbcbe88fc024add7667f514d807106",
+      "exportMaskIoU": 1
+    },
+    {
+      "id": "HY-HD",
+      "name": "HD",
+      "en": "Hard drive",
+      "category": "28 Informatica",
+      "prompt": "One rectangular external hard drive, cream-and-mint rounded chibi box shape with a small status light and a cable port, three-quarter front view.",
+      "width": 220,
+      "height": 180,
+      "scale": 0.35,
+      "sourceSize": [
+        803,
+        710
+      ],
+      "masterSha256": "0f102194312936b5af48c08d4ed0b142542ef47ce6d7f7574da1266c5aa3898d",
+      "pngSha256": "f3ca8f00d736cce422cf8e5c0584b74f30b099e31cd233e11addfc232cd3f073",
+      "svgSha256": "7dfe4717efb7a4280185f26e93ad3386b8338b71735d380ae3d3b61023fdcb9e",
+      "exportMaskIoU": 1
+    }
+  ],
+  "skipped": [],
+  "validation": {
+    "editorIntegration": {
+      "passed": 9,
+      "minimumMaskIoU": 1,
+      "maximumMeanThumbnailDifference": 1.998801652892562,
+      "method": "Real Library.addLocalThumbChoose, Sprite.getAsset and SVG2Canvas.drawInCanvas via a genuinely Vite-served page (src/app/__verify.html), not a synthetic page.route interception, which was found to produce a duplicate MediaLib module instance."
+    }
+  }
+}

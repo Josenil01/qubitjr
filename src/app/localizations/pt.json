@@ -626,5 +626,14 @@
     "BACKGROUND_HY-Cenario-CidadeNuvens.svg": "Cidade nas nuvens",
     "CHARACTER_HY-PonteArcoIris.svg": "Ponte de arco-íris",
     "CHARACTER_HY-BalaoViagem.svg": "Balão",
-    "CHARACTER_HY-Dirigivel.svg": "Dirigível"
+    "CHARACTER_HY-Dirigivel.svg": "Dirigível",
+    "CHARACTER_HY-Mouse.svg": "Mouse",
+    "CHARACTER_HY-Desktop.svg": "Computador de mesa",
+    "CHARACTER_HY-PlacaMae.svg": "Placa-mãe",
+    "CHARACTER_HY-MemoriaRam.svg": "Memória RAM",
+    "CHARACTER_HY-Cooler.svg": "Cooler",
+    "CHARACTER_HY-Processador.svg": "Processador",
+    "CHARACTER_HY-Videogame.svg": "Videogame",
+    "CHARACTER_HY-Monitor.svg": "Monitor",
+    "CHARACTER_HY-HD.svg": "HD"
 }

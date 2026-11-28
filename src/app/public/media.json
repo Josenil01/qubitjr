@@ -5197,7 +5197,100 @@
         "characters",
         "24 Transportes"
       ]
-    }
+    },
+    {
+      "md5": "HY-Mouse.svg",
+      "width": 160,
+      "height": 180,
+      "ext": "svg",
+      "name": "Mouse",
+      "scale": 0.35,
+      "order": "characters,28 Informatica",
+      "tags": [
+        "characters",
+        "28 Informatica"
+      ]
+    },
+    {
+      "md5": "HY-Desktop.svg",
+      "width": 200,
+      "height": 300,
+      "ext": "svg",
+      "name": "Computador de mesa",
+      "scale": 0.5,
+      "order": "characters,28 Informatica",
+      "tags": [
+        "characters",
+        "28 Informatica"
+      ]
+    },
+    {
+      "md5": "HY-PlacaMae.svg",
+      "width": 260,
+      "height": 220,
+      "ext": "svg",
+      "name": "Placa-mãe",
+      "scale": 0.4,
+      "order": "characters,28 Informatica",
+      "tags": [
+        "characters",
+        "28 Informatica"
+      ]
+    },
+    {
+      "md5": "HY-MemoriaRam.svg",
+      "width": 240,
+      "height": 140,
+      "ext": "svg",
+      "name": "Memória RAM",
+      "scale": 0.35,
+      "order": "characters,28 Informatica",
+      "tags": [
+        "characters",
+        "28 Informatica"
+      ]
+    },
+    {
+      "md5": "HY-Cooler.svg",
+      "width": 220,
+      "height": 220,
+      "ext": "svg",
+      "name": "Cooler",
+      "scale": 0.4,
+      "order": "characters,28 Informatica",
+      "tags": [
+        "characters",
+        "28 Informatica"
+      ]
+    },
+    {
+      "md5": "HY-Processador.svg",
+      "width": 180,
+      "height": 180,
+      "ext": "svg",
+      "name": "Processador",
+      "scale": 0.35,
+      "order": "characters,28 Informatica",
+      "tags": [
+        "characters",
+        "28 Informatica"
+      ]
+    },
+    {
+      "md5": "HY-Videogame.svg",
+      "width": 260,
+      "height": 220,
+      "ext": "svg",
+      "name": "Videogame",
+      "scale": 0.45,
+      "order": "characters,28 Informatica",
+      "tags": [
+        "characters",
+        "28 Informatica"
+      ]
+    },
+        {"md5":"HY-Monitor.svg","width":280,"height":240,"ext":"svg","name":"Monitor","scale":0.45,"order":"characters,28 Informatica","tags":["characters","28 Informatica"]},
+        {"md5":"HY-HD.svg","width":220,"height":180,"ext":"svg","name":"HD","scale":0.35,"order":"characters,28 Informatica","tags":["characters","28 Informatica"]}
   ],
   "sounds": [
     "pop.mp3"
