@@ -7,6 +7,7 @@ import Project from '../editor/ui/Project.js';
 import { initLiveWatch } from '../editor/LiveWatch.js';
 import TimeTracker from '../utils/TimeTracker.js';
 import { getUrlVars } from '../utils/lib.js';
+import { decodeJwtPayloadUnsafe } from '../utils/jwtUnsafe.js';
 import AssignmentAuthorBar from '../editor/ui/AssignmentAuthorBar.js';
 import AssignmentBadge from '../editor/ui/AssignmentBadge.js';
 
@@ -57,6 +58,37 @@ function patchIOForAssignmentEdit (assignmentId) {
     };
 }
 
+/**
+ * Admin abrindo (pelo card do lobby, link direto com pmd5, etc.) o projeto-molde
+ * de uma missão de OUTRO professor: sem editAssignmentId na URL o editor
+ * subiria no modo normal, sem o botão "Atualizar missão" e salvando pelo
+ * /api/db (filtrado por dono - falharia). Pergunta ao servidor se o projeto é
+ * uma missão (GET /assignments/by-project, que pro admin ignora o filtro de
+ * dono) e, se for de outro dono, recarrega já com editAssignmentId (mesmo
+ * caminho de OfficialCatalog/MyLessons). Missão PRÓPRIA do admin segue o fluxo
+ * normal ("Cadastrar aula"). `proceed` sobe o editor normalmente; qualquer
+ * falha (rede, 4xx, sem token) cai nele - nunca trava o boot.
+ */
+function redirectAdminToMissionEditOrBoot (projectId, proceed) {
+    editorApiFetch('/assignments/by-project/' + encodeURIComponent(projectId))
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (data) {
+            var assignment = data && data.assignment;
+            if (!assignment || assignment.isOwn !== false) {
+                proceed();
+                return;
+            }
+            var tok = '';
+            try { tok = window.__AUTH_TOKEN__ || sessionStorage.getItem('scratchjr_auth_token') || ''; } catch (_) {}
+            var params = 'editAssignmentId=' + encodeURIComponent(assignment.id);
+            if (tok) {
+                params += '&token=' + encodeURIComponent(tok);
+            }
+            window.location.replace('/editor.html?' + params);
+        })
+        .catch(function () { proceed(); });
+}
+
 export function editorMain () { // eslint-disable-line import/prefer-default-export
     iOS.getsettings(doNext);
     function doNext (str) {
@@ -105,6 +137,10 @@ export function editorMain () { // eslint-disable-line import/prefer-default-exp
         var hasProjectAlready = !!window.currentProjectMd5 ||
             (urlvars.pmd5 && urlvars.pmd5 !== 'null' && urlvars.pmd5 !== 'undefined');
 
+        var claims = decodeJwtPayloadUnsafe(window.__AUTH_TOKEN__);
+        var adminProjectId = (claims && claims.role === 'admin' && urlvars.pmd5 &&
+            urlvars.pmd5 !== 'null' && urlvars.pmd5 !== 'undefined') ? urlvars.pmd5 : null;
+
         if (editAssignmentId) {
             patchIOForAssignmentEdit(editAssignmentId);
             // Sentinela sem '/' (cai no ramo getObjectinDB de IO.getObject,
@@ -144,6 +180,8 @@ export function editorMain () { // eslint-disable-line import/prefer-default-exp
                 window.currentProjectMd5 = md5;
                 finishBoot();
             });
+        } else if (adminProjectId) {
+            redirectAdminToMissionEditOrBoot(adminProjectId, finishBoot);
         } else {
             finishBoot();
         }

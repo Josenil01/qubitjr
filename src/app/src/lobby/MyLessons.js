@@ -49,6 +49,9 @@ function apiFetch (path, options) {
 
 let panelEl = null;
 let backdropEl = null;
+// Admin vê as missões de TODOS os professores (GET /authored?scope=all) e
+// pode abrir qualquer uma em modo edição; professor só vê/edita as próprias.
+let isAdmin = false;
 
 export default class MyLessons {
     static async init () {
@@ -57,6 +60,7 @@ export default class MyLessons {
             return; // igual OfficialCatalog.js - some pra quem não é professor/admin
         }
 
+        isAdmin = claims.role === 'admin';
         const missions = await MyLessons._fetchMissions();
         if (missions === null || !missions.length) {
             return; // endpoint indisponível, token rejeitado, ou ainda sem nenhuma aula autorada
@@ -82,7 +86,7 @@ export default class MyLessons {
     static async _fetchMissions () {
         let res;
         try {
-            res = await apiFetch('/assignments/authored');
+            res = await apiFetch(isAdmin ? '/assignments/authored?scope=all' : '/assignments/authored');
         } catch (err) {
             console.warn('[MyLessons] /assignments/authored falhou:', err && err.message);
             return null;
@@ -135,7 +139,7 @@ export default class MyLessons {
 
         const titleBar = newHTML('div', 'missionsPanelTitle', panelEl);
         const titleText = newHTML('span', undefined, titleBar);
-        titleText.textContent = '📚 Minhas aulas';
+        titleText.textContent = isAdmin ? '📚 Todas as missões' : '📚 Minhas aulas';
         const closeBtn = newHTML('button', 'missionsPanelClose', titleBar);
         closeBtn.type = 'button';
         closeBtn.textContent = '✕';
@@ -158,12 +162,28 @@ export default class MyLessons {
         const nivelTag = newHTML('span', 'myLessonNivelTag', row);
         nivelTag.textContent = nivelLabel(mission.nivel);
 
-        const dupBtn = newHTML('button', 'myLessonDupBtn', row);
-        dupBtn.type = 'button';
-        dupBtn.textContent = 'Duplicar para outra série';
-        dupBtn.onclick = function () {
-            MyLessons._showNivelPicker(mission, item, row, dupBtn);
+        // Abrir em modo edição (editAssignmentId) - qualquer missão da lista;
+        // pro admin isso inclui a de outros professores (canEditAssignment).
+        const openBtn = newHTML('button', 'myLessonDupBtn', row);
+        openBtn.type = 'button';
+        openBtn.textContent = 'Abrir';
+        openBtn.onclick = function () {
+            MyLessons._goToMission(mission.id);
         };
+
+        // Duplicar só vale pras próprias (POST /:id/duplicate exige ser o
+        // autor). isOwn só vem na lista do admin; sem ele, tudo é próprio.
+        if (mission.isOwn !== false) {
+            const dupBtn = newHTML('button', 'myLessonDupBtn', row);
+            dupBtn.type = 'button';
+            dupBtn.textContent = 'Duplicar para outra série';
+            dupBtn.onclick = function () {
+                MyLessons._showNivelPicker(mission, item, row, dupBtn);
+            };
+        } else {
+            const ownerTag = newHTML('span', 'myLessonNivelTag', row);
+            ownerTag.textContent = 'de outro professor';
+        }
     }
 
     static _showNivelPicker (mission, item, row, dupBtn) {

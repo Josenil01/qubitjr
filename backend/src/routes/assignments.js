@@ -672,12 +672,29 @@ router.get('/authored', async (req, res) => {
     const supabase = getSupabase();
     if (!supabase) return res.status(503).json({ error: 'Database not configured' });
 
+    // ?scope=all (SÓ admin): lista as missões-molde de TODOS os professores, não
+    // só as próprias - alimenta a aba "Todas as missões" do painel
+    // lobby/MyLessons.js, pra o admin abrir em modo edição (editAssignmentId)
+    // a aula de qualquer dono sem depender de link da HelloYotta. Mesma regra
+    // de canEditAssignment: admin vê/edita tudo. Não-admin pedindo scope=all
+    // leva 403 (nunca devolve silenciosamente só as próprias, pra não esconder
+    // um erro de cliente).
+    const listAll = req.query.scope === 'all';
+    if (listAll && req.role !== 'admin') {
+        return res.status(403).json({ error: 'Só administradores podem listar as missões de todos os professores' });
+    }
+
     try {
-        const { data: rows, error } = await supabase
+        let query = supabase
             .from('assignments')
-            .select('id, project_name, is_official, generated_by_ai, nivel')
-            .eq('teacher_id', req.userId)
+            .select('id, project_name, is_official, generated_by_ai, nivel, teacher_id, created_at')
             .is('template_id', null);
+        if (!listAll) {
+            query = query.eq('teacher_id', req.userId);
+        } else {
+            query = query.order('created_at', { ascending: false });
+        }
+        const { data: rows, error } = await query;
 
         if (error) throw error;
 
@@ -688,6 +705,8 @@ router.get('/authored', async (req, res) => {
                 isOfficial: !!row.is_official,
                 generatedByAi: !!row.generated_by_ai,
                 nivel: row.nivel || null,
+                teacherId: row.teacher_id,
+                isOwn: row.teacher_id === req.userId,
             })),
         });
     } catch (err) {
@@ -1337,13 +1356,20 @@ router.get('/by-project/:projectId', async (req, res) => {
     if (!Number.isFinite(projectId)) return res.status(400).json({ error: 'Invalid projectId' });
 
     try {
-        const { data: project, error: projectErr } = await supabase
+        // Admin pode abrir o projeto-molde de QUALQUER professor (canEditAssignment):
+        // sem o filtro de dono aqui, o editor nunca descobriria que o projeto é
+        // uma missão editável e ficaria sem modo de edição (ver entry/editor.js,
+        // que redireciona o admin pra editAssignmentId quando isOwn é false).
+        const isAdmin = req.role === 'admin';
+        let projectQuery = supabase
             .from('projects')
             .select('id, assignment_id')
             .eq('id', projectId)
-            .eq('owner', req.userId)
-            .eq('deleted', 'NO')
-            .maybeSingle();
+            .eq('deleted', 'NO');
+        if (!isAdmin) {
+            projectQuery = projectQuery.eq('owner', req.userId);
+        }
+        const { data: project, error: projectErr } = await projectQuery.maybeSingle();
 
         if (projectErr) throw projectErr;
         if (!project || !project.assignment_id) {
@@ -1351,13 +1377,16 @@ router.get('/by-project/:projectId', async (req, res) => {
         }
 
         const assignment = await selectAssignmentTolerantOfMissingHintContext(supabase, project.assignment_id);
-        if (!assignment || assignment.template_id || assignment.teacher_id !== req.userId) {
+        if (!assignment || assignment.template_id || (!isAdmin && assignment.teacher_id !== req.userId)) {
             return res.json({ assignment: null }); // referência, ou não fui eu quem autorou - não é o dono/autor
         }
 
         res.json({
             assignment: {
                 id: assignment.id,
+                // Só admin vê missão de outro dono por aqui - o cliente usa isso
+                // pra decidir entre o fluxo normal (própria) e o modo edição.
+                isOwn: assignment.teacher_id === req.userId,
                 projectName: assignment.project_name,
                 // Pré-preenche a caixa de contexto na tela do professor (ver
                 // AssignmentAuthorBar.js/_showContextPrompt) com o que ele
