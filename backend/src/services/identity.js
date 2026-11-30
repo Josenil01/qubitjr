@@ -34,6 +34,8 @@ const { verifyStudentToken } = require('./helloyotta');
 // sobrevive a cold start em serverless, mas já elimina a reverificação
 // repetida numa mesma instância quente (o caso comum de polling).
 const studentTokenCache = new Map();
+// token -> Promise da verificação remota em andamento (ver verifyAndDecode).
+const inflightStudentVerifications = new Map();
 
 function getCachedStudentClaims(token) {
     const entry = studentTokenCache.get(token);
@@ -138,6 +140,23 @@ async function verifyAndDecode(token) {
     const cached = getCachedStudentClaims(token);
     if (cached !== undefined) return cached;
 
+    // [2026-11-30] Dedupe de verificações em andamento: ao abrir o editor o
+    // front dispara ~8 requests /api/* em paralelo com o MESMO token, e o
+    // cache acima só é preenchido depois do await — todos davam miss e cada
+    // um batia em POST /api/auth/verify-token da HelloYotta (8 chamadas em
+    // ~3s, reportado por eles). Requests concorrentes agora compartilham a
+    // mesma Promise.
+    const pending = inflightStudentVerifications.get(token);
+    if (pending) return pending;
+
+    const promise = verifyRemoteAndCache(token, peek).finally(() => {
+        inflightStudentVerifications.delete(token);
+    });
+    inflightStudentVerifications.set(token, promise);
+    return promise;
+}
+
+async function verifyRemoteAndCache(token, peek) {
     let claims = await verifyStudentToken(token);
     if (!claims) {
         console.warn('[identity] Token rejeitado pela verificação remota da HelloYotta');

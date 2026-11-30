@@ -135,6 +135,17 @@ describe('identity.verifyAndDecode — token de ALUNO (sem role, verificação r
         expect(verifyStudentToken).toHaveBeenCalledTimes(1);
     });
 
+    it('HELLOYOTTA_MODE=live: concurrent requests with the same token share ONE remote verification', async () => {
+        process.env.HELLOYOTTA_MODE = 'live';
+        verifyStudentToken.mockResolvedValue({ sub: 'usr_conc_1', id_usuario: 'usr_conc_1', turma_id: 'turma-001' });
+
+        const token = fakeJwt({ id_usuario: 'usr_conc_1', exp: Math.floor(Date.now() / 1000) + 3600 });
+        const results = await Promise.all(Array.from({ length: 8 }, () => verifyAndDecode(token)));
+
+        expect(verifyStudentToken).toHaveBeenCalledTimes(1);
+        results.forEach((r) => expect(r).toEqual(results[0]));
+    });
+
     it('HELLOYOTTA_MODE=live: does not cache when the token has no exp claim', async () => {
         process.env.HELLOYOTTA_MODE = 'live';
         verifyStudentToken.mockResolvedValue({ sub: 'usr_cache_3', id_usuario: 'usr_cache_3' });
