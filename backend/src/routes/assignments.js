@@ -758,19 +758,22 @@ router.post('/:id/duplicate', async (req, res) => {
             .from('assignments')
             .select('id, template_id, teacher_id, turma_id, nivel, hints, generated_by_ai')
             .eq('id', assignmentId)
-            .eq('teacher_id', req.userId)
             .is('template_id', null)
             .maybeSingle();
 
         if (fetchErr) throw fetchErr;
-        if (!assignment) {
+        // Admin duplica a aula de QUALQUER professor (canEditAssignment); professor
+        // só a própria. Mesmo 404 pros dois casos pra não vazar que a aula existe.
+        if (!assignment || !canEditAssignment(req, assignment)) {
             return res.status(404).json({ error: 'Aula não encontrada, ou você não é o autor dela' });
         }
 
+        // O projeto-exemplo é do AUTOR da aula (pode ser outra pessoa, se quem
+        // duplica é admin); a CÓPIA abaixo é sempre de quem duplicou (req.userId).
         const { data: sourceProject, error: projectErr } = await supabase
             .from('projects')
             .select('id, name, json, created_via')
-            .eq('owner', req.userId)
+            .eq('owner', assignment.teacher_id)
             .eq('assignment_id', assignmentId)
             .eq('deleted', 'NO')
             .limit(1)

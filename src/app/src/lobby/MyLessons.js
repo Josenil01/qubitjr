@@ -171,16 +171,15 @@ export default class MyLessons {
             MyLessons._goToMission(mission.id);
         };
 
-        // Duplicar só vale pras próprias (POST /:id/duplicate exige ser o
-        // autor). isOwn só vem na lista do admin; sem ele, tudo é próprio.
-        if (mission.isOwn !== false) {
-            const dupBtn = newHTML('button', 'myLessonDupBtn', row);
-            dupBtn.type = 'button';
-            dupBtn.textContent = 'Duplicar para outra série';
-            dupBtn.onclick = function () {
-                MyLessons._showNivelPicker(mission, item, row, dupBtn);
-            };
-        } else {
+        // Duplicar: o professor duplica as próprias; o admin duplica qualquer
+        // uma (a cópia fica sendo dele - ver POST /:id/duplicate).
+        const dupBtn = newHTML('button', 'myLessonDupBtn', row);
+        dupBtn.type = 'button';
+        dupBtn.textContent = 'Duplicar para outra série';
+        dupBtn.onclick = function () {
+            MyLessons._showNivelPicker(mission, item, row, dupBtn);
+        };
+        if (mission.isOwn === false) {
             const ownerTag = newHTML('span', 'myLessonNivelTag', row);
             ownerTag.textContent = 'de outro professor';
         }
