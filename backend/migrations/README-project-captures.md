@@ -43,3 +43,9 @@ A consulta pública retorna `404` com `code: "CAPTURES_NOT_FOUND"` quando o proj
 ## Visual atual dos blocos
 
 O renderizador 2 preserva as camadas ocultas dos blocos, excluindo os destaques transitórios que usam a arte antiga. A versão fica registrada em cada item do manifesto `expected`, sem nova migração SQL. Ao abrir um projeto, capturas antigas são reconhecidas como desatualizadas e geradas novamente. O conjunto anterior continua disponível até o novo terminar. O cliente envia `rendererVersion: 2`; clientes antigos continuam identificados como renderizador 1.
+
+## Atualização e limpeza das imagens antigas
+
+- Uma captura só conta como "atual" se foi feita sobre a versão ATUAL do projeto no banco (`project_version` = hash do `projects.json`). Ao atualizar a missão, `GET /captures/status` passa a dizer que falta captura e o editor gera um conjunto novo (no admin, logo ao terminar o fluxo de "Atualizar missão").
+- Ao concluir uma captura (`POST /captures/:captureId/complete`), as capturas antigas do projeto são apagadas (arquivos do Storage primeiro, depois as linhas; as imagens somem em cascata). Fica só a completa mais recente. Capturas `pending` só são apagadas se tiverem mais de 1h. A limpeza é best-effort: se falhar, só loga.
+- Backlog/limpeza manual: `node backend/scripts/pruneProjectCaptures.js` (dry-run por padrão). Para apagar de verdade: `CONFIRM_PRUNE=yes node backend/scripts/pruneProjectCaptures.js --write` (opcional `--project <id>`). Usa a service role key do `backend/.env`; rodar só localmente.

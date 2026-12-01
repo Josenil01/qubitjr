@@ -46,9 +46,73 @@ function captureManifest(snapshot, rendererVersion = CAPTURE_RENDERER_VERSION) {
     return items.map((item) => ({ ...item, rendererVersion }));
 }
 
-function isCurrentCapture(capture) {
+// `projectVersion` (fingerprint do projeto ATUAL no banco) e opcional so pra
+// compatibilidade: quando vem, a captura tambem precisa ter sido feita em cima
+// dessa versao do projeto. Sem isso, atualizar a missao deixava a captura antiga
+// como "atual" pra sempre e as imagens nunca eram regeneradas.
+function isCurrentCapture(capture, projectVersion) {
+    if (projectVersion !== undefined && (!capture || capture.project_version !== projectVersion)) return false;
     return !!(capture && Array.isArray(capture.expected) && capture.expected.length &&
         capture.expected.every((item) => item.rendererVersion === CAPTURE_RENDERER_VERSION));
+}
+
+// Fingerprint do projeto como esta no banco agora; null se o json nao for um
+// projeto capturavel (null nunca bate com project_version = "sem captura atual").
+function currentProjectVersion(projectJson) {
+    try { return fingerprint(projectSnapshot(projectJson)); }
+    catch (_err) { return null; }
+}
+
+const STORAGE_REMOVE_CHUNK = 100;
+const PENDING_GRACE_MS = 60 * 60 * 1000;
+
+/**
+ * Apaga as capturas ANTIGAS de um projeto (arquivos no Storage + linhas em
+ * project_captures; project_capture_images some em cascata) e mantem so a
+ * completa mais recente - as imagens antigas ficariam desatualizadas e
+ * ocupando espaco. Chamada ao concluir cada captura nova (rota /complete) e
+ * pelo script backend/scripts/pruneProjectCaptures.js (backlog).
+ *
+ * Regras de seguranca:
+ *  - nunca apaga a completa mais recente, nem nada criado DEPOIS dela;
+ *  - captura 'pending' so e apagada se tiver mais de 1h (senao poderia ser
+ *    uma geracao em andamento em outra aba);
+ *  - arquivos sao removidos ANTES das linhas: se o Storage falhar, nada e
+ *    apagado do banco e da pra tentar de novo (as linhas guardam os caminhos).
+ * Com dryRun so conta. Lanca em erro (o chamador decide se e fatal).
+ *
+ * @returns {Promise<{kept: string|null, captures: number, files: number}>}
+ */
+async function pruneOldCaptures(db, { projectId, dryRun = false, pendingGraceMs = PENDING_GRACE_MS, now = Date.now() }) {
+    const { data: rows, error } = await db.from('project_captures')
+        .select('id, status, created_at').eq('project_id', projectId);
+    if (error) throw error;
+    const all = (rows || []).slice().sort((a, b) =>
+        (a.created_at < b.created_at ? 1 : a.created_at > b.created_at ? -1 : (a.id < b.id ? 1 : -1)));
+    const newest = all.find((row) => row.status === 'completed') || null;
+    const doomed = all.filter((row) => {
+        if (newest && row.id === newest.id) return false;
+        if (newest && row.created_at > newest.created_at) return false; // mais nova que a mantida
+        if (row.status === 'pending') return Date.parse(row.created_at) < now - pendingGraceMs;
+        return true;
+    });
+    const kept = newest ? newest.id : null;
+    if (!doomed.length) return { kept, captures: 0, files: 0 };
+
+    const ids = doomed.map((row) => row.id);
+    const { data: images, error: imageError } = await db.from('project_capture_images')
+        .select('storage_path').in('capture_id', ids);
+    if (imageError) throw imageError;
+    const paths = (images || []).map((image) => image.storage_path).filter(Boolean);
+    if (dryRun) return { kept, captures: ids.length, files: paths.length };
+
+    for (let i = 0; i < paths.length; i += STORAGE_REMOVE_CHUNK) {
+        const { error: removeError } = await db.storage.from(CAPTURE_BUCKET).remove(paths.slice(i, i + STORAGE_REMOVE_CHUNK));
+        if (removeError) throw removeError;
+    }
+    const { error: deleteError } = await db.from('project_captures').delete().in('id', ids);
+    if (deleteError) throw deleteError;
+    return { kept, captures: ids.length, files: paths.length };
 }
 
 function decodePNG(image) {
@@ -76,4 +140,4 @@ function imagePath(capture, item) {
         `${base}/atores/${item.actor_index + 1}/${item.kind === 'actor' ? 'personagem' : 'programacao'}.png`;
 }
 
-module.exports = { CAPTURE_RENDERER_VERSION, isCurrentCapture, CAPTURE_BUCKET, fingerprint, projectSnapshot, captureManifest, decodePNG, imagePath };
+module.exports = { CAPTURE_RENDERER_VERSION, isCurrentCapture, currentProjectVersion, pruneOldCaptures, CAPTURE_BUCKET, fingerprint, projectSnapshot, captureManifest, decodePNG, imagePath };

@@ -1,5 +1,5 @@
 const express = require('express');
-const { CAPTURE_RENDERER_VERSION, isCurrentCapture, CAPTURE_BUCKET, fingerprint, projectSnapshot, captureManifest, decodePNG, imagePath } =
+const { CAPTURE_RENDERER_VERSION, isCurrentCapture, currentProjectVersion, pruneOldCaptures, CAPTURE_BUCKET, fingerprint, projectSnapshot, captureManifest, decodePNG, imagePath } =
     require('../services/projectCaptures');
 
 module.exports = function projectCaptureRoutes({ getSupabase, findOwnedTemplateProject }) {
@@ -45,10 +45,10 @@ module.exports = function projectCaptureRoutes({ getSupabase, findOwnedTemplateP
         }
         if (req.body.onlyIfMissing === true) {
             const { data: existing, error: existingError } = await db.from('project_captures')
-                .select('id, expected').eq('project_id', project.id).eq('assignment_id', assignmentId)
+                .select('id, expected, project_version').eq('project_id', project.id).eq('assignment_id', assignmentId)
                 .eq('status', 'completed').order('created_at', { ascending: false }).limit(1).maybeSingle();
             if (existingError) throw existingError;
-            if (isCurrentCapture(existing)) return res.json({ skipped: true, capture: {id: existing.id} });
+            if (isCurrentCapture(existing, currentProjectVersion(project.json))) return res.json({ skipped: true, capture: {id: existing.id} });
         }
         const snapshot = projectSnapshot(project.json);
         if (fingerprint(projectSnapshot(req.body.snapshot)) !== fingerprint(snapshot)) {
@@ -116,16 +116,26 @@ module.exports = function projectCaptureRoutes({ getSupabase, findOwnedTemplateP
             .update({ status: 'completed', completed_at: new Date().toISOString() })
             .eq('id', capture.id).eq('status', 'pending');
         if (error) throw error;
+        // Captura nova concluida: apaga as antigas do projeto (arquivos + linhas)
+        // pra nunca sobrar imagem desatualizada. Best-effort - a captura nova ja
+        // esta pronta; se a limpeza falhar, o script pruneProjectCaptures.js refaz.
+        try {
+            await pruneOldCaptures(db, { projectId: capture.project_id });
+        } catch (pruneErr) {
+            console.warn('[projectCaptures] limpeza das capturas antigas falhou (nao-fatal):', pruneErr.message);
+        }
         res.json({ success: true, captureId: capture.id });
     }));
 
     router.get('/status', endpoint(async (req, res, { db, project, assignmentId }) => {
         res.set('Cache-Control', 'no-store');
-        const { data: capture, error } = await db.from('project_captures').select('id, expected')
+        const { data: capture, error } = await db.from('project_captures').select('id, expected, project_version')
             .eq('project_id', project.id).eq('assignment_id', assignmentId)
             .eq('status', 'completed').order('created_at', { ascending: false }).limit(1).maybeSingle();
         if (error) throw error;
-        if (isCurrentCapture(capture)) return res.json({ projectId: project.id, hasCompletedCapture: true, captureId: capture.id });
+        // So vale como "atual" se foi feita em cima da versao ATUAL do projeto:
+        // depois de atualizar a missao, as imagens precisam ser regeneradas.
+        if (isCurrentCapture(capture, currentProjectVersion(project.json))) return res.json({ projectId: project.id, hasCompletedCapture: true, captureId: capture.id });
         const { data: assignment, error: assignmentError } = await db.from('assignments')
             .select('hints').eq('id', assignmentId).single();
         if (assignmentError) throw assignmentError;

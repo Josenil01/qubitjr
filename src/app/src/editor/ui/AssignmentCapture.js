@@ -21,7 +21,11 @@ export async function saveAssignmentCaptures(assignmentId, hints, request, progr
     async function api(path, options) {
         var response = await request(path, options);
         var result = await response.json();
-        if (!response.ok) throw new Error(result.error || 'Falha ao salvar as imagens.');
+        if (!response.ok) {
+            var failure = new Error(result.error || 'Falha ao salvar as imagens.');
+            failure.status = response.status;
+            throw failure;
+        }
         return result;
     }
     var result = await api(base, {method: 'POST', body: JSON.stringify({projectId, snapshot, hints, rendererVersion: CAPTURE_RENDERER_VERSION, onlyIfMissing: options.onlyIfMissing === true})});
@@ -67,6 +71,9 @@ export function ensureAssignmentCaptures(assignmentId, request, options = {}) {
     var projectId = ScratchJr.currentProject;
     if (!assignmentId || !projectId) return Promise.resolve({status: 'skipped'});
     var key = String(assignmentId) + ':' + String(projectId);
+    // force: a missao acabou de ser atualizada nesta sessao - o resultado em
+    // cache da verificacao anterior nao vale mais.
+    if (options.force) automaticChecks.delete(key);
     if (automaticChecks.has(key)) return automaticChecks.get(key);
     var job = (async function () {
         var deadline = Date.now() + 60000;
@@ -85,8 +92,19 @@ export function ensureAssignmentCaptures(assignmentId, request, options = {}) {
         if (options.canStart && !options.canStart()) return {status: 'skipped'};
         try {
             if (options.onStart) options.onStart();
-            var captureId = await saveAssignmentCaptures(assignmentId, status.hints || [], request,
-                options.onProgress || function () {}, {saveProject: false, onlyIfMissing: true});
+            var progress = options.onProgress || function () {};
+            var captureId;
+            try {
+                captureId = await saveAssignmentCaptures(assignmentId, status.hints || [], request,
+                    progress, {saveProject: false, onlyIfMissing: true});
+            } catch (err) {
+                // Missao antiga nunca salva por este editor: o JSON do banco difere
+                // do que o editor normalizou ao carregar (409). Salva uma vez e tenta
+                // de novo, em vez de deixar o professor/admin sem imagens.
+                if (err.status !== 409 || !/difere do editor/.test(err.message)) throw err;
+                captureId = await saveAssignmentCaptures(assignmentId, status.hints || [], request,
+                    progress, {saveProject: true, onlyIfMissing: true});
+            }
             return {status: 'completed', captureId};
         } finally {
             if (options.onFinish) options.onFinish();

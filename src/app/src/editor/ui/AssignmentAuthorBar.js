@@ -319,12 +319,13 @@ export default class AssignmentAuthorBar {
             .catch(function () {}); // best-effort - nunca quebra o editor em modo admin
     }
 
-    static _captureMissingImages (assignmentId) {
+    static _captureMissingImages (assignmentId, force) {
         var overlay;
         var label;
         var previousHold;
         import('./AssignmentCapture.js').then(function (captureModule) {
             return captureModule.ensureAssignmentCaptures(assignmentId, apiFetch, {
+                force: force === true,
                 canStart: function () { return !busy && !document.querySelector('.assignmentHintsOverlay'); },
                 onStart: function () {
                     busy = true;
@@ -598,6 +599,12 @@ export default class AssignmentAuthorBar {
      * o botão flutuante pro rótulo ocioso.
      */
     static _finish (canReturn, returnUrl) {
+        // Modo admin ("Atualizar missao"): o projeto acabou de mudar. Se a revisao
+        // de dicas foi pulada/falhou, ninguem regenerou as imagens - faz aqui
+        // (no-op se a revisao ja gerou: a captura atual e reconhecida).
+        if (idleLabel === ADMIN_EDIT_IDLE_LABEL && cachedAssignmentId) {
+            AssignmentAuthorBar._captureMissingImages(cachedAssignmentId, true);
+        }
         if (canReturn) {
             window.location.href = returnUrl;
             return; // saindo da página - não precisa restaurar o texto do botão
