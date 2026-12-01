@@ -505,6 +505,20 @@ async function initLiveWatch() {
 
     const ownId = getOwnStudentId(data);
 
+    // Concluiu a missao (AssignmentBadge confirmou no servidor): avisa o painel
+    // do professor, que so entao recarrega a lista - sem isso ele nunca via
+    // quem terminou sem recarregar a pagina. O payload e so um aviso; o painel
+    // sempre rele o estado real no servidor.
+    document.addEventListener('qubitjr:mission-completed', (ev) => {
+        if (!presenceChannel) return;
+        const detail = (ev && ev.detail) || {};
+        presenceChannel.send({
+            type: 'broadcast',
+            event: 'mission_completed',
+            payload: { studentId: ownId, assignmentId: detail.assignmentId || null },
+        });
+    });
+
     presenceChannel
         .on('broadcast', { event: 'session_started' }, (msg) => {
             const { studentId, sessionId } = msg.payload || {};

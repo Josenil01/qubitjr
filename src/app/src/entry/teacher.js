@@ -105,6 +105,7 @@ export async function teacherMain() {
     await _loadRoster();
     await _connectPresence();
     _renderLobby();
+    _startRosterSafetyPoll();
 
     const returnBtn = gn('teacher-return-helloyotta-btn');
     if (returnBtn) returnBtn.onclick = _broadcastReturnToHelloyotta;
@@ -169,10 +170,17 @@ function _onMissionChange(ev) {
     _loadRoster().then(_renderLobby);
 }
 
-async function _loadRoster() {
+async function _loadRoster({ silent = false } = {}) {
     const qs = selectedAssignmentId ? `?assignmentId=${encodeURIComponent(selectedAssignmentId)}` : '';
-    const res = await apiFetch(`/teacher/classroom/${encodeURIComponent(turmaId)}/students${qs}`);
+    let res;
+    try {
+        res = await apiFetch(`/teacher/classroom/${encodeURIComponent(turmaId)}/students${qs}`);
+    } catch (err) {
+        if (silent) return; // atualização em segundo plano: falha de rede não derruba a tela
+        throw err;
+    }
     if (!res.ok) {
+        if (silent) return; // idem - mantém a lista que já está na tela
         const body = await res.json().catch(() => ({}));
         _fatal(body.error || 'Não foi possível carregar a turma.');
         return;
@@ -180,6 +188,45 @@ async function _loadRoster() {
     const data = await res.json();
     roster = data.students || [];
     gn('teacher-turma-name').textContent = data.turmaName || turmaId;
+}
+
+// ── Atualização da lista em tempo real (quem concluiu a missão) ──────────
+
+// A lista (roster) é lida do servidor só ao abrir a página e ao trocar de aula;
+// a presença do Realtime só atualiza "online/offline". Por isso quem terminava
+// a missão nunca aparecia sem recarregar. Agora o aluno avisa
+// ('mission_completed', ver LiveWatch.js) e relemos a lista. Avisos próximos
+// são agrupados num único recarregamento (cada leitura consulta o roster na
+// HelloYotta, que tem cota). Rede de segurança: releitura lenta a cada 2 min
+// (só com a aba visível e na tela da turma), caso um aviso se perca.
+const ROSTER_REFRESH_DEBOUNCE_MS = 1500;
+const ROSTER_SAFETY_POLL_MS = 120000;
+let rosterRefreshTimer = null;
+let rosterRefreshing = false;
+
+function _scheduleRosterRefresh() {
+    if (rosterRefreshTimer) return;
+    rosterRefreshTimer = setTimeout(async () => {
+        rosterRefreshTimer = null;
+        if (rosterRefreshing) return;
+        rosterRefreshing = true;
+        try {
+            await _loadRoster({ silent: true });
+            if (!engineMounted) _renderLobby(); // não derruba uma observação em andamento
+        } finally {
+            rosterRefreshing = false;
+        }
+    }, ROSTER_REFRESH_DEBOUNCE_MS);
+}
+
+function _startRosterSafetyPoll() {
+    setInterval(() => {
+        if (document.hidden || engineMounted) return;
+        _scheduleRosterRefresh();
+    }, ROSTER_SAFETY_POLL_MS);
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && !engineMounted) _scheduleRosterRefresh();
+    });
 }
 
 async function _connectPresence() {
@@ -190,6 +237,9 @@ async function _connectPresence() {
     if (!presenceChannel) return;
 
     presenceChannel
+        .on('broadcast', { event: 'mission_completed' }, () => {
+            _scheduleRosterRefresh();
+        })
         .on('presence', { event: 'sync' }, () => {
             const state = presenceChannel.presenceState();
             onlineIds = new Set(Object.values(state).flat().map((p) => p.studentId));

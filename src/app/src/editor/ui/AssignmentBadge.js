@@ -857,6 +857,16 @@ export default class AssignmentBadge {
                 if (body && body.completedAt) {
                     assignment.completedAt = body.completedAt;
                 }
+                // Servidor confirmou e gravou a conclusao: avisa o painel do
+                // professor em tempo real (LiveWatch.js escuta e manda o
+                // broadcast 'mission_completed' na presenca da turma). Evento
+                // de DOM em vez de import direto pra nao criar ciclo de import.
+                if (body && body.completed && body.persisted !== false) {
+                    try {
+                        document.dispatchEvent(new CustomEvent('qubitjr:mission-completed',
+                            {detail: {assignmentId: assignment.id}}));
+                    } catch (_) { /* best-effort */ }
+                }
             })
             .catch(function (err) {
                 console.warn('[AssignmentBadge] POST .../complete falhou (não-fatal):', err && err.message);
