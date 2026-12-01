@@ -191,6 +191,27 @@ let wasComplete = null;
 // pra travar a conquista e parar de reavaliar a missão pra sempre.
 let everCompleted = false;
 
+// [2026-12] Trava de saida: enquanto a conclusao ainda nao foi confirmada pelo
+// servidor (ver _reportCompletion), fechar/recarregar a aba faria o professor
+// nunca ver que o aluno terminou. beforeunload pede confirmacao ao aluno.
+let completionReportPending = false;
+function completionLeaveGuard (ev) {
+    ev.preventDefault();
+    ev.returnValue = '';
+    return '';
+}
+function setCompletionPending (pending) {
+    if (pending === completionReportPending) {
+        return;
+    }
+    completionReportPending = pending;
+    if (pending) {
+        window.addEventListener('beforeunload', completionLeaveGuard);
+    } else {
+        window.removeEventListener('beforeunload', completionLeaveGuard);
+    }
+}
+
 function authHeader () {
     var token = window.__AUTH_TOKEN__;
     return token ? {Authorization: 'Bearer ' + token} : {};
@@ -849,28 +870,80 @@ export default class AssignmentBadge {
         if (!assignment || !assignment.id) {
             return;
         }
-        apiFetch('/assignments/' + assignment.id + '/complete', {method: 'POST'})
-            .then(function (res) {
-                return res.ok ? res.json() : null;
-            })
-            .then(function (body) {
-                if (body && body.completedAt) {
-                    assignment.completedAt = body.completedAt;
-                }
-                // Servidor confirmou e gravou a conclusao: avisa o painel do
-                // professor em tempo real (LiveWatch.js escuta e manda o
-                // broadcast 'mission_completed' na presenca da turma). Evento
-                // de DOM em vez de import direto pra nao criar ciclo de import.
-                if (body && body.completed && body.persisted !== false) {
-                    try {
-                        document.dispatchEvent(new CustomEvent('qubitjr:mission-completed',
-                            {detail: {assignmentId: assignment.id}}));
-                    } catch (_) { /* best-effort */ }
-                }
-            })
-            .catch(function (err) {
-                console.warn('[AssignmentBadge] POST .../complete falhou (não-fatal):', err && err.message);
-            });
+        setCompletionPending(true);
+        AssignmentBadge._reportCompletion(assignment.id, 0);
+    }
+
+    /**
+     * [2026-12] O servidor RECALCULA a conclusao a partir do projeto SALVO no
+     * banco (POST /:id/complete), mas o cliente detecta no estado AO VIVO da
+     * tela - o autosave so roda a cada 10s, entao o POST de uma tentativa unica
+     * lia um JSON desatualizado, o servidor respondia {completed:false} e nada
+     * era gravado (everCompleted e sticky, o polling ja parou - nunca
+     * retentava): o painel do professor nunca mostrava quem terminou. Agora
+     * forca um save ANTES de cada tentativa e retenta (poucas vezes, com
+     * espera) enquanto o servidor ainda disser completed:false.
+     */
+    static _reportCompletion (assignmentId, attempt) {
+        const MAX_RETRIES = 4;
+        const RETRY_DELAY_MS = 6000;
+        let sent = false;
+
+        function send () {
+            if (sent) {
+                return;
+            }
+            sent = true;
+            apiFetch('/assignments/' + assignmentId + '/complete', {method: 'POST'})
+                .then(function (res) {
+                    return res.ok ? res.json() : null;
+                })
+                .then(function (body) {
+                    if (body && body.completedAt && assignment && String(assignment.id) === String(assignmentId)) {
+                        assignment.completedAt = body.completedAt;
+                    }
+                    // Servidor confirmou e gravou a conclusao: avisa o painel do
+                    // professor em tempo real (LiveWatch.js escuta e manda o
+                    // broadcast 'mission_completed' na presenca da turma). Evento
+                    // de DOM em vez de import direto pra nao criar ciclo de import.
+                    if (body && body.completed && body.persisted !== false) {
+                        try {
+                            document.dispatchEvent(new CustomEvent('qubitjr:mission-completed',
+                                {detail: {assignmentId: assignmentId}}));
+                        } catch (_) { /* best-effort */ }
+                        setCompletionPending(false);
+                        return;
+                    }
+                    retry();
+                })
+                .catch(function (err) {
+                    console.warn('[AssignmentBadge] POST .../complete falhou (não-fatal):', err && err.message);
+                    retry();
+                });
+        }
+
+        function retry () {
+            if (attempt < MAX_RETRIES) {
+                setTimeout(function () {
+                    AssignmentBadge._reportCompletion(assignmentId, attempt + 1);
+                }, RETRY_DELAY_MS);
+            } else {
+                setCompletionPending(false); // esgotou as tentativas - nao prende o aluno pra sempre
+            }
+        }
+
+        // Garante que o servidor leia o estado atual: salva primeiro e so
+        // entao avisa. Timeout de seguranca se o save nao responder.
+        const timer = setTimeout(send, 5000);
+        try {
+            ScratchJr.saveProject(null, function () {
+                clearTimeout(timer);
+                send();
+            }, true);
+        } catch (err) {
+            clearTimeout(timer);
+            send();
+        }
     }
 
     /**
