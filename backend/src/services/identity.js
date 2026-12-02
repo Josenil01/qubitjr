@@ -28,7 +28,66 @@
  */
 
 const jwt = require('jsonwebtoken');
+const crypto = require('crypto');
+const { createClient } = require('@supabase/supabase-js');
 const { verifyStudentToken } = require('./helloyotta');
+
+// Cache compartilhado entre instâncias (tabela token_verification_cache, ver
+// migrations/20261201_token_verification_cache.sql). Best-effort: qualquer
+// erro cai de volta pra verificação remota normal. Só guarda verificações
+// ACEITAS, chaveadas por sha256 do token.
+const SHARED_CACHE_PURGE_CHANCE = 0.02;
+let _supabase = null;
+function getSharedDb() {
+    if (_supabase) return _supabase;
+    const url = process.env.SUPABASE_URL;
+    const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    if (!url || !key) return null;
+    _supabase = createClient(url, key);
+    return _supabase;
+}
+
+function hashToken(token) {
+    return crypto.createHash('sha256').update(token).digest('hex');
+}
+
+async function readSharedClaims(token) {
+    const db = getSharedDb();
+    if (!db) return undefined;
+    try {
+        const { data, error } = await db
+            .from('token_verification_cache')
+            .select('claims, expires_at')
+            .eq('token_hash', hashToken(token))
+            .maybeSingle();
+        if (error || !data) return undefined;
+        const expiresAt = Date.parse(data.expires_at);
+        if (!(expiresAt > Date.now())) return undefined;
+        return { claims: data.claims, expiresAt };
+    } catch (_) {
+        return undefined;
+    }
+}
+
+async function writeSharedClaims(token, claims, peek) {
+    const db = getSharedDb();
+    if (!db || !claims || !peek || typeof peek.exp !== 'number') return;
+    try {
+        await db.from('token_verification_cache').upsert({
+            token_hash: hashToken(token),
+            claims,
+            expires_at: new Date(peek.exp * 1000).toISOString(),
+        }, { onConflict: 'token_hash' });
+        // Limpeza oportunista: em ~2% das escritas apaga linhas já expiradas
+        // (usa idx_token_verification_cache_expires). Evita cron e mantém a
+        // tabela pequena sem custo em toda escrita.
+        if (Math.random() < SHARED_CACHE_PURGE_CHANCE) {
+            await db.from('token_verification_cache')
+                .delete()
+                .lt('expires_at', new Date().toISOString());
+        }
+    } catch (_) { /* best-effort */ }
+}
 
 // token -> { claims, expiresAt (ms epoch) }. Local ao processo — não
 // sobrevive a cold start em serverless, mas já elimina a reverificação
@@ -157,6 +216,14 @@ async function verifyAndDecode(token) {
 }
 
 async function verifyRemoteAndCache(token, peek) {
+    // Outra instância pode já ter verificado este token — evita nova chamada
+    // à HelloYotta.
+    const shared = await readSharedClaims(token);
+    if (shared) {
+        studentTokenCache.set(token, shared);
+        return shared.claims;
+    }
+
     let claims = await verifyStudentToken(token);
     if (!claims) {
         console.warn('[identity] Token rejeitado pela verificação remota da HelloYotta');
@@ -174,6 +241,9 @@ async function verifyRemoteAndCache(token, peek) {
     // Cacheia os dois desfechos (aceito e rejeitado) — uma rejeição também
     // não deve ser reverificada a cada request do mesmo token inválido.
     setCachedStudentClaims(token, claims, peek);
+    // Await: em serverless a função pode ser congelada após a resposta, e o
+    // write em background se perderia.
+    await writeSharedClaims(token, claims, peek);
     return claims;
 }
 
