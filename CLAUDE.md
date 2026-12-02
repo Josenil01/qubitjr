@@ -75,7 +75,7 @@ serverless em `api/`).
 
 ## Mapa do conhecimento (graphify)
 
-Grafo gerado por `/graphify` sobre `src/app/src/` (1766 nós, 4459 arestas, 84 comunidades).
+Grafo gerado por `/graphify` sobre `src/app/src/` (2381 nós, 5914 arestas, 104 comunidades).
 **Consulte-o antes de buscar manualmente** quando a pergunta for sobre arquitetura ou relações:
 
 - `graphify-out/graph.html` — visualização interativa (abrir no navegador).
