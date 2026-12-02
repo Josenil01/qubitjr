@@ -9,6 +9,7 @@ import Events from '../../utils/Events.js';
 import Localization from '../../utils/Localization.js';
 import ScratchAudio from '../../utils/ScratchAudio.js';
 import {getGalleryRestriction, isCharacterAtLimit} from './GalleryRestriction.js';
+import {canonicalCharacterMd5} from '../../../../../shared/characterIdentity.mjs';
 import {gn, newHTML, scaleMultiplier,
     getDocumentWidth, getDocumentHeight, setProps, newCanvas, frame} from '../../utils/lib.js';
 
@@ -247,8 +248,10 @@ export default class Library {
         var wanted = (type == 'costumes') ? restriction.characterMd5s : restriction.sceneMd5s;
         if (!wanted) return all; // sem requirements úteis pra esta galeria específica - mostra tudo (fallback seguro)
         var source = (type == 'costumes') ? MediaLib.sprites : MediaLib.backgrounds;
+        // Personagens casam por IDENTIDADE (todo visual do mesmo personagem
+        // aparece na galeria) - ver shared/characterIdentity.mjs. Cenas: md5 exato.
         var matched = source.filter(function (item) {
-            return wanted.has(item.md5);
+            return (type == 'costumes') ? wanted.has(canonicalCharacterMd5(item.md5)) : wanted.has(item.md5);
         });
         // Nenhum dos md5 do professor bateu com o catálogo atual (ex.: asset
         // removido/renomeado desde que a missão foi criada) - mesma regra de

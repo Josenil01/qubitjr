@@ -25,6 +25,7 @@
  */
 
 import {REPEAT_CLOSE} from './detailedManifest.mjs';
+import {sameCharacterMd5, canonicalCharacterMd5} from './characterIdentity.mjs';
 
 /** Estados por dica (ver evaluateExpectedHints). */
 export const ALIGN_STATES = Object.freeze(['done', 'pending', 'wrong_value', 'wrong_order', 'extra_block']);
@@ -243,7 +244,7 @@ function charactersFor (scenes, when) {
     })[(when.sceneOccurrence || 1) - 1];
     if (!scene || !Array.isArray(scene.characters)) return [];
     const copies = scene.characters.filter(function (c) {
-        return c.characterMd5 === when.characterMd5;
+        return sameCharacterMd5(c.characterMd5, when.characterMd5);
     }).map(function (character, i) {
         return {character, occurrence: i + 1};
     });
@@ -611,7 +612,7 @@ export function evaluateExpectedHints (hints, detailed) {
     (Array.isArray(hints) ? hints : []).forEach(function (hint) {
         if (!hasExpected(hint)) return;
         const when = hint.when;
-        const charKey = JSON.stringify([when.sceneMd5, when.sceneOccurrence || 1, when.characterMd5, when.characterOccurrence || 0]);
+        const charKey = JSON.stringify([when.sceneMd5, when.sceneOccurrence || 1, canonicalCharacterMd5(when.characterMd5), when.characterOccurrence || 0]);
         if (!byCharacter.has(charKey)) byCharacter.set(charKey, {when, groups: new Map()});
         const groups = byCharacter.get(charKey).groups;
         const key = scriptKey(when.expected);

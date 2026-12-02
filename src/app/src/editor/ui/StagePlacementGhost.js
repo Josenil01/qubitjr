@@ -47,6 +47,7 @@
 
 import {registerStagePlacementGhostRenderer, getStagePlacements} from './GalleryRestriction.js';
 import {nextCharacterOccurrence} from '../../../../../shared/detailedManifest.mjs';
+import {canonicalCharacterMd5} from '../../../../../shared/characterIdentity.mjs';
 
 /** Raio (px do palco 480x360) dentro do qual o personagem "chegou" na sombra. */
 export const STAGE_PLACEMENT_TOLERANCE_PX = 30;
@@ -94,9 +95,12 @@ export function matchStagePlacements (sprites, placements) {
         if (!spr || spr.type !== 'sprite') {
             continue;
         }
-        var occurrence = nextCharacterOccurrence(seenByMd5, spr.md5 || null);
+        // Identidade do personagem (qualquer visual dele casa com a sombra) -
+        // ver shared/characterIdentity.mjs.
+        var characterKey = canonicalCharacterMd5(spr.md5 || null, spr.costumes) || null;
+        var occurrence = nextCharacterOccurrence(seenByMd5, characterKey);
         if (occurrence !== null) {
-            byKey.set(spr.md5 + '#' + occurrence, spr);
+            byKey.set(characterKey + '#' + occurrence, spr);
         }
     }
     var pairs = [];
@@ -104,7 +108,7 @@ export function matchStagePlacements (sprites, placements) {
         if (!placement || !placement.characterMd5) {
             return;
         }
-        var sprite = byKey.get(placement.characterMd5 + '#' + (placement.characterOccurrence || 1));
+        var sprite = byKey.get(canonicalCharacterMd5(placement.characterMd5) + '#' + (placement.characterOccurrence || 1));
         if (sprite) {
             pairs.push({sprite: sprite, placement: placement});
         }

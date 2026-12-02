@@ -27,6 +27,7 @@
 
 import {ALL_WHEN_TYPES, MANUAL_WHEN_TYPE} from '../../../../../shared/hintSchema.mjs';
 import {hasExpected, evaluateExpectedHints} from '../../../../../shared/hintAlignment.mjs';
+import {sameCharacterMd5} from '../../../../../shared/characterIdentity.mjs';
 
 // ---------------------------------------------------------------------------
 // Fase 3 (E6c) - dicas com when.expected usam SÓ o alinhamento
@@ -167,7 +168,7 @@ export function findSceneAndCharacter (scenes, sceneMd5, characterMd5, sceneOccu
         return {scene: null, character: null, characters: []};
     }
     const characters = scene.characters.filter(function (c) {
-        return c.characterMd5 === characterMd5;
+        return sameCharacterMd5(c.characterMd5, characterMd5);
     });
     const character = characters[(characterOccurrence || 1) - 1] || null;
     return {scene, character, characters};
@@ -582,7 +583,7 @@ export function orderInfo (hints, detailed) {
         return hint && hint.when && hint.when.type === 'character_missing_block_type' && !hasExpected(hint);
     });
     const sameActor = function (a, b) {
-        return a.when.characterMd5 === b.when.characterMd5 && a.when.sceneMd5 === b.when.sceneMd5 &&
+        return sameCharacterMd5(a.when.characterMd5, b.when.characterMd5) && a.when.sceneMd5 === b.when.sceneMd5 &&
             (a.when.sceneOccurrence || 1) === (b.when.sceneOccurrence || 1) &&
             (a.when.characterOccurrence || 0) === (b.when.characterOccurrence || 0);
     };
@@ -722,7 +723,7 @@ export function alignmentInfo (hint, result) {
 /** Mesmo ator (cena+ocorrência, personagem, cópia) - cópia ausente casa com qualquer uma. */
 function sameActorLoose (a, b) {
     return a.sceneMd5 === b.sceneMd5 && (a.sceneOccurrence || 1) === (b.sceneOccurrence || 1) &&
-        a.characterMd5 === b.characterMd5 &&
+        sameCharacterMd5(a.characterMd5, b.characterMd5) &&
         (!a.characterOccurrence || !b.characterOccurrence || a.characterOccurrence === b.characterOccurrence);
 }
 

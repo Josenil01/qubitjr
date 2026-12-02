@@ -97,6 +97,7 @@ import Project from './Project.js';
 import {newHTML, gn} from '../../utils/lib.js';
 import {computeProjectManifest, compareManifests} from '../../../../../shared/assignmentScoring.mjs';
 import {computeDetailedManifest} from '../../../../../shared/detailedManifest.mjs';
+import {canonicalCharacterMd5, canonicalizeCountMap} from '../../../../../shared/characterIdentity.mjs';
 import MediaLib from '../../iPad/MediaLib.js';
 import IO from '../../iPad/IO.js';
 import Palette from './Palette.js';
@@ -287,8 +288,11 @@ export default class AssignmentBadge {
         if (!assignment.existingProjectId ||
             String(ScratchJr.currentProject) !== String(assignment.existingProjectId)) return null;
         const req = assignment.requirements;
-        const characterMd5s = (req.characters && Array.isArray(req.characters.present)) ? req.characters.present :
-            (req.characters && Array.isArray(req.characters.used)) ? req.characters.used : [];
+        // Personagens por IDENTIDADE (shared/characterIdentity.mjs): requisitos de
+        // missões antigas guardam o md5 cru de um visual; canoniza aqui.
+        const characterMd5s = ((req.characters && Array.isArray(req.characters.present)) ? req.characters.present :
+            (req.characters && Array.isArray(req.characters.used)) ? req.characters.used : [])
+            .map(function (md5) { return canonicalCharacterMd5(md5); });
         const sceneMd5s = (req.scenes && Array.isArray(req.scenes.present)) ? req.scenes.present :
             (req.scenes && Array.isArray(req.scenes.used)) ? req.scenes.used : [];
         // Limite de QUANTIDADE (pedido do professor): o exemplo dele usa N
@@ -298,7 +302,8 @@ export default class AssignmentBadge {
         // limite, como sempre foi. Os contadores do aluno são lidos AGORA (não
         // cacheados) do palco, mesma leitura de _readProjectJson.
         const maxCounts = (req.characters && req.characters.presentCounts &&
-            typeof req.characters.presentCounts === 'object') ? req.characters.presentCounts : null;
+            typeof req.characters.presentCounts === 'object') ?
+            canonicalizeCountMap(req.characters.presentCounts) : null;
         const maxScenes = (req.scenes && Number.isFinite(req.scenes.pageCount) && req.scenes.pageCount > 0) ?
             req.scenes.pageCount : null;
         const counts = {};
@@ -318,8 +323,9 @@ export default class AssignmentBadge {
                 (Array.isArray(page.sprites) ? page.sprites : []).forEach(function (spriteId) {
                     const sprite = page[spriteId];
                     if (sprite && sprite.type === 'sprite' && sprite.md5) {
-                        counts[sprite.md5] = (counts[sprite.md5] || 0) + 1;
-                        inScene[sprite.md5] = (inScene[sprite.md5] || 0) + 1;
+                        const key = canonicalCharacterMd5(sprite.md5, sprite.costumes);
+                        counts[key] = (counts[key] || 0) + 1;
+                        inScene[key] = (inScene[key] || 0) + 1;
                     }
                 });
                 countsByScene.push(inScene);
@@ -331,7 +337,7 @@ export default class AssignmentBadge {
         // o aluno pôr os dois na mesma. Sem isso (missão só com presentCounts,
         // ou cena atual além das do exemplo), cai no limite do projeto todo.
         const byScene = (req.characters && Array.isArray(req.characters.presentCountsByScene)) ?
-            req.characters.presentCountsByScene : null;
+            req.characters.presentCountsByScene.map(canonicalizeCountMap) : null;
         const stage = ScratchJr.stage;
         const currentIdx = (projectJson && stage && stage.currentPage) ? pageIds.indexOf(stage.currentPage.id) : -1;
         const useScene = !!(byScene && currentIdx >= 0 && currentIdx < byScene.length);

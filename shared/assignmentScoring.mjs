@@ -39,6 +39,8 @@
  */
 
 /** Blocks that start a script (always tuple index 0 of a top-level script). */
+import {canonicalCharacterMd5, canonicalizeCountMap} from './characterIdentity.mjs';
+
 const TRIGGER_TYPES = new Set(['onflag', 'onmessage', 'onclick', 'ontouch']);
 
 /**
@@ -256,10 +258,13 @@ export function computeProjectManifest (projectJson, options) {
             const isCharacter = sprite.type === 'sprite';
 
             // Present regardless of script - ver docblock de presentCharacterMd5Set acima.
-            if (isCharacter && sprite.md5) {
-                presentCharacterMd5Set.add(sprite.md5);
-                presentCharacterCounts[sprite.md5] = (presentCharacterCounts[sprite.md5] || 0) + 1;
-                sceneCounts[sprite.md5] = (sceneCounts[sprite.md5] || 0) + 1;
+            // Identidade do personagem (shared/characterIdentity.mjs): os visuais do
+            // mesmo personagem contam como um só, qualquer que seja o md5 salvo.
+            const characterKey = isCharacter && sprite.md5 ? canonicalCharacterMd5(sprite.md5, sprite.costumes) : null;
+            if (characterKey) {
+                presentCharacterMd5Set.add(characterKey);
+                presentCharacterCounts[characterKey] = (presentCharacterCounts[characterKey] || 0) + 1;
+                sceneCounts[characterKey] = (sceneCounts[characterKey] || 0) + 1;
             }
 
             let spriteHasRealScript = false;
@@ -299,7 +304,7 @@ export function computeProjectManifest (projectJson, options) {
 
             if (isCharacter && spriteHasRealScript) {
                 manifest.characters.count += 1;
-                if (sprite.md5) characterMd5Set.add(sprite.md5);
+                if (characterKey) characterMd5Set.add(characterKey);
                 pageQualifies = true;
             }
         }
@@ -370,9 +375,13 @@ export function compareManifests (required, actual) {
 
     const reqCharacters = req.characters || {count: 0, used: []};
     const actCharacters = act.characters || {count: 0, used: []};
+    // Compara pela IDENTIDADE do personagem (qualquer visual dele vale): os
+    // requisitos de missões antigas guardam o md5 cru de um visual, e o aluno
+    // pode estar com outro (ver shared/characterIdentity.mjs).
+    const actCharacterKeys = new Set((actCharacters.used || []).map((md5) => canonicalCharacterMd5(md5)));
     const charactersMet =
         actCharacters.count >= reqCharacters.count &&
-        (reqCharacters.used || []).every((md5) => (actCharacters.used || []).includes(md5));
+        (reqCharacters.used || []).every((md5) => actCharacterKeys.has(canonicalCharacterMd5(md5)));
 
     const reqBlocks = req.blocks || {count: 0, byType: {}};
     const actBlocks = act.blocks || {count: 0, byType: {}};

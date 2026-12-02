@@ -128,10 +128,13 @@ export function refreshStagePlacementGhosts (opts) {
  * No escopo de cena, um personagem que NÃO aparece naquela cena do exemplo
  * do professor tem limite 0. Sem limites (missão antiga/leitura falhou) = false.
  */
-export function isCharacterAtLimit (restriction, md5) {
+export function isCharacterAtLimit (restriction, rawMd5) {
     if (!restriction || !restriction.characterMaxCounts) {
         return false;
     }
+    // As tabelas de limite/contagem são por IDENTIDADE do personagem (ver
+    // AssignmentBadge.galleryRestriction e shared/characterIdentity.mjs).
+    const md5 = canonicalCharacterMd5(rawMd5);
     let cap = restriction.characterMaxCounts[md5];
     if (cap === undefined) {
         cap = restriction.characterLimitScope === 'scene' ? 0 : Infinity;
@@ -150,7 +153,7 @@ export function allCharactersAtLimit (restriction, catalogMd5s) {
         return false;
     }
     const matched = catalogMd5s.filter(function (md5) {
-        return restriction.characterMd5s.has(md5);
+        return restriction.characterMd5s.has(canonicalCharacterMd5(md5));
     });
     return matched.length > 0 && matched.every(function (md5) {
         return isCharacterAtLimit(restriction, md5);

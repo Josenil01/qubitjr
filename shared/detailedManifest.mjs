@@ -44,6 +44,8 @@
  * Editor UI artifacts, never real student/teacher-placed blocks. Excluded
  * from blockTypes entirely, mirroring assignmentScoring.mjs's CARET_TYPES.
  */
+import {canonicalCharacterMd5} from './characterIdentity.mjs';
+
 const CARET_TYPES = new Set(['caretstart', 'caretend', 'caretrepeat', 'caretcmd']);
 
 /**
@@ -478,7 +480,7 @@ export function buildStagePlacements (projectJson) {
             const sprite = page[spriteId];
             if (!sprite || typeof sprite !== 'object' || sprite.type !== 'sprite') continue;
 
-            const characterMd5 = sprite.md5 || null;
+            const characterMd5 = canonicalCharacterMd5(sprite.md5, sprite.costumes) || null;
             const characterOccurrence = nextCharacterOccurrence(seenByMd5, characterMd5);
             if (!characterMd5) continue;
             if (sprite.homeshown === false) continue;
@@ -574,7 +576,7 @@ export function computeDetailedManifest (projectJson) {
                 scriptDetails.push(buildScriptDetail(head, agg.currentBlocks, script, scriptIndex));
             }
 
-            const characterMd5 = sprite.md5 || null;
+            const characterMd5 = canonicalCharacterMd5(sprite.md5, sprite.costumes) || null;
             const characterOccurrence = nextCharacterOccurrence(characterOccurrenceByMd5, characterMd5);
 
             characters.push({
