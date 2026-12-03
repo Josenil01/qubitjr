@@ -159,6 +159,9 @@ async function verifyStudentToken(token) {
         sub: body.id_usuario || body.studentId,
         id_usuario: body.id_usuario,
         turma_id: body.turma_id,
+        // O token novo (2026-12) faz o verify-token devolver o role; sem ele
+        // (token Firebase antigo) o chamador cai no peek do payload.
+        ...(body.role ? { role: body.role } : {}),
     };
 }
 

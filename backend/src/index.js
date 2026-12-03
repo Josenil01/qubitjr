@@ -21,6 +21,8 @@ const assignmentsRoutes = require('./routes/assignments');
 const analyticsRoutes = require('./routes/analytics');
 const {
   verifyAndDecode,
+  issueSessionToken,
+  SESSION_ISSUER,
   getUserIdFromClaims,
   getTurmaIdFromClaims,
   getPresenceStatusFromClaims,
@@ -146,6 +148,7 @@ async function identityMiddleware(req, res, next) {
   const jwtUserId = getUserIdFromClaims(claims);
   if (jwtUserId) {
     req.userId = jwtUserId;
+    req.claims = claims;
     req.turmaId = getTurmaIdFromClaims(claims);
     req.presenceStatus = getPresenceStatusFromClaims(claims);
     // 'professor' | null - só o token de professor carrega essa claim (ver
@@ -214,6 +217,18 @@ app.get(['/health', '/api/health'], (req, res) => {
 // ============================================
 // Routes
 // ============================================
+
+// Troca o token da HelloYotta (1 h) por uma sessão do QubitJr — ver
+// services/identity.js#issueSessionToken e public/authExchange.js.
+app.post(['/auth/session', '/api/auth/session'], (req, res) => {
+  const claims = req.claims;
+  if (claims && claims.iss === SESSION_ISSUER) {
+    return res.json({ token: req.rawToken, expiresAt: claims.exp * 1000 });
+  }
+  const session = issueSessionToken(claims);
+  if (!session) return res.status(503).json({ error: 'SESSION_UNAVAILABLE' });
+  res.json(session);
+});
 
 app.use('/api/db', dbRoutes);
 app.use('/api/media', mediaRoutes);

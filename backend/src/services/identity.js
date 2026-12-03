@@ -184,6 +184,10 @@ async function verifyAndDecode(token) {
     const peek = decodeJwtPayloadUnsafe(token);
     if (!peek) return null;
 
+    // Sessão do QubitJr (emitida por POST /api/auth/session): verificada
+    // localmente, sem chamada de rede à HelloYotta.
+    if (peek.iss === SESSION_ISSUER) return verifySessionToken(token);
+
     if ((peek.role === 'professor' || peek.role === 'admin') && !peek.iss) {
         return verifyTeacherToken(token);
     }
@@ -247,6 +251,59 @@ async function verifyRemoteAndCache(token, peek) {
     return claims;
 }
 
+// ---------------------------------------------------------------------------
+// Sessão do QubitJr. A HelloYotta passou a mandar token de 1 h na URL; a
+// primeira chamada do app o troca (POST /api/auth/session, ver index.js) por
+// um JWT NOSSO de vida mais longa, que carrega as mesmas claims de identidade
+// (sub, id_usuario, role, turma_id...) pra que as leituras locais do cliente
+// (decodeJwtPayloadUnsafe) continuem funcionando. Verificação 100% local.
+// ---------------------------------------------------------------------------
+const SESSION_ISSUER = 'qubitjr-session';
+const SESSION_TTL_SECONDS = Number(process.env.QUBITJR_SESSION_TTL_SECONDS) || 8 * 60 * 60;
+const SESSION_CARRIED_CLAIMS = ['sub', 'id_usuario', 'user_id', 'role', 'turma_id', 'school_id', 'name', 'nivel', 'grade', 'status'];
+
+function getSessionSecret() {
+    if (process.env.QUBITJR_SESSION_SECRET) return process.env.QUBITJR_SESSION_SECRET;
+    // Fallback derivado: um segredo diferente do HMAC compartilhado com a
+    // HelloYotta (eles não conseguem forjar uma sessão nossa com ele).
+    const base = process.env.QUBITJR_JWT_SECRET;
+    return base ? crypto.createHmac('sha256', base).update('qubitjr-session-v1').digest('hex') : null;
+}
+
+function issueSessionToken(claims) {
+    const secret = getSessionSecret();
+    if (!secret || !claims) return null;
+    const payload = {};
+    for (const k of SESSION_CARRIED_CLAIMS) {
+        if (claims[k] !== undefined && claims[k] !== null) payload[k] = claims[k];
+    }
+    if (!getUserIdFromClaims(payload)) return null;
+    // Sem `exp` do token original não limitamos a sessão por ele; com `exp`
+    // a sessão NÃO passa de SESSION_TTL_SECONDS (o token de 1 h é só a
+    // credencial da troca, não o teto da sessão).
+    const token = jwt.sign(payload, secret, {
+        algorithm: 'HS256',
+        issuer: SESSION_ISSUER,
+        expiresIn: SESSION_TTL_SECONDS,
+    });
+    const { exp } = jwt.decode(token);
+    return { token, expiresAt: exp * 1000 };
+}
+
+function verifySessionToken(token) {
+    const secret = getSessionSecret();
+    if (!secret) {
+        console.warn('[identity] Token de sessão recebido, mas QUBITJR_SESSION_SECRET/QUBITJR_JWT_SECRET não configurada');
+        return null;
+    }
+    try {
+        return jwt.verify(token, secret, { algorithms: ['HS256'], issuer: SESSION_ISSUER });
+    } catch (err) {
+        console.warn('[identity] Sessão rejeitada:', err.message);
+        return null;
+    }
+}
+
 function getUserIdFromClaims(claims) {
     if (!claims || typeof claims !== 'object') return null;
     return claims.user_id || claims.sub || claims.studentId || claims.id_usuario || null;
@@ -286,6 +343,8 @@ function getNivelFromClaims(claims) {
 
 module.exports = {
     verifyAndDecode,
+    issueSessionToken,
+    SESSION_ISSUER,
     getUserIdFromClaims,
     getTurmaIdFromClaims,
     getPresenceStatusFromClaims,

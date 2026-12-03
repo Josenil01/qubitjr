@@ -195,3 +195,31 @@ describe('identity.getPresenceStatusFromClaims', () => {
         expect(getPresenceStatusFromClaims({})).toBeNull();
     });
 });
+
+describe('identity — sessão do QubitJr (troca do token de 1 h)', () => {
+    const { issueSessionToken } = require('./identity');
+
+    beforeEach(() => { process.env.QUBITJR_SESSION_SECRET = 'session-secret'; });
+    afterEach(() => { delete process.env.QUBITJR_SESSION_SECRET; });
+
+    it('emite sessão com as claims de identidade e verifica localmente, sem rede', async () => {
+        const s = issueSessionToken({ sub: 'aluno1', id_usuario: 'aluno1', role: 'aluno', turma_id: 't1', iss: 'x', jti: 'y' });
+        const claims = await verifyAndDecode(s.token);
+        expect(claims).toMatchObject({ sub: 'aluno1', role: 'aluno', turma_id: 't1', iss: 'qubitjr-session' });
+        expect(claims.jti).toBeUndefined();
+        expect(verifyStudentToken).not.toHaveBeenCalled();
+    });
+
+    it('rejeita sessão adulterada ou assinada com outro segredo', async () => {
+        const s = issueSessionToken({ sub: 'aluno1' });
+        await expect(verifyAndDecode(s.token.slice(0, -2) + 'xx')).resolves.toBeNull();
+        const forged = jwt.sign({ sub: 'a' }, 'outro', { issuer: 'qubitjr-session' });
+        await expect(verifyAndDecode(forged)).resolves.toBeNull();
+    });
+
+    it('não emite sessão sem identidade ou sem segredo', () => {
+        expect(issueSessionToken({ role: 'aluno' })).toBeNull();
+        delete process.env.QUBITJR_SESSION_SECRET;
+        expect(issueSessionToken({ sub: 'a' })).toBeNull();
+    });
+});
