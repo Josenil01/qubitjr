@@ -162,6 +162,11 @@ async function verifyStudentToken(token) {
         // O token novo (2026-12) faz o verify-token devolver o role; sem ele
         // (token Firebase antigo) o chamador cai no peek do payload.
         ...(body.role ? { role: body.role } : {}),
+        // Nível/ano escolar, se a HelloYotta mandar (mesmos nomes aceitos por
+        // identity.js#getNivelFromClaims). Opcional: /assignments/active não
+        // filtra por nível, só o registro de missão usa (lado do professor).
+        ...(body.nivel ? { nivel: body.nivel } : {}),
+        ...(body.grade ? { grade: body.grade } : {}),
     };
 }
 
