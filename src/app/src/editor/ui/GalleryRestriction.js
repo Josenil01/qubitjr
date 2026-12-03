@@ -10,7 +10,8 @@
  * zerados), UI.js (bandeira bloqueada) e Stage.js/Thumbs.js/LiveMirror.js
  * (sombra de posicionamento no palco - ver StagePlacementGhost.js).
  *
- * Existe como arquivo À PARTE, sem importar nada além de si mesmo, só pra
+ * Existe como arquivo À PARTE, sem importar nada além do helper puro
+ * shared/characterIdentity.mjs (que Library.js já importa), só pra
  * EVITAR que Library.js precise importar AssignmentBadge.js diretamente.
  * Library.js é importado por UI.js, que por sua vez é importado por
  * entry/player.js - o viewer PÚBLICO e read-only de projetos compartilhados
@@ -27,6 +28,8 @@
  * AssignmentBadge.js) - getGalleryRestriction() simplesmente devolve null
  * (sem restrição) nesse caso, o mesmo "sem missão ativa" de sempre.
  */
+
+import {canonicalCharacterMd5} from '../../../../../shared/characterIdentity.mjs';
 
 let provider = null;
 
