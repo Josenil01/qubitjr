@@ -223,3 +223,23 @@ describe('identity — sessão do QubitJr (troca do token de 1 h)', () => {
         expect(issueSessionToken({ sub: 'a' })).toBeNull();
     });
 });
+
+describe('identity — token original da HelloYotta dentro da sessão (claim hy)', () => {
+    const { issueSessionToken } = require('./identity');
+    beforeEach(() => { process.env.QUBITJR_SESSION_SECRET = 'session-secret'; });
+    afterEach(() => { delete process.env.QUBITJR_SESSION_SECRET; });
+
+    it('embute o token original e o devolve ao verificar a sessão', async () => {
+        const original = fakeJwt({ sub: 'p1', role: 'professor', iss: 'helloyotta-auth' });
+        const s = issueSessionToken({ sub: 'p1', role: 'professor' }, original);
+        const claims = await verifyAndDecode(s.token);
+        expect(claims.hy).toBe(original);
+    });
+
+    it('não embute sessão dentro de sessão nem token ausente', async () => {
+        const first = issueSessionToken({ sub: 'p1' }, undefined);
+        expect((await verifyAndDecode(first.token)).hy).toBeUndefined();
+        const second = issueSessionToken({ sub: 'p1' }, first.token);
+        expect((await verifyAndDecode(second.token)).hy).toBeUndefined();
+    });
+});

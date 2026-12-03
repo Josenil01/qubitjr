@@ -103,7 +103,7 @@ router.get('/classroom/:turmaId/missions', async (req, res) => {
 
     let roster;
     try {
-        roster = await getClassroomRoster(req.rawToken, req.userId, turmaId);
+        roster = await getClassroomRoster(req.upstreamToken, req.userId, turmaId);
     } catch (err) {
         console.error('[teacher] HelloYotta error:', err);
         return res.status(502).json({ error: 'Falha ao consultar HelloYotta' });
@@ -163,7 +163,7 @@ router.get('/classroom/:turmaId/students', async (req, res) => {
 
     let roster;
     try {
-        roster = await getClassroomRoster(req.rawToken, req.userId, turmaId);
+        roster = await getClassroomRoster(req.upstreamToken, req.userId, turmaId);
     } catch (err) {
         console.error('[teacher] HelloYotta error:', err);
         return res.status(502).json({ error: 'Falha ao consultar HelloYotta' });
@@ -286,7 +286,7 @@ router.get('/credits', async (req, res) => {
     }
 
     try {
-        const balance = await credits.syncBalance(req.rawToken, req.userId);
+        const balance = await credits.syncBalance(req.upstreamToken, req.userId);
         res.json({ balance });
     } catch (err) {
         console.error('[teacher] GET credits error:', err);
@@ -315,7 +315,7 @@ router.post('/session/start', async (req, res) => {
 
     let roster;
     try {
-        roster = await getClassroomRoster(req.rawToken, req.userId, turmaId);
+        roster = await getClassroomRoster(req.upstreamToken, req.userId, turmaId);
     } catch (err) {
         console.error('[teacher] HelloYotta error:', err);
         return res.status(502).json({ error: 'Falha ao consultar HelloYotta' });

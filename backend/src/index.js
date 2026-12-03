@@ -133,7 +133,7 @@ async function identityMiddleware(req, res, next) {
   }
 
   const token = authHeader.slice(7);
-  req.rawToken = token; // repassado como Bearer pra HelloYotta em chamadas server-to-server (ver routes/teacher.js)
+  req.rawToken = token; // só pra reverificar; chamadas à HelloYotta usam req.upstreamToken (abaixo)
 
   // 1. JWT real tem prioridade em qualquer AUTH_MODE.
   //    Professor: verificado localmente (HMAC). Aluno: verificado remotamente
@@ -149,6 +149,9 @@ async function identityMiddleware(req, res, next) {
   if (jwtUserId) {
     req.userId = jwtUserId;
     req.claims = claims;
+    // Token a repassar à HelloYotta em chamadas servidor-a-servidor: numa sessão
+    // do QubitJr é o token original embutido (claim `hy`); senão, o próprio.
+    req.upstreamToken = (claims && claims.hy) || token;
     req.turmaId = getTurmaIdFromClaims(claims);
     req.presenceStatus = getPresenceStatusFromClaims(claims);
     // 'professor' | null - só o token de professor carrega essa claim (ver
@@ -225,7 +228,7 @@ app.post(['/auth/session', '/api/auth/session'], (req, res) => {
   if (claims && claims.iss === SESSION_ISSUER) {
     return res.json({ token: req.rawToken, expiresAt: claims.exp * 1000 });
   }
-  const session = issueSessionToken(claims);
+  const session = issueSessionToken(claims, req.rawToken);
   if (!session) return res.status(503).json({ error: 'SESSION_UNAVAILABLE' });
   res.json(session);
 });

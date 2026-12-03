@@ -270,7 +270,7 @@ function getSessionSecret() {
     return base ? crypto.createHmac('sha256', base).update('qubitjr-session-v1').digest('hex') : null;
 }
 
-function issueSessionToken(claims) {
+function issueSessionToken(claims, upstreamToken) {
     const secret = getSessionSecret();
     if (!secret || !claims) return null;
     const payload = {};
@@ -278,6 +278,14 @@ function issueSessionToken(claims) {
         if (claims[k] !== undefined && claims[k] !== null) payload[k] = claims[k];
     }
     if (!getUserIdFromClaims(payload)) return null;
+    // Token ORIGINAL da HelloYotta, guardado só pra chamadas servidor-a-servidor
+    // (roster, créditos - ver index.js req.upstreamToken): a HelloYotta não
+    // reconhece a nossa sessão. Vale o que o original valer (1 h); depois disso
+    // essas chamadas voltam a falhar até uma nova abertura pela URL deles.
+    if (typeof upstreamToken === 'string' && upstreamToken && !upstreamToken.startsWith('Bearer')
+        && (decodeJwtPayloadUnsafe(upstreamToken) || {}).iss !== SESSION_ISSUER) {
+        payload.hy = upstreamToken;
+    }
     // Sem `exp` do token original não limitamos a sessão por ele; com `exp`
     // a sessão NÃO passa de SESSION_TTL_SECONDS (o token de 1 h é só a
     // credencial da troca, não o teto da sessão).
