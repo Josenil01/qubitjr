@@ -40,11 +40,34 @@ let _scaleByMd5 = null;
 
 let _library = null;
 
+/**
+ * md5 dos personagens marcados `"legacy": true` em media.json - os originais
+ * do ScratchJr que a galeria livre já esconde (Library.js#currentSprites).
+ * Vários têm um gêmeo HY- (chibi) com o MESMO rótulo em pt.json (ex.:
+ * Whale.svg e HY-Baleia.svg, ambos "Baleia"), e a IA podia escolher o antigo:
+ * o aluno via a baleia chibi na dica/galeria e a baleia original no palco e
+ * na área de programação. Falha de leitura = nenhum legado excluído (mesmo
+ * comportamento de antes).
+ */
+function loadLegacyMd5s() {
+    const legacy = new Set();
+    try {
+        const media = JSON.parse(fs.readFileSync(MEDIA_JSON_PATH, 'utf8'));
+        for (const spr of Array.isArray(media.sprites) ? media.sprites : []) {
+            if (spr.md5 && spr.legacy === true) legacy.add(spr.md5);
+        }
+    } catch (err) {
+        console.warn('[activityAssetLibrary] Falha ao ler legados de', MEDIA_JSON_PATH, '- nenhum personagem será excluído:', err.message);
+    }
+    return legacy;
+}
+
 function loadLibrary() {
     if (_library) return _library;
 
     const backgrounds = [];
     const characters = [];
+    const legacyMd5s = loadLegacyMd5s();
 
     try {
         const raw = fs.readFileSync(PT_LOCALIZATION_PATH, 'utf8');
@@ -53,6 +76,7 @@ function loadLibrary() {
             if (key.startsWith('BACKGROUND_')) {
                 backgrounds.push({ md5: key.slice('BACKGROUND_'.length), displayName: strings[key] });
             } else if (key.startsWith('CHARACTER_')) {
+                if (legacyMd5s.has(key.slice('CHARACTER_'.length))) continue;
                 characters.push({ md5: key.slice('CHARACTER_'.length), displayName: strings[key] });
             }
         }
