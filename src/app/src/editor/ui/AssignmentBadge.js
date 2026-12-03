@@ -1044,7 +1044,6 @@ export default class AssignmentBadge {
         const readyHint = action.hint; // action.kind === 'hint'
         recordHintEvent(readyHint.id, 'shown');
         AssignmentBadge._showCoachModal({
-            icon: '💡',
             text: readyHint.text,
             extraClass: 'assignmentCoachCard',
             characterMd5: readyHint.when && readyHint.when.characterMd5,
@@ -1376,8 +1375,6 @@ export default class AssignmentBadge {
         // Sem onclick no fundo - só o botão "Fechar" dentro do cartão fecha
         // (ver CLOSE_DELAY_MS no topo do arquivo).
         const card = newHTML('div', 'assignmentCompleteCard assignmentCoachCard assignmentHintsPanelCard', hintsPanelEl);
-        const emoji = newHTML('div', 'assignmentCompleteEmoji', card);
-        emoji.textContent = '💡';
         // Miniatura do personagem da dica (mesmo padrão de _showCoachModal,
         // ver characterThumbSrc) - sem isto o painel navegável mostrava só o
         // texto, diferente do modal automático de dica/alerta, que sempre

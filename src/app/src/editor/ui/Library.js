@@ -9,6 +9,7 @@ import Events from '../../utils/Events.js';
 import Localization from '../../utils/Localization.js';
 import ScratchAudio from '../../utils/ScratchAudio.js';
 import {getGalleryRestriction, isCharacterAtLimit} from './GalleryRestriction.js';
+import {isStudentSession} from '../../utils/userRole.js';
 import {canonicalCharacterMd5} from '../../../../../shared/characterIdentity.mjs';
 import {gn, newHTML, scaleMultiplier,
     getDocumentWidth, getDocumentHeight, setProps, newCanvas, frame} from '../../utils/lib.js';
@@ -420,6 +421,10 @@ export default class Library {
             clearEvents(evt, tb);
         };
         function holdit () {
+            // O aluno nunca apaga personagem da galeria (segurar não abre o X).
+            if (type == 'costumes' && isStudentSession()) {
+                return;
+            }
             var repeat = function () {
                 tb.onmouseup = undefined;
                 window.onmouseup = undefined;

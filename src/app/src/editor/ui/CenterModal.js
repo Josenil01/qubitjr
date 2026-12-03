@@ -36,7 +36,7 @@ export function closeCenterModal () {
 }
 
 /**
- * @param {string} [opts.icon] emoji do topo - default '💡'.
+ * @param {string} [opts.icon] emoji do topo - omitido, não mostra nenhum.
  * @param {string} [opts.title] título em destaque - omitido pula o elemento
  *   por completo (card fica só ícone+texto, sem cabeçalho).
  * @param {string} [opts.text] corpo do balão.
@@ -76,8 +76,12 @@ export function showCenterModal ({
     // de sempre: nunca um clique acidental fora dispensa o aviso).
     const cardClass = 'assignmentCompleteCard' + (extraClass ? (' ' + extraClass) : '');
     const card = newHTML('div', cardClass, modalEl);
-    const emoji = newHTML('div', 'assignmentCompleteEmoji', card);
-    emoji.textContent = icon || '💡';
+    // Sem `icon` não há emoji nenhum (layout mais limpo - as dicas não têm
+    // mais a lâmpada no topo).
+    if (icon) {
+        const emoji = newHTML('div', 'assignmentCompleteEmoji', card);
+        emoji.textContent = icon;
+    }
     if (thumbSrc) {
         const thumb = newHTML('img', 'assignmentCompleteThumb', card);
         thumb.src = thumbSrc;
