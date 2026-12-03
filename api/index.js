@@ -61,6 +61,7 @@ const SHARED_ESM_SPECIFIERS = [
   '../shared/detailedManifest.mjs',
   '../shared/hintSchema.mjs',
   '../shared/hintAlignment.mjs',
+  '../shared/characterIdentity.mjs',
 ];
 
 let preloadPromise = null;
