@@ -526,16 +526,37 @@ router.get('/active', async (req, res) => {
             return res.json({ assignment: null });
         }
 
-        const { data: assignment, error: assignmentErr } = await supabase
-            .from('assignments')
-            .select('id, project_name, requirements, hints, nivel, turma_id, template_id')
-            .eq('turma_id', turmaId)
-            .eq('active', true)
-            .order('created_at', { ascending: false })
-            .limit(1)
-            .maybeSingle();
+        const ASSIGNMENT_COLS = 'id, project_name, requirements, hints, nivel, turma_id, template_id';
+        let assignment = null;
 
-        if (assignmentErr) throw assignmentErr;
+        // ?assignmentId=<id da ativação> (link do aluno vindo da HelloYotta):
+        // abre EXATAMENTE essa missão, mesmo que não seja mais a ativa. Só vale
+        // se a ativação pertencer à turma do token (turma_id) - id de outra
+        // turma/inexistente/inválido é ignorado e cai na regra padrão abaixo.
+        const requestedId = /^\d+$/.test(String(req.query.assignmentId || '')) ? parseInt(req.query.assignmentId, 10) : null;
+        if (requestedId) {
+            const { data: requested, error: requestedErr } = await supabase
+                .from('assignments')
+                .select(ASSIGNMENT_COLS)
+                .eq('id', requestedId)
+                .eq('turma_id', turmaId)
+                .maybeSingle();
+            if (requestedErr) throw requestedErr;
+            assignment = requested || null;
+        }
+
+        if (!assignment) {
+            const { data: activeRow, error: assignmentErr } = await supabase
+                .from('assignments')
+                .select(ASSIGNMENT_COLS)
+                .eq('turma_id', turmaId)
+                .eq('active', true)
+                .order('created_at', { ascending: false })
+                .limit(1)
+                .maybeSingle();
+            if (assignmentErr) throw assignmentErr;
+            assignment = activeRow;
+        }
         if (!assignment) return res.json({ assignment: null });
 
         const { data: existingProject, error: projectErr } = await supabase

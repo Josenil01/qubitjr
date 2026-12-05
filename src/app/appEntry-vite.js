@@ -191,7 +191,16 @@ window.ScratchJrRouter = {
     };
     const base = pages[page] || '/index.html';
     const token = _getAuthTokenForNav();
-    window.location.href = token ? base + '?token=' + encodeURIComponent(token) : base;
+    let qs = token ? '?token=' + encodeURIComponent(token) : '';
+    // Link da HelloYotta com assignmentId=<ativação da turma>: carrega até a
+    // lobby (splash -> home.html), onde lobby/AssignmentNotice.js o consome.
+    if (page === 'lobby' || page === 'home') {
+      try {
+        const aid = new URLSearchParams(window.location.search).get('assignmentId');
+        if (aid && /^\d+$/.test(aid)) qs += (qs ? '&' : '?') + 'assignmentId=' + aid;
+      } catch (_) {}
+    }
+    window.location.href = base + qs;
   }
 };
 

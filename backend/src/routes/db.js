@@ -132,7 +132,7 @@ function countPages(jsonStr) {
  * role: 'professor' | 'admin' | null (ver identityMiddleware em index.js) -
  * isenta o professor/ADM do limite diário de criação de projetos abaixo.
  */
-async function buildMutationQuery(supabase, sql, values = [], userId = null, role = null) {
+async function buildMutationQuery(supabase, sql, values = [], userId = null, role = null, turmaId = null) {
   const sqlLower = sql.toLowerCase().trim();
   let valIdx = 0;
   const nextVal = () => sanitizeValue(values[valIdx++]);
@@ -161,6 +161,18 @@ async function buildMutationQuery(supabase, sql, values = [], userId = null, rol
     // exato; se achar, devolvemos ele em vez de inserir de novo - no mesmo
     // formato que o insert normal retorna ({ data: [...], error: null }),
     // já que o caller em /stmt lê result.data[0].id etc.
+    // Aluno só pode vincular projeto a missão da PRÓPRIA turma (o assignmentId
+    // pode vir de um link/URL editável). Missão inexistente ou sem turma no
+    // token (dev/mock) não bloqueia - comportamento anterior preservado.
+    if (table === 'projects' && userId && data.assignment_id && turmaId && role !== 'professor' && role !== 'admin') {
+      const { data: target } = await supabase
+        .from('assignments').select('turma_id').eq('id', data.assignment_id).maybeSingle();
+      if (target && target.turma_id && String(target.turma_id) !== String(turmaId)) {
+        const forbidden = new Error('ASSIGNMENT_NOT_IN_CLASS');
+        forbidden.status = 403;
+        throw forbidden;
+      }
+    }
     if (table === 'projects' && userId && data.assignment_id) {
       const { data: existingRows, error: existingErr } = await supabase
         .from('projects')
@@ -357,7 +369,7 @@ router.post('/stmt', async (req, res) => {
 
     if (sqlStr) {
       console.log(`[DB Stmt] SQL: ${sqlStr.substring(0, 120)}`);
-      const { data, error } = await buildMutationQuery(supabase, sqlStr, values, req.userId, req.role);
+      const { data, error } = await buildMutationQuery(supabase, sqlStr, values, req.userId, req.role, req.turmaId);
       if (error) { console.error('Stmt error:', error); return res.status(500).json({ error: 'Statement failed', message: error.message }); }
       return res.json({ success: true, changes: data ? data.length : 1, data });
     }
@@ -418,7 +430,7 @@ router.post('/transaction', async (req, res) => {
       const sqlStr = s.sql || s.stmt;
       let result;
       if (sqlStr) {
-        result = await buildMutationQuery(supabase, sqlStr, s.values || [], req.userId, req.role);
+        result = await buildMutationQuery(supabase, sqlStr, s.values || [], req.userId, req.role, req.turmaId);
       } else {
         const { action, table, data, id } = s;
         requireOwnerIdentity(table, req.userId);

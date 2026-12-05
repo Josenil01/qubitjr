@@ -61,10 +61,30 @@ function apiFetch (path, options) {
 }
 
 export default class AssignmentNotice {
+    // Link da HelloYotta com assignmentId=<ativação da turma> (propagado da
+    // splash por ScratchJrRouter.navigateTo). Lê e REMOVE da URL (replaceState)
+    // pra voltar do editor à lobby não reabrir a missão em loop.
+    static _consumeRequestedId () {
+        try {
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('assignmentId');
+            if (id === null) {
+                return null;
+            }
+            params.delete('assignmentId');
+            const qs = params.toString();
+            history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : '') + window.location.hash);
+            return /^\d+$/.test(id) ? id : null;
+        } catch (_) {
+            return null;
+        }
+    }
+
     static async init () {
+        const requestedId = AssignmentNotice._consumeRequestedId();
         let res;
         try {
-            res = await apiFetch('/assignments/active');
+            res = await apiFetch('/assignments/active' + (requestedId ? '?assignmentId=' + requestedId : ''));
         } catch (err) {
             console.warn('[AssignmentNotice] /assignments/active falhou:', err && err.message);
             return;
@@ -79,6 +99,19 @@ export default class AssignmentNotice {
             return;
         }
         const assignment = data.assignment;
+        // Missão pedida no link: abre ESSA, sem depender da "ativa"/do
+        // autostart. Já iniciada -> reabre o projeto do aluno; senão cria.
+        if (requestedId && String(assignment.id) === String(requestedId)) {
+            if (assignment.existingProjectId) {
+                let tok = '';
+                try { tok = window.__AUTH_TOKEN__ || sessionStorage.getItem('scratchjr_auth_token') || ''; } catch (_) {}
+                window.location.href = '/editor.html?pmd5=' + encodeURIComponent(assignment.existingProjectId) +
+                    '&mode=edit' + (tok ? '&token=' + encodeURIComponent(tok) : '');
+            } else {
+                AssignmentNotice._gotoEditorForMission(assignment);
+            }
+            return;
+        }
         if (assignment.existingProjectId) {
             // Missão já iniciada - já aparece como projeto comum na lista
             // da lobby, e o badge/banner de AssignmentBadge.js assume
