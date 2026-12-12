@@ -4411,7 +4411,7 @@
       "height": 300,
       "ext": "svg",
       "name": "Resto de maçã",
-      "scale": 0.5,
+      "scale": 0.2,
       "order": "characters,27 Lixo e reciclagem",
       "tags": [
         "characters",
@@ -4424,7 +4424,7 @@
       "height": 300,
       "ext": "svg",
       "name": "Lata de refrigerante amassada",
-      "scale": 0.5,
+      "scale": 0.2,
       "order": "characters,27 Lixo e reciclagem",
       "tags": [
         "characters",
@@ -4437,7 +4437,7 @@
       "height": 300,
       "ext": "svg",
       "name": "Sacola plástica",
-      "scale": 0.5,
+      "scale": 0.22,
       "order": "characters,27 Lixo e reciclagem",
       "tags": [
         "characters",
@@ -4450,7 +4450,7 @@
       "height": 300,
       "ext": "svg",
       "name": "Garrafa de vidro quebrada",
-      "scale": 0.5,
+      "scale": 0.22,
       "order": "characters,27 Lixo e reciclagem",
       "tags": [
         "characters",
@@ -4463,7 +4463,7 @@
       "height": 300,
       "ext": "svg",
       "name": "Papel amassado",
-      "scale": 0.5,
+      "scale": 0.2,
       "order": "characters,27 Lixo e reciclagem",
       "tags": [
         "characters",
@@ -4476,7 +4476,7 @@
       "height": 240,
       "ext": "svg",
       "name": "Locomotiva",
-      "scale": 0.55,
+      "scale": 0.45,
       "order": "characters,24 Transportes",
       "tags": [
         "characters",
@@ -4489,7 +4489,7 @@
       "height": 220,
       "ext": "svg",
       "name": "Vagão de passageiros",
-      "scale": 0.55,
+      "scale": 0.45,
       "order": "characters,24 Transportes",
       "tags": [
         "characters",
@@ -4515,7 +4515,7 @@
       "height": 200,
       "ext": "svg",
       "name": "Mala de viagem",
-      "scale": 0.45,
+      "scale": 0.3,
       "order": "characters,23 Objetos",
       "tags": [
         "characters",
@@ -4528,7 +4528,7 @@
       "height": 100,
       "ext": "svg",
       "name": "Bilhete de trem",
-      "scale": 0.45,
+      "scale": 0.25,
       "order": "characters,23 Objetos",
       "tags": [
         "characters",
@@ -4541,7 +4541,7 @@
       "height": 180,
       "ext": "svg",
       "name": "Relógio de estação",
-      "scale": 0.45,
+      "scale": 0.3,
       "order": "characters,23 Objetos",
       "tags": [
         "characters",
@@ -4554,7 +4554,7 @@
       "height": 300,
       "ext": "svg",
       "name": "Veterinária",
-      "scale": 0.5,
+      "scale": 0.42,
       "order": "characters,02 Profissoes",
       "tags": [
         "characters",
@@ -4567,7 +4567,7 @@
       "height": 300,
       "ext": "svg",
       "name": "Bombeiro",
-      "scale": 0.5,
+      "scale": 0.42,
       "order": "characters,02 Profissoes",
       "tags": [
         "characters",
@@ -4580,7 +4580,7 @@
       "height": 300,
       "ext": "svg",
       "name": "Padeiro",
-      "scale": 0.5,
+      "scale": 0.42,
       "order": "characters,02 Profissoes",
       "tags": [
         "characters",
@@ -4593,7 +4593,7 @@
       "height": 300,
       "ext": "svg",
       "name": "Inventora",
-      "scale": 0.5,
+      "scale": 0.42,
       "order": "characters,02 Profissoes",
       "tags": [
         "characters",
@@ -4606,7 +4606,7 @@
       "height": 220,
       "ext": "svg",
       "name": "Pão",
-      "scale": 0.4,
+      "scale": 0.25,
       "order": "characters,11 Alimentos",
       "tags": [
         "characters",
@@ -4619,7 +4619,7 @@
       "height": 300,
       "ext": "svg",
       "name": "Barraca de acampamento",
-      "scale": 0.6,
+      "scale": 0.45,
       "order": "characters,20 Construcoes",
       "tags": [
         "characters",
@@ -4632,7 +4632,7 @@
       "height": 300,
       "ext": "svg",
       "name": "Casa de concha",
-      "scale": 0.6,
+      "scale": 0.45,
       "order": "characters,20 Construcoes",
       "tags": [
         "characters",
@@ -4645,7 +4645,7 @@
       "height": 300,
       "ext": "svg",
       "name": "Arco de coral",
-      "scale": 0.6,
+      "scale": 0.45,
       "order": "characters,20 Construcoes",
       "tags": [
         "characters",
@@ -4658,7 +4658,7 @@
       "height": 300,
       "ext": "svg",
       "name": "Casa de nuvem",
-      "scale": 0.6,
+      "scale": 0.45,
       "order": "characters,20 Construcoes",
       "tags": [
         "characters",
@@ -4671,7 +4671,7 @@
       "height": 300,
       "ext": "svg",
       "name": "Castelo flutuante",
-      "scale": 0.6,
+      "scale": 0.5,
       "order": "characters,20 Construcoes",
       "tags": [
         "characters",
@@ -4684,7 +4684,7 @@
       "height": 220,
       "ext": "svg",
       "name": "Pedestal de museu",
-      "scale": 0.4,
+      "scale": 0.35,
       "order": "characters,21 Moveis",
       "tags": [
         "characters",
@@ -4697,7 +4697,7 @@
       "height": 240,
       "ext": "svg",
       "name": "Bancada de trabalho",
-      "scale": 0.55,
+      "scale": 0.4,
       "order": "characters,21 Moveis",
       "tags": [
         "characters",
@@ -4710,7 +4710,7 @@
       "height": 220,
       "ext": "svg",
       "name": "Caixa de transporte",
-      "scale": 0.4,
+      "scale": 0.3,
       "order": "characters,23 Objetos",
       "tags": [
         "characters",
@@ -4723,7 +4723,7 @@
       "height": 220,
       "ext": "svg",
       "name": "Estetoscópio",
-      "scale": 0.4,
+      "scale": 0.22,
       "order": "characters,23 Objetos",
       "tags": [
         "characters",
@@ -4736,7 +4736,7 @@
       "height": 220,
       "ext": "svg",
       "name": "Curativo",
-      "scale": 0.4,
+      "scale": 0.25,
       "order": "characters,23 Objetos",
       "tags": [
         "characters",
@@ -4749,7 +4749,7 @@
       "height": 220,
       "ext": "svg",
       "name": "Comedouro",
-      "scale": 0.4,
+      "scale": 0.22,
       "order": "characters,23 Objetos",
       "tags": [
         "characters",
@@ -4762,7 +4762,7 @@
       "height": 220,
       "ext": "svg",
       "name": "Mangueira de bombeiros",
-      "scale": 0.4,
+      "scale": 0.28,
       "order": "characters,23 Objetos",
       "tags": [
         "characters",
@@ -4775,7 +4775,7 @@
       "height": 220,
       "ext": "svg",
       "name": "Capacete de bombeiro",
-      "scale": 0.4,
+      "scale": 0.22,
       "order": "characters,23 Objetos",
       "tags": [
         "characters",
@@ -4788,7 +4788,7 @@
       "height": 300,
       "ext": "svg",
       "name": "Escada de resgate",
-      "scale": 0.6,
+      "scale": 0.5,
       "order": "characters,23 Objetos",
       "tags": [
         "characters",
@@ -4801,7 +4801,7 @@
       "height": 220,
       "ext": "svg",
       "name": "Fóssil",
-      "scale": 0.4,
+      "scale": 0.22,
       "order": "characters,23 Objetos",
       "tags": [
         "characters",
@@ -4814,7 +4814,7 @@
       "height": 220,
       "ext": "svg",
       "name": "Pegada de dinossauro",
-      "scale": 0.4,
+      "scale": 0.2,
       "order": "characters,23 Objetos",
       "tags": [
         "characters",
@@ -4827,7 +4827,7 @@
       "height": 220,
       "ext": "svg",
       "name": "Lupa",
-      "scale": 0.4,
+      "scale": 0.2,
       "order": "characters,23 Objetos",
       "tags": [
         "characters",
@@ -4840,7 +4840,7 @@
       "height": 220,
       "ext": "svg",
       "name": "Cantil",
-      "scale": 0.4,
+      "scale": 0.2,
       "order": "characters,23 Objetos",
       "tags": [
         "characters",
@@ -4853,7 +4853,7 @@
       "height": 220,
       "ext": "svg",
       "name": "Saco de dormir",
-      "scale": 0.4,
+      "scale": 0.3,
       "order": "characters,23 Objetos",
       "tags": [
         "characters",
@@ -4866,7 +4866,7 @@
       "height": 220,
       "ext": "svg",
       "name": "Cesta de pães",
-      "scale": 0.4,
+      "scale": 0.25,
       "order": "characters,23 Objetos",
       "tags": [
         "characters",
@@ -4879,7 +4879,7 @@
       "height": 220,
       "ext": "svg",
       "name": "Bandeja",
-      "scale": 0.4,
+      "scale": 0.25,
       "order": "characters,23 Objetos",
       "tags": [
         "characters",
@@ -4892,7 +4892,7 @@
       "height": 220,
       "ext": "svg",
       "name": "Microfone",
-      "scale": 0.4,
+      "scale": 0.22,
       "order": "characters,23 Objetos",
       "tags": [
         "characters",
@@ -4905,7 +4905,7 @@
       "height": 300,
       "ext": "svg",
       "name": "Violão",
-      "scale": 0.45,
+      "scale": 0.3,
       "order": "characters,23 Objetos",
       "tags": [
         "characters",
@@ -4918,7 +4918,7 @@
       "height": 160,
       "ext": "svg",
       "name": "Teclado musical",
-      "scale": 0.5,
+      "scale": 0.35,
       "order": "characters,23 Objetos",
       "tags": [
         "characters",
@@ -4931,7 +4931,7 @@
       "height": 220,
       "ext": "svg",
       "name": "Tambor",
-      "scale": 0.4,
+      "scale": 0.25,
       "order": "characters,23 Objetos",
       "tags": [
         "characters",
@@ -4944,7 +4944,7 @@
       "height": 220,
       "ext": "svg",
       "name": "Fone de ouvido",
-      "scale": 0.4,
+      "scale": 0.2,
       "order": "characters,23 Objetos",
       "tags": [
         "characters",
@@ -4957,7 +4957,7 @@
       "height": 220,
       "ext": "svg",
       "name": "Caixa de som",
-      "scale": 0.4,
+      "scale": 0.28,
       "order": "characters,23 Objetos",
       "tags": [
         "characters",
@@ -4970,7 +4970,7 @@
       "height": 220,
       "ext": "svg",
       "name": "Baú submarino",
-      "scale": 0.4,
+      "scale": 0.3,
       "order": "characters,23 Objetos",
       "tags": [
         "characters",
@@ -4983,7 +4983,7 @@
       "height": 220,
       "ext": "svg",
       "name": "Pérola",
-      "scale": 0.4,
+      "scale": 0.2,
       "order": "characters,23 Objetos",
       "tags": [
         "characters",
@@ -4996,7 +4996,7 @@
       "height": 240,
       "ext": "svg",
       "name": "Caminhão de bombeiros",
-      "scale": 0.55,
+      "scale": 0.45,
       "order": "characters,24 Transportes",
       "tags": [
         "characters",
@@ -5009,7 +5009,7 @@
       "height": 220,
       "ext": "svg",
       "name": "Bolhas",
-      "scale": 0.4,
+      "scale": 0.25,
       "order": "characters,26 Gestos e simbolos",
       "tags": [
         "characters",
@@ -5022,7 +5022,7 @@
       "height": 240,
       "ext": "svg",
       "name": "Esqueleto de dinossauro",
-      "scale": 0.55,
+      "scale": 0.45,
       "order": "characters,14 Fantasia e dinossauros",
       "tags": [
         "characters",
@@ -5035,7 +5035,7 @@
       "height": 220,
       "ext": "svg",
       "name": "Robô",
-      "scale": 0.4,
+      "scale": 0.3,
       "order": "characters,14 Fantasia e dinossauros",
       "tags": [
         "characters",
@@ -5048,7 +5048,7 @@
       "height": 300,
       "ext": "svg",
       "name": "Ponte de arco-íris",
-      "scale": 0.6,
+      "scale": 0.5,
       "order": "characters,20 Construcoes",
       "tags": [
         "characters",
@@ -5061,7 +5061,7 @@
       "height": 220,
       "ext": "svg",
       "name": "Cone de sinalização",
-      "scale": 0.4,
+      "scale": 0.25,
       "order": "characters,23 Objetos",
       "tags": [
         "characters",
@@ -5074,7 +5074,7 @@
       "height": 220,
       "ext": "svg",
       "name": "Mochila de trilha",
-      "scale": 0.4,
+      "scale": 0.22,
       "order": "characters,23 Objetos",
       "tags": [
         "characters",
@@ -5087,7 +5087,7 @@
       "height": 220,
       "ext": "svg",
       "name": "Lanterna",
-      "scale": 0.4,
+      "scale": 0.25,
       "order": "characters,23 Objetos",
       "tags": [
         "characters",
@@ -5100,7 +5100,7 @@
       "height": 220,
       "ext": "svg",
       "name": "Bússola",
-      "scale": 0.4,
+      "scale": 0.25,
       "order": "characters,23 Objetos",
       "tags": [
         "characters",
@@ -5113,7 +5113,7 @@
       "height": 220,
       "ext": "svg",
       "name": "Caixa registradora",
-      "scale": 0.4,
+      "scale": 0.28,
       "order": "characters,23 Objetos",
       "tags": [
         "characters",
@@ -5126,7 +5126,7 @@
       "height": 220,
       "ext": "svg",
       "name": "Engrenagem",
-      "scale": 0.4,
+      "scale": 0.2,
       "order": "characters,23 Objetos",
       "tags": [
         "characters",
@@ -5139,7 +5139,7 @@
       "height": 220,
       "ext": "svg",
       "name": "Chave de boca",
-      "scale": 0.4,
+      "scale": 0.2,
       "order": "characters,23 Objetos",
       "tags": [
         "characters",
@@ -5152,7 +5152,7 @@
       "height": 220,
       "ext": "svg",
       "name": "Roda",
-      "scale": 0.4,
+      "scale": 0.22,
       "order": "characters,23 Objetos",
       "tags": [
         "characters",
@@ -5165,7 +5165,7 @@
       "height": 220,
       "ext": "svg",
       "name": "Placa submarina",
-      "scale": 0.4,
+      "scale": 0.28,
       "order": "characters,23 Objetos",
       "tags": [
         "characters",
@@ -5178,7 +5178,7 @@
       "height": 240,
       "ext": "svg",
       "name": "Balão",
-      "scale": 0.55,
+      "scale": 0.45,
       "order": "characters,24 Transportes",
       "tags": [
         "characters",
@@ -5191,7 +5191,7 @@
       "height": 240,
       "ext": "svg",
       "name": "Dirigível",
-      "scale": 0.55,
+      "scale": 0.45,
       "order": "characters,24 Transportes",
       "tags": [
         "characters",
@@ -5204,7 +5204,7 @@
       "height": 180,
       "ext": "svg",
       "name": "Mouse",
-      "scale": 0.35,
+      "scale": 0.25,
       "order": "characters,28 Informatica",
       "tags": [
         "characters",
@@ -5217,7 +5217,7 @@
       "height": 300,
       "ext": "svg",
       "name": "Computador de mesa",
-      "scale": 0.5,
+      "scale": 0.35,
       "order": "characters,28 Informatica",
       "tags": [
         "characters",
@@ -5230,7 +5230,7 @@
       "height": 220,
       "ext": "svg",
       "name": "Placa-mãe",
-      "scale": 0.4,
+      "scale": 0.3,
       "order": "characters,28 Informatica",
       "tags": [
         "characters",
@@ -5243,7 +5243,7 @@
       "height": 140,
       "ext": "svg",
       "name": "Memória RAM",
-      "scale": 0.35,
+      "scale": 0.25,
       "order": "characters,28 Informatica",
       "tags": [
         "characters",
@@ -5256,7 +5256,7 @@
       "height": 220,
       "ext": "svg",
       "name": "Cooler",
-      "scale": 0.4,
+      "scale": 0.22,
       "order": "characters,28 Informatica",
       "tags": [
         "characters",
@@ -5269,7 +5269,7 @@
       "height": 180,
       "ext": "svg",
       "name": "Processador",
-      "scale": 0.35,
+      "scale": 0.25,
       "order": "characters,28 Informatica",
       "tags": [
         "characters",
@@ -5282,15 +5282,15 @@
       "height": 220,
       "ext": "svg",
       "name": "Videogame",
-      "scale": 0.45,
+      "scale": 0.3,
       "order": "characters,28 Informatica",
       "tags": [
         "characters",
         "28 Informatica"
       ]
     },
-        {"md5":"HY-Monitor.svg","width":280,"height":240,"ext":"svg","name":"Monitor","scale":0.45,"order":"characters,28 Informatica","tags":["characters","28 Informatica"]},
-        {"md5":"HY-HD.svg","width":220,"height":180,"ext":"svg","name":"HD","scale":0.35,"order":"characters,28 Informatica","tags":["characters","28 Informatica"]}
+        {"md5":"HY-Monitor.svg","width":280,"height":240,"ext":"svg","name":"Monitor","scale":0.35,"order":"characters,28 Informatica","tags":["characters","28 Informatica"]},
+        {"md5":"HY-HD.svg","width":220,"height":180,"ext":"svg","name":"HD","scale":0.25,"order":"characters,28 Informatica","tags":["characters","28 Informatica"]}
   ],
   "sounds": [
     "pop.mp3"
