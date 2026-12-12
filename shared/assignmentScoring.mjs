@@ -70,6 +70,15 @@ const NUMERIC_ARG_TYPES = new Set([
     'wait', 'repeat', 'grow', 'shrink', 'setspeed',
 ]);
 
+/**
+ * Blocos cujo argumento é uma ESCOLHA de menu (string), não um número, mas
+ * que mudam o que o bloco faz - hoje só o pegar/soltar ('grab', argumento
+ * 'pegar' | 'soltar', ver src/app/src/editor/engine/Grab.js). Contados por
+ * valor em byTypeValue igual aos NUMERIC_ARG_TYPES: sem isso uma missão que
+ * pede um pegar E um soltar ficava cumprida com dois "pegar".
+ */
+const CHOICE_ARG_TYPES = new Set(['grab']);
+
 function emptyManifest () {
     return {
         // `present` (added alongside `used`, never replacing it - see docblock
@@ -140,6 +149,13 @@ function walkScript (script, agg) {
             if (!Number.isNaN(numArg)) {
                 const byValue = agg.blocks.byTypeValue[blockType] || {};
                 byValue[numArg] = (byValue[numArg] || 0) + 1;
+                agg.blocks.byTypeValue[blockType] = byValue;
+            }
+        } else if (CHOICE_ARG_TYPES.has(blockType)) {
+            const arg = block[1];
+            if (typeof arg === 'string' && arg !== '' && arg !== 'null') {
+                const byValue = agg.blocks.byTypeValue[blockType] || {};
+                byValue[arg] = (byValue[arg] || 0) + 1;
                 agg.blocks.byTypeValue[blockType] = byValue;
             }
         }

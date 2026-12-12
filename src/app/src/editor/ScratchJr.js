@@ -16,6 +16,7 @@ import ScriptsPane from './ui/ScriptsPane.js';
 import Events from '../utils/Events.js';
 import BlockSpecs from './blocks/BlockSpecs.js';
 import Runtime from './engine/Runtime.js';
+import Grab from './engine/Grab.js';
 import Localization from '../utils/Localization.js';
 import {libInit, gn, scaleMultiplier, newHTML,
     isAndroid, isTablet, getUrlVars, CSSTransition3D, frame} from '../utils/lib.js';
@@ -506,6 +507,11 @@ export default class ScratchJr {
 
     static stopStrips () {
         runtime.stopThreads();
+        // bloco pegar/soltar: o que ainda estava na mão de alguém volta pro
+        // lugar/visibilidade originais e os quadradinhos esvaziam
+        Grab.releaseAll(function (item) {
+            item.goHome();
+        });
         stage.currentPage.updateThumb();
     }
 

@@ -113,6 +113,7 @@ export const BLOCK_LABELS = Object.freeze({
     same: 'tamanho normal',
     show: 'aparecer',
     hide: 'sumir',
+    grab: 'pegar e soltar',
     say: 'falar',
     playsnd: 'som',
     playusersnd: 'som gravado',

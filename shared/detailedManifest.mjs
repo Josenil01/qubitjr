@@ -214,6 +214,10 @@ function walkScriptForDetail (script, agg) {
             agg.blockSequence.push(`say["${arg}"]`);
         } else if (blockType === 'setspeed' && hasRealNumArg && numArg >= 0 && numArg < SPEED_LABELS.length) {
             agg.blockSequence.push(`setspeed[${SPEED_LABELS[numArg]}]`);
+        } else if (blockType === 'grab' && hasRealArg) {
+            // pegar/soltar (src/app/src/editor/engine/Grab.js) - o argumento já
+            // é a palavra em PT-BR ('pegar' | 'soltar')
+            agg.blockSequence.push(`grab[${arg}]`);
         } else if (hasRealNumArg) {
             agg.blockSequence.push(`${blockType}[${numArg}]`);
         } else {

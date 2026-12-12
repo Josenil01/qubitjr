@@ -59,7 +59,7 @@ serverless em `api/`).
 
 ## Estrutura de `src/app/src/`
 
-- `editor/engine/` — motor do palco: `Stage.js`, `Sprite.js`, `Page.js`, `Runtime.js`, `Prims.js` (primitivas de blocos), `Thread.js`.
+- `editor/engine/` — motor do palco: `Stage.js`, `Sprite.js`, `Page.js`, `Runtime.js`, `Prims.js` (primitivas de blocos), `Thread.js`, `Grab.js` (regras do bloco pegar/soltar — opcode `grab`, arg `'pegar'|'soltar'`; quadradinhos desenhados por `ui/GrabHud.js`).
 - `editor/ui/` — UI do editor: `UI.js`, `Palette.js`, `ScriptsPane.js`, `Scripts.js`, `Thumbs.js`, `Project.js`, `Grid.js`, `Library.js`, `Scroll.js`, `Undo.js`, `Alert.js`, `Record.js`.
 - `editor/blocks/` — modelo de blocos: `Block.js`, `BlockSpecs.js`, `BlockArg.js`, `Menu.js`.
 - `painteditor/` — editor de pintura (SVG): `Paint.js`, `PaintAction.js`, `PaintUndo.js`, `Path.js`, `Ghost.js`, `Layer.js`, `Camera.js`, `Transform.js`, `SVGImage.js`, `SVGTools.js`, `PNGCache.js`.

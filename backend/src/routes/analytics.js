@@ -136,7 +136,7 @@ const BLOCK_CATEGORIES = {
     right: 'movimento', left: 'movimento', home: 'movimento', hop: 'movimento',
     repeat: 'fluxo', wait: 'fluxo', setspeed: 'fluxo', stopmine: 'fluxo',
     say: 'aparencia', show: 'aparencia', hide: 'aparencia', grow: 'aparencia',
-    shrink: 'aparencia', same: 'aparencia', setcostume: 'aparencia',
+    shrink: 'aparencia', same: 'aparencia', setcostume: 'aparencia', grab: 'aparencia',
     playsnd: 'som', playusersnd: 'som',
     endstack: 'final', forever: 'final', gotopage: 'final', stopall: 'final',
 };
