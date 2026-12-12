@@ -333,7 +333,7 @@ router.post('/query', async (req, res) => {
     if (sqlStr) {
       console.log(`[DB Query] SQL: ${sqlStr.substring(0, 120)}`, values);
       const { data, error } = await buildSelectQuery(supabase, sqlStr, values, req.userId);
-      if (error) { console.error('Query error:', error); return res.status(500).json({ error: 'Query failed', message: error.message }); }
+      if (error) { return dbFail(res, 'Query failed', error); }
       return res.json({ data: data || [], rowCount: data ? data.length : 0 });
     }
 
@@ -346,7 +346,7 @@ router.post('/query', async (req, res) => {
       query = query.eq('owner', req.userId);
     }
     const { data, error } = await query;
-    if (error) return res.status(500).json({ error: 'Query failed', message: error.message });
+    if (error) return dbFail(res, 'Query failed', error);
     res.json({ data: data || [], rowCount: data ? data.length : 0 });
 
   } catch (err) {
@@ -354,6 +354,22 @@ router.post('/query', async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
+
+/**
+ * Resposta de erro do Supabase. Quando o Supabase/Cloudflare cai (ex.: 526 SSL),
+ * o supabase-js devolve a pagina HTML inteira em error.message — nao repasse
+ * isso ao cliente: responde 503 curto e loga so o titulo.
+ */
+function dbFail(res, label, error) {
+  const msg = String((error && error.message) || error || '');
+  if (/^\s*<(!doctype|html)/i.test(msg)) {
+    const title = (msg.match(/<title>([^<]*)<\/title>/i) || [])[1] || 'resposta HTML';
+    console.error('[DB] Supabase indisponivel:', title.trim());
+    return res.status(503).json({ error: 'Database temporarily unavailable', message: 'Servico de dados indisponivel, tente novamente em instantes.' });
+  }
+  console.error('[DB] ' + label + ':', msg.slice(0, 300));
+  return res.status(500).json({ error: label, message: msg });
+}
 
 /**
  * POST /api/db/stmt
@@ -370,7 +386,7 @@ router.post('/stmt', async (req, res) => {
     if (sqlStr) {
       console.log(`[DB Stmt] SQL: ${sqlStr.substring(0, 120)}`);
       const { data, error } = await buildMutationQuery(supabase, sqlStr, values, req.userId, req.role, req.turmaId);
-      if (error) { console.error('Stmt error:', error); return res.status(500).json({ error: 'Statement failed', message: error.message }); }
+      if (error) { return dbFail(res, 'Statement failed', error); }
       return res.json({ success: true, changes: data ? data.length : 1, data });
     }
 
@@ -405,7 +421,7 @@ router.post('/stmt', async (req, res) => {
     }
 
     const { data: resultData, error } = result;
-    if (error) return res.status(500).json({ error: 'Statement failed', message: error.message });
+    if (error) return dbFail(res, 'Statement failed', error);
     res.json({ success: true, changes: resultData ? resultData.length : 0, data: resultData });
 
   } catch (err) {

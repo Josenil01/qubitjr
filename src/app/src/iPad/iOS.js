@@ -88,7 +88,7 @@ export default class iOS {
                         error.code === 'DAILY_LIMIT_EXCEEDED' ||
                         (error.message && error.message.includes('DAILY_LIMIT_EXCEEDED'))
                     );
-                    fcn({ success: false, changes: 0, limitExceeded: !!isLimitErr });
+                    fcn({ success: false, changes: 0, limitExceeded: !!isLimitErr, dbUnavailable: !!(error && error.code === 'DB_UNAVAILABLE') });
                 }
             });
         } else {

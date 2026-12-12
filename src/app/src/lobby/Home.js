@@ -391,6 +391,8 @@ export default class Home {
     static _handleCreateProjectError (code) {
         if (code === 'DAILY_LIMIT_EXCEEDED') {
             Home._showDailyLimitModal();
+        } else if (code === 'DB_UNAVAILABLE') {
+            Home._showActionErrorModal('O serviço está fora do ar por um instante. Espere um pouco e tente criar de novo.', '🔌');
         } else {
             Home._showActionErrorModal('Não foi possível criar o projeto. Tente novamente.', '⚠️');
         }

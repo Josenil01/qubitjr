@@ -276,6 +276,10 @@ export default class IO {
                 return;
             }
             // result = { success, changes, data: [{id, ...}] } from Supabase INSERT ... SELECT
+            if (result && result.dbUnavailable) {
+                if (errorFcn) errorFcn('DB_UNAVAILABLE');
+                return;
+            }
             var id = null;
             if (result && result.data && result.data[0] && result.data[0].id) {
                 id = String(result.data[0].id);

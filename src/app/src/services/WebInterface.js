@@ -255,6 +255,8 @@ class WebInterface {
         }
         const err = new Error(`HTTP ${response.status}: ${body}`);
         if (response.status === 401) err.code = 'AUTH_EXPIRED';
+        // 503 = banco (Supabase/Cloudflare) fora do ar; ver dbFail em backend/src/routes/db.js
+        if (response.status === 503) err.code = 'DB_UNAVAILABLE';
         throw err;
       }
 
