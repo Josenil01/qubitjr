@@ -1,351 +1,343 @@
-# Graph Report - ScratchJr-Desktop-master  (2026-12-01)
+# Graph Report - src  (2026-12-12)
 
 ## Corpus Check
-- 81 files · ~159,052 words
+- 23 files · ~162,958 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 2381 nodes · 5914 edges · 104 communities (46 shown, 58 thin omitted)
-- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 189 edges (avg confidence: 0.85)
+- 2438 nodes · 6133 edges · 97 communities (45 shown, 52 thin omitted)
+- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 203 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Community Hubs (Navigation)
-- Project: Project
-- Path: Path
-- Scripts: Block
-- Palette: gn()
-- Sprite: Sprite
-- UI: UI
-- Prims: Prims
-- WebInterface: WebInterface
-- Events: Events
-- ScriptsPane: Palette.js
-- PaintAction: PaintAction
-- Home: Home
-- iOS: iOS
-- assignments: assignments.js
-- Transform: Transform
-- Stage: Stage
-- SVGImage: Paint.js
-- Ghost: Ghost
-- Thumbs: Thumbs
-- BlockSpecs: Project.js
-- AssignmentBadge: AssignmentBadge
-- teacher: teacher.js
-- HintEngine: HintEngine.js
-- Paint: Paint
-- ScratchJr: ScratchJr
-- LiveWatch: LiveWatch.js
-- snap.svg-min: snap.svg-min.js
-- SVG2Canvas: SVG2Canvas
-- SVGTools: SVGTools
-- IO: IO
-- Path: .deleteDot()
-- Page: Page
-- Library: Library
-- lib: lib.js
-- Record: Record
-- index: ScratchAudio
-- index: src/index.js
-- Rectangle: Rectangle
-- Layer: Layer
-- BlockArg: BlockArg
-- misc: AssignmentBadge.js
-- snapsvg: SnapShim
-- AssignmentAuthorBar: .open()
-- CaptureRenderer: AssignmentCapture.js
-- LiveMirror: LiveMirror.js
-- MediaLib: MediaLib
-- Grid: newDiv()
-- Paint: .sndFX()
-- Menu: ScratchJr.js
-- player: player.js
-- MyLessons: MyLessons.js
-- StagePlacementGhost: StagePlacementGhost.js
-- Paint: newHTML()
-- hintExpected.test: hintExpected.test.js
-- BlockSpecs: BlockSpecs
-- OfficialCatalog: OfficialCatalog
-- SVG2Canvas: .processXMLnode()
-- CostumeMenu: CostumeMenu.js
-- GalleryRestriction: GalleryRestriction.js
-- AssignmentAuthorBar: AssignmentAuthorBar.js
-- editor: decodeJwtPayloadUnsafe()
-- PaintUndo: PaintUndo
-- Matrix: Matrix
-- hintAlignment.test: hintAlignment.test.js
-- AssignmentCapture.test: ref_vitest
-- publicProjectCaptures: publicProjectCaptures.js
-- Library: .addThumbnails()
-- Vector: Vector
-- Samples: Samples
-- TimeTracker: TimeTracker
-- PollScheduler: PollScheduler.js
-- jszip: JSZipShim
-- MissionsMenu: MissionsMenu.js
-- PNGCache: PNGCache
-- stream: stream.js
-- player: render()
-- AssignmentNotice: AssignmentNotice.js
-- hintInvariants.test: hintInvariants.test.js
-- hintRegressions.test: hintRegressions.test.js
-- AssignmentBadge: setCompletionPending()
-- DrawPath: DrawPath
-- AppUsage: AppUsage
-- Sound: Sound
-- ZoomGuard: ZoomGuard.js
-- decideHintAction.test: decideHintAction.test.js
-- RealtimeClient: connectChannel()
+- Project + Undo
+- Path + SVG2Canvas
+- Scripts + Block
+- Sprite + ScratchJr
+- AssignmentAuthorBar + CaptureRenderer
+- UI
+- Events + ScriptsPane
+- Home + AssignmentNotice
+- PaintAction + Paint
+- WebInterface
+- Paint + IO
+- Library + IO
+- Record + MissionsMenu
+- SVG2Canvas + Camera
+- SVG2Canvas + Camera (2)
+- assignments + projectCaptures
+- iOS
+- BlockSpecs + MediaLib
+- ScratchJr
+- Lobby + Samples
+- SVGTools + PaintAction
+- IO + BlockSpecs
+- teacher
+- Transform + Path
+- ScratchAudio + lib
+- snap.svg-min
+- GalleryRestriction
+- Prims
+- LiveWatch
+- Ghost + PaintAction
+- Layer + Path
+- AssignmentBadge + GalleryRestriction
+- HintEngine
+- Palette + BlockSpecs
+- Stage
+- Grid + lib
+- Thumbs
+- Page
+- Rectangle + Palette
+- lib
+- Grab + Grab.test
+- index
+- BlockArg
+- snapsvg
+- LiveMirror
+- SVGImage + Path
+- index + gettingstarted
+- MyLessons
+- ScratchJr + Stage
+- editor + LiveWatch
+- StagePlacementGhost
+- player + Page_player
+- Runtime + Prims
+- hintExpected.test
+- OfficialCatalog
+- CostumeMenu + lib
+- DrawPath + Alert
+- GenerateActivityModal
+- Stage + GrabHud
+- AssignmentBadge + CenterModal
+- Matrix
+- PaintUndo
+- hintAlignment.test + HintEngine.test
+- publicProjectCaptures + publicProjectCaptures.test
+- Vector + Path
+- TimeTracker
+- PollScheduler
+- jszip
+- Thread
+- IO + iOS
+- PNGCache
+- stream
+- hintInvariants.test
+- hintRegressions.test
+- AssignmentBadge + HintEngine
+- AssignmentBadge
+- AppUsage
+- ZoomGuard
+- decideHintAction.test
+- Page + Thumbs
+- RealtimeClient
+- ScratchJr (3)
 
 ## God Nodes (most connected - your core abstractions)
-1. `gn()` - 244 edges
-2. `Paint` - 116 edges
-3. `ScratchJr` - 91 edges
-4. `newHTML()` - 90 edges
-5. `SVG2Canvas` - 83 edges
+1. `gn()` - 225 edges
+2. `Paint` - 114 edges
+3. `ScratchJr` - 95 edges
+4. `SVG2Canvas` - 81 edges
+5. `newHTML()` - 79 edges
 6. `PaintAction` - 72 edges
-7. `UI` - 65 edges
-8. `Sprite` - 61 edges
+7. `Sprite` - 64 edges
+8. `UI` - 62 edges
 9. `SVGTools` - 59 edges
-10. `WebInterface` - 55 edges
+10. `iOS` - 55 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `render()` --indirect_call--> `token()`  [INFERRED]
-  src/app/src/entry/player.js → src/app/src/editor/ui/AssignmentAuthorBar.autocapture.test.js
-- `doNext()` --indirect_call--> `h()`  [INFERRED]
-  src/app/src/editor/ui/Project.js → src/app/src/snap/snap.svg-min.js
-- `doNext()` --indirect_call--> `w()`  [INFERRED]
-  src/app/src/editor/ui/Project.js → src/app/src/snap/snap.svg-min.js
 - `nextStep2()` --calls--> `gn()`  [EXTRACTED]
   src/app/src/editor/ui/Undo.js → src/app/src/utils/lib.js
+- `fillWithColor()` --calls--> `rgb2hsb()`  [EXTRACTED]
+  src/app/src/painteditor/SVGTools.js → src/app/src/utils/lib.js
 - `setClassOfElementById()` --calls--> `gn()`  [EXTRACTED]
   src/app/src/entry/index.js → src/app/src/utils/lib.js
+- `reposition()` --calls--> `gn()`  [EXTRACTED]
+  src/app/src/lobby/MyLessons.js → src/app/src/utils/lib.js
+- `reposition()` --calls--> `gn()`  [EXTRACTED]
+  src/app/src/lobby/OfficialCatalog.js → src/app/src/utils/lib.js
 
 ## Import Cycles
+- 2-file cycle: `src/app/src/editor/engine/Sprite.js -> src/app/src/editor/ui/Project.js -> src/app/src/editor/engine/Sprite.js`
 - 2-file cycle: `src/app/src/editor/ui/Palette.js -> src/app/src/editor/ui/Record.js -> src/app/src/editor/ui/Palette.js`
-- 2-file cycle: `src/app/src/editor/ui/Palette.js -> src/app/src/editor/ui/ScriptsPane.js -> src/app/src/editor/ui/Palette.js`
 - 2-file cycle: `src/app/src/editor/ui/Palette.js -> src/app/src/editor/ui/Undo.js -> src/app/src/editor/ui/Palette.js`
-- 2-file cycle: `src/app/src/iPad/IO.js -> src/app/src/iPad/MediaLib.js -> src/app/src/iPad/IO.js`
-- 2-file cycle: `src/app/src/painteditor/Paint.js -> src/app/src/painteditor/PaintAction.js -> src/app/src/painteditor/Paint.js`
-- 2-file cycle: `src/app/src/painteditor/Paint.js -> src/app/src/painteditor/PaintUndo.js -> src/app/src/painteditor/Paint.js`
-- 2-file cycle: `src/app/src/painteditor/Paint.js -> src/app/src/painteditor/Path.js -> src/app/src/painteditor/Paint.js`
-- 2-file cycle: `src/app/src/painteditor/Paint.js -> src/app/src/painteditor/SVGTools.js -> src/app/src/painteditor/Paint.js`
-- 2-file cycle: `src/app/src/painteditor/Paint.js -> src/app/src/painteditor/Transform.js -> src/app/src/painteditor/Paint.js`
+- 2-file cycle: `src/app/src/editor/ui/Palette.js -> src/app/src/editor/ui/ScriptsPane.js -> src/app/src/editor/ui/Palette.js`
 - 2-file cycle: `src/app/src/painteditor/Camera.js -> src/app/src/painteditor/Paint.js -> src/app/src/painteditor/Camera.js`
 - 2-file cycle: `src/app/src/painteditor/Camera.js -> src/app/src/painteditor/PaintUndo.js -> src/app/src/painteditor/Camera.js`
-- 2-file cycle: `src/app/src/lobby/Lobby.js -> src/app/src/lobby/Samples.js -> src/app/src/lobby/Lobby.js`
 - 2-file cycle: `src/app/src/painteditor/PaintAction.js -> src/app/src/painteditor/Path.js -> src/app/src/painteditor/PaintAction.js`
 - 2-file cycle: `src/app/src/painteditor/PaintAction.js -> src/app/src/painteditor/SVGImage.js -> src/app/src/painteditor/PaintAction.js`
 - 2-file cycle: `src/app/src/painteditor/SVGImage.js -> src/app/src/painteditor/SVGTools.js -> src/app/src/painteditor/SVGImage.js`
 - 2-file cycle: `src/app/src/painteditor/SVGImage.js -> src/app/src/utils/SVG2Canvas.js -> src/app/src/painteditor/SVGImage.js`
 - 2-file cycle: `src/app/src/painteditor/SVGTools.js -> src/app/src/painteditor/Transform.js -> src/app/src/painteditor/SVGTools.js`
+- 2-file cycle: `src/app/src/lobby/Home.js -> src/app/src/lobby/Lobby.js -> src/app/src/lobby/Home.js`
 - 2-file cycle: `src/app/src/painteditor/Ghost.js -> src/app/src/painteditor/Paint.js -> src/app/src/painteditor/Ghost.js`
 - 2-file cycle: `src/app/src/painteditor/Ghost.js -> src/app/src/painteditor/PaintAction.js -> src/app/src/painteditor/Ghost.js`
+- 2-file cycle: `src/app/src/painteditor/Paint.js -> src/app/src/painteditor/PaintAction.js -> src/app/src/painteditor/Paint.js`
+- 2-file cycle: `src/app/src/painteditor/Paint.js -> src/app/src/painteditor/PaintUndo.js -> src/app/src/painteditor/Paint.js`
+- 2-file cycle: `src/app/src/painteditor/Paint.js -> src/app/src/painteditor/Path.js -> src/app/src/painteditor/Paint.js`
+- 2-file cycle: `src/app/src/painteditor/Paint.js -> src/app/src/painteditor/SVGTools.js -> src/app/src/painteditor/Paint.js`
+- 2-file cycle: `src/app/src/painteditor/Paint.js -> src/app/src/painteditor/Transform.js -> src/app/src/painteditor/Paint.js`
 - 2-file cycle: `src/app/src/painteditor/Path.js -> src/app/src/painteditor/SVGImage.js -> src/app/src/painteditor/Path.js`
 
-## Communities (104 total, 58 thin omitted)
+## Communities (97 total, 52 thin omitted)
 
-### Community 0 - "Project: Project"
-Cohesion: 0.06
+### Community 0 - "Project + Undo"
+Cohesion: 0.05
 Nodes (10): Project, doneProjectLoad(), doNext(), drawLoadedImage(), doNext(), getMD5(), saveDone(), savePNG() (+2 more)
 
-### Community 3 - "Palette: gn()"
-Cohesion: 0.07
-Nodes (9): Palette, homeMain(), homeStrings(), inappAbout(), inappBlocksGuide(), inappInterfaceGuide(), inappPaintEditorGuide(), Lobby (+1 more)
-
-### Community 6 - "Prims: Prims"
+### Community 3 - "Sprite + ScratchJr"
 Cohesion: 0.06
-Nodes (3): Prims, Runtime, Thread
+Nodes (3): Sprite, doNext(), nextStep()
 
-### Community 8 - "Events: Events"
+### Community 4 - "AssignmentAuthorBar + CaptureRenderer"
+Cohesion: 0.06
+Nodes (33): apiFetch(), AssignmentAuthorBar, renderList(), authHeader(), mocks, token(), cachedHints, getAuthorId() (+25 more)
+
+### Community 6 - "Events + ScriptsPane"
+Cohesion: 0.06
+Nodes (4): ScriptsPane, Scroll, Events, CSSTransition3D()
+
+### Community 7 - "Home + AssignmentNotice"
+Cohesion: 0.06
+Nodes (10): apiFetch(), AssignmentNotice, authHeader(), Events, Home, cleanup(), onCancel(), onConfirm() (+2 more)
+
+### Community 11 - "Library + IO"
 Cohesion: 0.07
-Nodes (5): clearEvents(), clickMe(), Scroll, Events, CSSTransition3D()
+Nodes (3): getGalleryRestriction(), Library, holdit()
 
-### Community 9 - "ScriptsPane: Palette.js"
+### Community 12 - "Record + MissionsMenu"
+Cohesion: 0.07
+Nodes (5): Record, apiFetch(), authHeader(), MissionsMenu, Sound
+
+### Community 13 - "SVG2Canvas + Camera"
 Cohesion: 0.10
-Nodes (16): ScriptsPane, pinchcenter, getDocumentHeight(), getDocumentWidth(), getStringSize(), globalx(), globaly(), hit3DRect() (+8 more)
+Nodes (23): Camera, maskCanvas, maskData, offscreen, targetOffscreen, deltaPoint, initialPoint, pensizes (+15 more)
 
-### Community 11 - "Home: Home"
-Cohesion: 0.08
-Nodes (10): apiFetch(), authHeader(), closeOverlay(), GenerateActivityModal, gotoEditor(), guessDefaultLevel(), MOCK_STUDENT_TOKENS, Events (+2 more)
-
-### Community 13 - "assignments: assignments.js"
+### Community 15 - "assignments + projectCaptures"
 Cohesion: 0.06
 Nodes (36): { buildProjectFromPlan }, { buildStagePlacements }, canEditAssignment(), { computeProjectManifest, compareManifests }, { createClient }, express, findOwnedTemplateProject(), { generateActivityPlan } (+28 more)
 
-### Community 16 - "SVGImage: Paint.js"
-Cohesion: 0.12
-Nodes (22): maskCanvas, maskData, offscreen, targetOffscreen, deltaPoint, initialPoint, pensizes, cmdForClick (+14 more)
+### Community 17 - "BlockSpecs + MediaLib"
+Cohesion: 0.06
+Nodes (7): BlockSpecs, Menu, MediaLib, catalog, loadLibrary(), portuguese, {requestFromServer}
 
-### Community 19 - "BlockSpecs: Project.js"
-Cohesion: 0.11
-Nodes (17): costumes, fontcolors, fontsizes, getshapes, loadassets, sendshapes, speeds, buffer (+9 more)
-
-### Community 20 - "AssignmentBadge: AssignmentBadge"
+### Community 19 - "Lobby + Samples"
 Cohesion: 0.10
-Nodes (3): AssignmentBadge, isCenterModalOpen(), refreshStagePlacementGhosts()
+Nodes (10): homeMain(), homeStrings(), inappAbout(), inappBlocksGuide(), inappInterfaceGuide(), inappPaintEditorGuide(), Lobby, Samples (+2 more)
 
-### Community 21 - "teacher: teacher.js"
+### Community 22 - "IO + BlockSpecs"
+Cohesion: 0.10
+Nodes (13): costumes, fontcolors, fontsizes, getshapes, grabshapes, loadassets, sendshapes, speeds (+5 more)
+
+### Community 23 - "teacher"
 Cohesion: 0.12
 Nodes (36): _addReleaseButton(), apiFetch(), authHeader(), _broadcastTeacherPreview(), _connectPresence(), _enableEditingMode(), _endSession(), _fatal() (+28 more)
 
-### Community 22 - "HintEngine: HintEngine.js"
-Cohesion: 0.10
-Nodes (32): render(), characterThumbSrc(), actorLabelFor(), ALERT_IDLE_MS, alertText(), alignmentInfo(), ALWAYS_PENDING_WHEN_TYPES, BLOCK_LABELS (+24 more)
+### Community 25 - "ScratchAudio + lib"
+Cohesion: 0.18
+Nodes (15): slots, onBackButtonCallback, workingCanvas, workingCanvas2, buffer, pinchcenter, frame, isAndroid (+7 more)
 
-### Community 25 - "LiveWatch: LiveWatch.js"
-Cohesion: 0.11
-Nodes (23): acceptControlRequest(), apiPost(), authHeader(), broadcastPreview(), _checkTeacherWatchdog(), _confirmReturnToHelloyotta(), denyControlRequest(), endLocalSession() (+15 more)
-
-### Community 26 - "snap.svg-min: snap.svg-min.js"
+### Community 26 - "snap.svg-min"
 Cohesion: 0.25
 Nodes (32): setCostumeRecord(), a(), b(), c(), d(), e(), f(), g() (+24 more)
 
-### Community 29 - "IO: IO"
+### Community 27 - "GalleryRestriction"
+Cohesion: 0.09
+Nodes (11): blockBlinkEls, dismissedHintIds, wrongValueAlerted, allCharactersAtLimit(), isCharacterAtLimit(), registerGalleryRestrictionProvider(), registerMissionPendingProvider(), registerStagePlacementGhostRenderer() (+3 more)
+
+### Community 29 - "LiveWatch"
+Cohesion: 0.11
+Nodes (21): acceptControlRequest(), apiPost(), authHeader(), broadcastPreview(), _checkTeacherWatchdog(), _confirmReturnToHelloyotta(), denyControlRequest(), endLocalSession() (+13 more)
+
+### Community 32 - "AssignmentBadge + GalleryRestriction"
+Cohesion: 0.11
+Nodes (5): apiFetch(), AssignmentBadge, authHeader(), recordHintEvent(), refreshStagePlacementGhosts()
+
+### Community 33 - "HintEngine"
+Cohesion: 0.11
+Nodes (27): ALERT_IDLE_MS, alertText(), alignmentInfo(), ALWAYS_PENDING_WHEN_TYPES, BLOCK_LABELS, blockLabel(), blockMatch(), candidatesFor() (+19 more)
+
+### Community 36 - "Grid + lib"
+Cohesion: 0.13
+Nodes (10): hopList, Grid, drawScaled(), newCanvas(), newDiv(), newForm(), newImage(), newP() (+2 more)
+
+### Community 39 - "Rectangle + Palette"
+Cohesion: 0.13
+Nodes (6): Rectangle, globalx(), globaly(), hitRect(), localx(), localy()
+
+### Community 40 - "lib"
 Cohesion: 0.10
-Nodes (3): IO, loadInnerImages(), refreshLobby()
+Nodes (23): css_vh(), css_vw(), CSSTransition(), ensureEditorFrames(), fitInRect(), getDocumentWidth(), getFit(), getHex() (+15 more)
 
-### Community 33 - "lib: lib.js"
-Cohesion: 0.10
-Nodes (22): colorToRGBA(), css_vh(), css_vw(), CSSTransition(), drawScaled(), ensureEditorFrames(), getHex(), getRGB() (+14 more)
+### Community 41 - "Grab + Grab.test"
+Cohesion: 0.14
+Nodes (5): Grab, notify(), setVisible(), slotIndexOfHolder(), slotIndexOfItem()
 
-### Community 35 - "index: ScratchAudio"
-Cohesion: 0.12
-Nodes (13): gettingStartedMain(), indexFirstTime(), indexGettingstarted(), indexGohome(), indexGoSettings(), indexInfo(), indexLoadOptions(), indexLoadStart() (+5 more)
-
-### Community 36 - "index: src/index.js"
+### Community 42 - "index"
 Cohesion: 0.08
 Nodes (20): allowedOrigins, app, assignmentsRoutes, cors, corsOptions, dbRoutes, envOrigins, express (+12 more)
 
-### Community 41 - "misc: AssignmentBadge.js"
-Cohesion: 0.13
-Nodes (7): apiFetch(), authHeader(), blockBlinkEls, dismissedHintIds, recordHintEvent(), wrongValueAlerted, LIBRARY_ASSET_VERSION
-
-### Community 42 - "snapsvg: SnapShim"
+### Community 44 - "snapsvg"
 Cohesion: 0.09
 Nodes (3): SnapElement, SnapPaper, SnapShim
 
-### Community 43 - "AssignmentAuthorBar: .open()"
-Cohesion: 0.25
-Nodes (3): Alert, apiFetch(), AssignmentAuthorBar
-
-### Community 44 - "CaptureRenderer: AssignmentCapture.js"
-Cohesion: 0.22
-Nodes (16): automaticChecks, ensureAssignmentCaptures(), saveAssignmentCaptures(), canvas(), CAPTURE_RENDERER_VERSION, captureActor(), captureScripts(), cloneNode() (+8 more)
-
-### Community 46 - "LiveMirror: LiveMirror.js"
+### Community 45 - "LiveMirror"
 Cohesion: 0.16
 Nodes (13): applyHoverTarget(), applyStageState(), applyUiState(), buildMirrorPayload(), fakeTouchEvent(), _findHoverElement(), hideLockOverlay(), _lastSpriteIds (+5 more)
 
-### Community 47 - "MediaLib: MediaLib"
-Cohesion: 0.12
-Nodes (5): MediaLib, catalog, loadLibrary(), portuguese, {requestFromServer}
+### Community 48 - "index + gettingstarted"
+Cohesion: 0.17
+Nodes (12): gettingStartedMain(), indexFirstTime(), indexGettingstarted(), indexGohome(), indexGoSettings(), indexInfo(), indexLoadOptions(), indexLoadStart() (+4 more)
 
-### Community 48 - "Grid: newDiv()"
-Cohesion: 0.23
-Nodes (4): hopList, Grid, newDiv(), newP()
-
-### Community 50 - "Menu: ScratchJr.js"
-Cohesion: 0.20
-Nodes (5): Menu, onBackButtonCallback, workingCanvas, workingCanvas2, costumeVariants
-
-### Community 51 - "player: player.js"
-Cohesion: 0.18
-Nodes (10): applyPagePlayerPatches(), applySpritePlayerPatches(), applyStagePlayerPatches(), applyScratchJrPlayerPatches(), EMOJIS, LABELS, playerMain(), _prefetchMedia() (+2 more)
-
-### Community 53 - "MyLessons: MyLessons.js"
+### Community 50 - "MyLessons"
 Cohesion: 0.23
 Nodes (7): ALL_NIVEIS, apiFetch(), authHeader(), MyLessons, reposition(), NIVEL_LABELS, nivelLabel()
 
-### Community 55 - "StagePlacementGhost: StagePlacementGhost.js"
+### Community 52 - "editor + LiveWatch"
+Cohesion: 0.18
+Nodes (10): getOwnStudentId(), initLiveWatch(), editorApiFetch(), editorMain(), doNext(), finishBoot(), patchIOForAssignmentEdit(), redirectAdminToMissionEditOrBoot() (+2 more)
+
+### Community 53 - "StagePlacementGhost"
 Cohesion: 0.25
 Nodes (13): getStagePlacements(), buildGhost(), ghostTransform(), isNearTarget(), liveSpritesOf(), matchStagePlacements(), reconcile(), removeAllGhosts() (+5 more)
 
-### Community 57 - "hintExpected.test: hintExpected.test.js"
+### Community 54 - "player + Page_player"
+Cohesion: 0.24
+Nodes (10): applyPagePlayerPatches(), applySpritePlayerPatches(), applyStagePlayerPatches(), applyScratchJrPlayerPatches(), EMOJIS, LABELS, playerMain(), _prefetchMedia() (+2 more)
+
+### Community 56 - "hintExpected.test"
 Cohesion: 0.13
 Nodes (6): ALL_PROJECTS, CARETS, FIXTURE_DIR, fixtures, SYNTHETIC, TRIGGERS
 
-### Community 59 - "OfficialCatalog: OfficialCatalog"
+### Community 57 - "OfficialCatalog"
 Cohesion: 0.27
 Nodes (4): apiFetch(), authHeader(), OfficialCatalog, reposition()
 
-### Community 61 - "CostumeMenu: CostumeMenu.js"
+### Community 58 - "CostumeMenu + lib"
+Cohesion: 0.27
+Nodes (8): costumeOptions(), drawCostumeChoice(), drawPlaceholder(), imageCache, loadIO(), menuGrid(), drawThumbnail(), getDocumentHeight()
+
+### Community 60 - "DrawPath + Alert"
+Cohesion: 0.27
+Nodes (4): Alert, DrawPath, getStringSize(), writeText()
+
+### Community 61 - "GenerateActivityModal"
+Cohesion: 0.29
+Nodes (7): apiFetch(), authHeader(), closeOverlay(), GenerateActivityModal, gotoEditor(), guessDefaultLevel(), MOCK_STUDENT_TOKENS
+
+### Community 66 - "AssignmentBadge + CenterModal"
 Cohesion: 0.22
-Nodes (9): costumeOptions(), drawCostumeChoice(), drawPlaceholder(), imageCache, loadIO(), menuGrid(), drawThumbnail(), fitInRect() (+1 more)
+Nodes (6): render(), characterThumbSrc(), closeCenterModal(), isCenterModalOpen(), showCenterModal(), actorLabelFor()
 
-### Community 62 - "GalleryRestriction: GalleryRestriction.js"
-Cohesion: 0.17
-Nodes (8): allCharactersAtLimit(), isCharacterAtLimit(), registerGalleryRestrictionProvider(), registerMissionPendingProvider(), registerStagePlacementGhostRenderer(), registerStagePlacementsProvider(), registerZeroBlockDefaultsProvider(), useZeroBlockDefaults()
-
-### Community 64 - "AssignmentAuthorBar: AssignmentAuthorBar.js"
-Cohesion: 0.21
-Nodes (7): renderList(), authHeader(), cachedHints, getAuthorId(), HINT_WHEN_LABELS, hintWhenLabel(), isAllowedReturnUrl()
-
-### Community 65 - "editor: decodeJwtPayloadUnsafe()"
-Cohesion: 0.24
-Nodes (9): getOwnStudentId(), initLiveWatch(), editorApiFetch(), editorMain(), doNext(), finishBoot(), patchIOForAssignmentEdit(), redirectAdminToMissionEditOrBoot() (+1 more)
-
-### Community 73 - "publicProjectCaptures: publicProjectCaptures.js"
+### Community 70 - "publicProjectCaptures + publicProjectCaptures.test"
 Cohesion: 0.20
 Nodes (5): { CAPTURE_BUCKET }, { createClient }, express, express, routes
 
-### Community 79 - "PollScheduler: PollScheduler.js"
+### Community 76 - "PollScheduler"
 Cohesion: 0.28
 Nodes (3): PollScheduler, scheduleNext(), trackActivity()
 
-### Community 81 - "MissionsMenu: MissionsMenu.js"
-Cohesion: 0.43
-Nodes (3): apiFetch(), authHeader(), MissionsMenu
-
-### Community 83 - "stream: stream.js"
+### Community 81 - "stream"
 Cohesion: 0.29
 Nodes (3): Readable, Transform, Writable
 
-### Community 84 - "player: render()"
-Cohesion: 0.38
-Nodes (6): mocks, token(), _renderReactions(), onCooldown(), render(), saveLastReacted()
-
-### Community 85 - "AssignmentNotice: AssignmentNotice.js"
-Cohesion: 0.52
-Nodes (3): apiFetch(), AssignmentNotice, authHeader()
-
-### Community 86 - "hintInvariants.test: hintInvariants.test.js"
+### Community 82 - "hintInvariants.test"
 Cohesion: 0.29
 Nodes (3): FIXTURE_DIR, fixtures, KNOWN
 
-### Community 87 - "hintRegressions.test: hintRegressions.test.js"
+### Community 83 - "hintRegressions.test"
 Cohesion: 0.33
 Nodes (3): blockHint(), expectedHint(), intro
 
-### Community 88 - "AssignmentBadge: setCompletionPending()"
+### Community 85 - "AssignmentBadge"
 Cohesion: 0.53
 Nodes (4): retry(), send(), completionLeaveGuard(), setCompletionPending()
 
-### Community 94 - "ZoomGuard: ZoomGuard.js"
+### Community 87 - "ZoomGuard"
 Cohesion: 0.60
 Nodes (4): installZoomGuard(), onKeydown(), onWheel(), ZOOM_KEYS
 
-### Community 95 - "decideHintAction.test: decideHintAction.test.js"
+### Community 88 - "decideHintAction.test"
 Cohesion: 0.50
 Nodes (3): decide(), detailedFor(), intro
 
 ## Knowledge Gaps
-- **58 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **52 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `gn()` connect `Palette: gn()` to `Project: Project`, `Path: Path`, `Scripts: Block`, `Prims: Prims`, `Events: Events`, `ScriptsPane: Palette.js`, `PaintAction: PaintAction`, `Transform: Transform`, `SVGImage: Paint.js`, `Ghost: Ghost`, `BlockSpecs: Project.js`, `AssignmentBadge: AssignmentBadge`, `teacher: teacher.js`, `Paint: Paint`, `SVGTools: SVGTools`, `IO: IO`, `Path: .deleteDot()`, `Library: Library`, `lib: lib.js`, `Record: Record`, `index: ScratchAudio`, `Rectangle: Rectangle`, `Path: .diff()`, `Layer: Layer`, `misc: AssignmentBadge.js`, `Paint: .savePageImage()`, `Grid: newDiv()`, `Paint: .sndFX()`, `MyLessons: MyLessons.js`, `Paint: newHTML()`, `OfficialCatalog: OfficialCatalog`, `Paint: .Scroll()`, `PaintUndo: PaintUndo`, `Paint: .colorPalette()`, `Library: .addThumbnails()`, `Samples: Samples`, `MissionsMenu: MissionsMenu.js`, `AssignmentNotice: AssignmentNotice.js`?**
-  _High betweenness centrality (0.134) - this node is a cross-community bridge._
-- **Should `Project: Project` be split into smaller, more focused modules?**
-  _Cohesion score 0.056338028169014086 - nodes in this community are weakly interconnected._
-- **Why does `newHTML()` connect `Paint: newHTML()` to `Project: Project`, `Scripts: Block`, `Palette: gn()`, `Events: Events`, `ScriptsPane: Palette.js`, `SVGImage: Paint.js`, `BlockSpecs: Project.js`, `AssignmentBadge: AssignmentBadge`, `teacher: teacher.js`, `HintEngine: HintEngine.js`, `LiveWatch: LiveWatch.js`, `Library: Library`, `lib: lib.js`, `Record: Record`, `misc: AssignmentBadge.js`, `AssignmentAuthorBar: .open()`, `MyLessons: MyLessons.js`, `OfficialCatalog: OfficialCatalog`, `AssignmentAuthorBar: AssignmentAuthorBar.js`, `PaintUndo: PaintUndo`, `Paint: .colorPalette()`, `Library: .addThumbnails()`, `Samples: Samples`, `MissionsMenu: MissionsMenu.js`, `Library: .addAssetThumbChoose()`?**
-  _High betweenness centrality (0.055) - this node is a cross-community bridge._
-- **Should `Path: Path` be split into smaller, more focused modules?**
-  _Cohesion score 0.07039337474120083 - nodes in this community are weakly interconnected._
-- **Why does `SVG2Canvas` connect `SVG2Canvas: SVG2Canvas` to `SVG2Canvas: .arrayToString()`, `SVGImage: Paint.js`, `BlockSpecs: Project.js`, `SVG2Canvas: .sum()`, `SVG2Canvas: .processXMLnode()`, `Path: .deleteDot()`?**
-  _High betweenness centrality (0.037) - this node is a cross-community bridge._
-- **Should `Scripts: Block` be split into smaller, more focused modules?**
-  _Cohesion score 0.056535504296698326 - nodes in this community are weakly interconnected._
-- **Should `Palette: gn()` be split into smaller, more focused modules?**
-  _Cohesion score 0.0670762928827445 - nodes in this community are weakly interconnected._
+- **Why does `gn()` connect `Lobby + Samples` to `Project + Undo`, `Path + SVG2Canvas`, `Events + ScriptsPane`, `Home + AssignmentNotice`, `PaintAction + Paint`, `Paint + IO`, `Record + MissionsMenu`, `SVG2Canvas + Camera`, `SVGTools + PaintAction`, `Path + PaintAction`, `IO + BlockSpecs`, `teacher`, `Transform + Path`, `ScratchAudio + lib`, `GalleryRestriction`, `Ghost + PaintAction`, `Layer + Path`, `Palette + BlockSpecs`, `Grid + lib`, `Rectangle + Palette`, `lib`, `SVGImage + Path`, `Paint`, `index + gettingstarted`, `MyLessons`, `OfficialCatalog`, `Paint + SVGTools`, `PaintUndo`, `Paint + Camera`, `Paint + Events`, `Paint + PaintAction`?**
+  _High betweenness centrality (0.203) - this node is a cross-community bridge._
+- **Should `Project + Undo` be split into smaller, more focused modules?**
+  _Cohesion score 0.05289450484866295 - nodes in this community are weakly interconnected._
+- **Why does `Project` connect `Project + Undo` to `Sprite + ScratchJr`, `Grid + lib`, `AssignmentAuthorBar + CaptureRenderer`, `AssignmentBadge + HintEngine`, `IO + BlockSpecs`, `player + Page_player`, `ScratchAudio + lib`, `GalleryRestriction`?**
+  _High betweenness centrality (0.057) - this node is a cross-community bridge._
+- **Should `Path + SVG2Canvas` be split into smaller, more focused modules?**
+  _Cohesion score 0.06918918918918919 - nodes in this community are weakly interconnected._
+- **Why does `WebInterface` connect `WebInterface` to `GalleryRestriction`?**
+  _High betweenness centrality (0.056) - this node is a cross-community bridge._
+- **Should `Scripts + Block` be split into smaller, more focused modules?**
+  _Cohesion score 0.05794556628621598 - nodes in this community are weakly interconnected._
+- **Should `Sprite + ScratchJr` be split into smaller, more focused modules?**
+  _Cohesion score 0.05970149253731343 - nodes in this community are weakly interconnected._
