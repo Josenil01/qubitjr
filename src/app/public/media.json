@@ -372,6 +372,18 @@
       ]
     },
     {
+      "md5": "HY-Cenario-Reciclagem-Vazio.svg",
+      "width": 480,
+      "height": 360,
+      "ext": "svg",
+      "name": "Centro de reciclagem (sem lixeiras)",
+      "order": "backgrounds,01 Cidade",
+      "tags": [
+        "backgrounds",
+        "01 Cidade"
+      ]
+    },
+    {
       "md5": "HY-Cenario-Horta.svg",
       "width": 480,
       "height": 360,
@@ -4464,6 +4476,58 @@
       "ext": "svg",
       "name": "Papel amassado",
       "scale": 0.2,
+      "order": "characters,27 Lixo e reciclagem",
+      "tags": [
+        "characters",
+        "27 Lixo e reciclagem"
+      ]
+    },
+    {
+      "md5": "HY-Lixeira-Papel.svg",
+      "width": 110,
+      "height": 148,
+      "ext": "svg",
+      "name": "Lixeira de papel",
+      "scale": 0.7,
+      "order": "characters,27 Lixo e reciclagem",
+      "tags": [
+        "characters",
+        "27 Lixo e reciclagem"
+      ]
+    },
+    {
+      "md5": "HY-Lixeira-Plastico.svg",
+      "width": 107,
+      "height": 146,
+      "ext": "svg",
+      "name": "Lixeira de plástico",
+      "scale": 0.7,
+      "order": "characters,27 Lixo e reciclagem",
+      "tags": [
+        "characters",
+        "27 Lixo e reciclagem"
+      ]
+    },
+    {
+      "md5": "HY-Lixeira-Metal.svg",
+      "width": 111,
+      "height": 147,
+      "ext": "svg",
+      "name": "Lixeira de metal",
+      "scale": 0.7,
+      "order": "characters,27 Lixo e reciclagem",
+      "tags": [
+        "characters",
+        "27 Lixo e reciclagem"
+      ]
+    },
+    {
+      "md5": "HY-Lixeira-Vidro.svg",
+      "width": 110,
+      "height": 149,
+      "ext": "svg",
+      "name": "Lixeira de vidro",
+      "scale": 0.7,
       "order": "characters,27 Lixo e reciclagem",
       "tags": [
         "characters",
