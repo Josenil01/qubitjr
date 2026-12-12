@@ -2,6 +2,7 @@ import ScratchJr from '../ScratchJr.js';
 import ScratchAudio from '../../utils/ScratchAudio.js';
 import Grid from '../ui/Grid.js';
 import Vector from '../../geom/Vector.js';
+import Grab from './Grab.js';
 import {gn} from '../../utils/lib.js';
 
 let tinterval = 1;
@@ -54,6 +55,7 @@ export default class Prims {
         Prims.table.same = Prims.Same;
         Prims.table.say = Prims.Say;
         Prims.table.setcostume = Prims.SetCostume;
+        Prims.table.grab = Prims.Grab;
     }
 
     static Done (strip) {
@@ -524,6 +526,11 @@ export default class Prims {
 
     static Show (strip) {
         var s = strip.spr;
+        if (Grab.isHeld(s)) {
+            // item na mão de alguém (bloco pegar) não reaparece sozinho
+            strip.thisblock = strip.thisblock.next;
+            return;
+        }
         s.shown = true;
         if (strip.count < 0) {
             strip.count = s.speed == 4 ? 0 : Math.floor(15 / s.speed);
@@ -590,6 +597,21 @@ export default class Prims {
             strip.thisblock = strip.thisblock.next;
         }
         strip.waitTimer = tinterval * 2;
+    }
+
+    // Bloco pegar/soltar - regras em Grab.js. Instantâneo; regra que bloqueia
+    // (já segura algo, 4 quadradinhos cheios, nada pra soltar...) = não faz nada.
+    static Grab (strip) {
+        var s = strip.spr;
+        if (strip.thisblock.getArgValue() == 'soltar') {
+            Grab.drop(s, function (item) {
+                return item.touchingSprites([s]);
+            });
+        } else {
+            Grab.pick(s, s.touchingSprites());
+        }
+        strip.waitTimer = tinterval * 2;
+        strip.thisblock = strip.thisblock.next;
     }
 
     static OnTouch (strip) {

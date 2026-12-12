@@ -9,6 +9,8 @@ import Events from '../../utils/Events.js';
 import ScratchAudio from '../../utils/ScratchAudio.js';
 import Vector from '../../geom/Vector.js';
 import Page from './Page.js';
+import Grab from './Grab.js';
+import GrabHud from '../ui/GrabHud.js';
 import {newHTML, newDiv, gn,
     getIdFor, setProps,
     scaleMultiplier, setCanvasSize,
@@ -28,6 +30,8 @@ export default class Stage {
         this.pagesdiv = newDiv(this.div, 0, 0, 480, 360, {
             position: 'absolute'
         });
+        // quadradinhos do bloco pegar/soltar - por cima das páginas
+        GrabHud.create(this);
         var me = this;
         this.div.onmousedown = function (evt) {
             me.mouseDown(evt);
@@ -79,6 +83,9 @@ export default class Stage {
     }
 
     resetPage (obj) {
+        // esvazia os quadradinhos ANTES do goHome (que mantém escondido o que
+        // ainda está seguro, ver Sprite.goHome)
+        Grab.clear();
         var page = obj.div;
         for (var i = 0; i < page.childElementCount; i++) {
             var spr = page.childNodes[i].owner;
@@ -128,6 +135,7 @@ export default class Stage {
         //  if (page == obj['currentPage'])	 this.currentPage.currentSpriteName = obj[page]["lastSprite"];
         Thumbs.updateSprites();
         Thumbs.updatePages();
+        GrabHud.render();
         var spr = ScratchJr.getSprite();
         if (spr) {
             spr.activate();
@@ -607,6 +615,7 @@ export default class Stage {
 
     removeCharacter (spr) {
         ScratchJr.runtime.stopThreadSprite(spr);
+        Grab.forget(spr);
         this.removeFromPage(spr);
         Undo.record({
             action: 'deletesprite',

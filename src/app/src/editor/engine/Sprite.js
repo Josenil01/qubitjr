@@ -24,6 +24,7 @@ import Events from '../../utils/Events.js';
 import Localization from '../../utils/Localization.js';
 import ScratchAudio from '../../utils/ScratchAudio.js';
 import Scripts from '../ui/Scripts.js';
+import Grab from './Grab.js';
 import {newHTML, newDiv, newP, gn,
     setCanvasSizeScaledToWindowDocumentHeight,
     DEGTOR, getIdFor, setProps, isTablet, isiOS,
@@ -259,6 +260,10 @@ export default class Sprite {
         this.setPos(this.homex, this.homey);
         this.scale = this.homescale;
         this.shown = this.homeshown;
+        if (Grab.isHeld(this)) {
+            // item na mão de alguém (bloco pegar) continua fora do palco
+            this.shown = false;
+        }
         //	this.flip = this.homeflip;  // kept here just in case we want it
         this.div.style.opacity = this.shown ? 1 : 0;
         this.setHeading(0);
@@ -266,8 +271,16 @@ export default class Sprite {
     }
 
     touchingAny () {
+        return this.touchingSprites(null, true).length > 0;
+    }
+
+    // Atores (visíveis, não-texto) que este está tocando de verdade - mesma
+    // checagem de pixel do "iniciar ao chocar". exclude: atores a ignorar;
+    // firstOnly: para no primeiro (caso do touchingAny).
+    touchingSprites (exclude, firstOnly) {
+        var res = [];
         if (!this.shown) {
-            return false;
+            return res;
         }
         setCanvasSize(ScratchJr.workingCanvas, 480, 360);
         setCanvasSize(ScratchJr.workingCanvas2, 480, 360);
@@ -290,15 +303,21 @@ export default class Sprite {
             if (Events.dragthumbnail && (other == Events.dragthumbnail.owner)) {
                 continue;
             }
+            if (exclude && (exclude.indexOf(other) > -1)) {
+                continue;
+            }
             var box2 = other.getBoxWithEffects();
             if (!box.intersects(box2)) {
                 continue;
             }
             if (this.verifyHit(other)) {
-                return true;
+                res.push(other);
+                if (firstOnly) {
+                    return res;
+                }
             }
         }
-        return false;
+        return res;
     }
 
     verifyHit (other) {
