@@ -215,9 +215,12 @@ function walkScriptForDetail (script, agg) {
         } else if (blockType === 'setspeed' && hasRealNumArg && numArg >= 0 && numArg < SPEED_LABELS.length) {
             agg.blockSequence.push(`setspeed[${SPEED_LABELS[numArg]}]`);
         } else if (blockType === 'grab' && hasRealArg) {
-            // pegar/soltar (src/app/src/editor/engine/Grab.js) - o argumento já
-            // é a palavra em PT-BR ('pegar' | 'soltar')
-            agg.blockSequence.push(`grab[${arg}]`);
+            // pegar/soltar (src/app/src/editor/engine/Grab.js) - 'pegar' |
+            // 'soltar' | id do ator escolhido no menu ('Sacola plástica 1' ->
+            // 'pegar Sacola plástica', sem o número que o id ganha)
+            const grabArg = (arg === 'soltar' || arg === 'pegar') ? arg :
+                `pegar ${String(arg).replace(/\s+\d+$/, '')}`;
+            agg.blockSequence.push(`grab[${grabArg}]`);
         } else if (hasRealNumArg) {
             agg.blockSequence.push(`${blockType}[${numArg}]`);
         } else {

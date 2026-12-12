@@ -65,4 +65,11 @@ describe('bloco grab (pegar/soltar) nas missões', () => {
         expect(call.messages[0].content).toContain('"Encaixe pegar." ou "Encaixe soltar."');
         expect(call.messages[1].content).toContain('grab[pegar]');
     });
+
+    it('ator escolhido no menu conta como pegar (o id muda entre projetos)', () => {
+        const m = computeProjectManifest(project([[fx.onflag(), fx.b('grab', 'Sacola plástica 1'), fx.b('grab', 'soltar')]]));
+        expect(m.blocks.byTypeValue.grab).toEqual({ pegar: 1, soltar: 1 });
+        const req = computeProjectManifest(project([[fx.onflag(), fx.b('grab', 'Sacola plástica 2'), fx.b('grab', 'soltar')]]));
+        expect(compareManifests(req, m).blocks.byType.grab.met).toBe(true);
+    });
 });

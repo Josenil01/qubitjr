@@ -4,7 +4,10 @@ import Grab from './Grab.js';
 vi.mock('../ScratchJr.js', () => ({default: {}}));
 vi.mock('../../utils/ScratchAudio.js', () => ({default: {}}));
 vi.mock('../ui/Grid.js', () => ({default: {size: 24}}));
-vi.mock('../../utils/lib.js', () => ({gn: () => null}));
+// gn(id) -> div do ator com esse id (bloco com ator escolhido no menu)
+const domById = {};
+vi.mock('../../utils/lib.js', () => ({gn: (id) => domById[id] || null}));
+vi.mock('../blocks/BlockSpecs.js', () => ({default: {}}));
 import Prims from './Prims.js';
 
 // Ator falso: o mínimo que Grab.js/Prims.Grab usam de um Sprite
@@ -298,5 +301,57 @@ describe('Prims.Grab (bloco no script)', () => {
         Prims.Show(s);
         expect(bag.shown).toBe(false);
         expect(bag.div.style.opacity).toBe(0);
+    });
+});
+
+describe('Bloco pegar com ator escolhido no menu', () => {
+    var page;
+    beforeEach(() => {
+        Grab.onChange = null;
+        Grab.clear();
+        Object.keys(domById).forEach((k) => delete domById[k]);
+        page = {};
+    });
+
+    // ator "no palco": div com id/owner e parentNode = página
+    function onStage (name, x, y, p) {
+        const spr = actor(name, x, y);
+        spr.id = name + ' 1';
+        spr.div = {style: {opacity: 1}, owner: spr, parentNode: p || page};
+        domById[spr.id] = spr.div;
+        return spr;
+    }
+    function strip (spr, value) {
+        return {spr: spr, thisblock: {getArgValue: () => value, next: null}};
+    }
+
+    it('recolhe o ator escolhido mesmo sem estar encostando', () => {
+        const boy = onStage('Menino', 100, 200);
+        const bag = onStage('Sacola', 400, 100);
+        Prims.Grab(strip(boy, 'Sacola 1'));
+        expect(bag.shown).toBe(false);
+        expect(bag.div.style.opacity).toBe(0);
+        expect(Grab.getSlots()[0]).toEqual({holder: boy, item: bag});
+    });
+
+    it('ator de outra cena ou apagado: não faz nada', () => {
+        const boy = onStage('Menino', 100, 200);
+        const other = onStage('Sacola', 400, 100, {});
+        Prims.Grab(strip(boy, 'Sacola 1'));
+        Prims.Grab(strip(boy, 'Lata 1'));
+        expect(other.shown).toBe(true);
+        expect(Grab.heldCount()).toBe(0);
+    });
+
+    it('4 atores pegam 4 itens; cada um só solta o próprio', () => {
+        const holders = ['A', 'B', 'C', 'D', 'E'].map((n, i) => onStage(n, 50 + i * 80, 300));
+        const items = ['i1', 'i2', 'i3', 'i4', 'i5'].map((n, i) => onStage(n, 50 + i * 80, 100));
+        holders.forEach((h, i) => Prims.Grab(strip(h, items[i].id)));
+        expect(Grab.heldCount()).toBe(4);
+        expect(items[4].shown).toBe(true);
+        Prims.Grab(strip(holders[1], 'soltar'));
+        expect(items[1].shown).toBe(true);
+        expect(Grab.heldBy(holders[0])).toBe(items[0]);
+        expect(Grab.heldCount()).toBe(3);
     });
 });

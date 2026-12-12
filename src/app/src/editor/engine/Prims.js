@@ -3,6 +3,7 @@ import ScratchAudio from '../../utils/ScratchAudio.js';
 import Grid from '../ui/Grid.js';
 import Vector from '../../geom/Vector.js';
 import Grab from './Grab.js';
+import {isActorChoice, findActor} from '../blocks/GrabMenu.js';
 import {gn} from '../../utils/lib.js';
 
 let tinterval = 1;
@@ -601,12 +602,21 @@ export default class Prims {
 
     // Bloco pegar/soltar - regras em Grab.js. Instantâneo; regra que bloqueia
     // (já segura algo, 4 quadradinhos cheios, nada pra soltar...) = não faz nada.
+    // Argumento = id de um ator (escolhido no menu): recolhe ESSE ator, da
+    // mesma cena, encostado ou não. 'pegar' (paleta/projetos antigos) = pega
+    // o que estiver tocando. Ver blocks/GrabMenu.js.
     static Grab (strip) {
         var s = strip.spr;
-        if (strip.thisblock.getArgValue() == 'soltar') {
+        var value = strip.thisblock.getArgValue();
+        if (value == 'soltar') {
             Grab.drop(s, function (item) {
                 return item.touchingSprites([s]);
             });
+        } else if (isActorChoice(value)) {
+            var item = findActor(value);
+            if (item && item.div && s.div && (item.div.parentNode == s.div.parentNode)) {
+                Grab.pick(s, [item]);
+            }
         } else {
             Grab.pick(s, s.touchingSprites());
         }

@@ -73,7 +73,7 @@ const NUMERIC_ARG_TYPES = new Set([
 /**
  * Blocos cujo argumento é uma ESCOLHA de menu (string), não um número, mas
  * que mudam o que o bloco faz - hoje só o pegar/soltar ('grab', argumento
- * 'pegar' | 'soltar', ver src/app/src/editor/engine/Grab.js). Contados por
+ * 'pegar' | 'soltar' | id do ator a pegar - contado como 'pegar', ver src/app/src/editor/engine/Grab.js). Contados por
  * valor em byTypeValue igual aos NUMERIC_ARG_TYPES: sem isso uma missão que
  * pede um pegar E um soltar ficava cumprida com dois "pegar".
  */
@@ -154,8 +154,12 @@ function walkScript (script, agg) {
         } else if (CHOICE_ARG_TYPES.has(blockType)) {
             const arg = block[1];
             if (typeof arg === 'string' && arg !== '' && arg !== 'null') {
+                // grab: o menu agora guarda o id do ator a pegar ('Sacola
+                // plástica 1') - o id muda entre o projeto do professor e o do
+                // aluno, então todo valor que não é 'soltar' conta como 'pegar'.
+                const key = (blockType === 'grab' && arg !== 'soltar') ? 'pegar' : arg;
                 const byValue = agg.blocks.byTypeValue[blockType] || {};
-                byValue[arg] = (byValue[arg] || 0) + 1;
+                byValue[key] = (byValue[key] || 0) + 1;
                 agg.blocks.byTypeValue[blockType] = byValue;
             }
         }

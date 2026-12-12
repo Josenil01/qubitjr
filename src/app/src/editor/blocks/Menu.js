@@ -1,5 +1,6 @@
 import {menuGrid, drawCostumeChoice} from './CostumeMenu.js';
 import BlockSpecs from './BlockSpecs.js';
+import {drawGrabMenuItem} from './GrabMenu.js';
 import {scaleMultiplier, setProps, setCanvasSize, newHTML, isTablet,
     newDiv, getDocumentHeight, drawThumbnail, frame, globalx, globaly} from '../../utils/lib.js';
 
@@ -46,7 +47,7 @@ export default class Menu {
                 'translate(' + (w / 2) + 'px, ' + (dh / 2) + 'px)'
         });
         mu.setAttribute('class', 'menustyle ' + color);
-        if (b.owner.blocktype == 'setcostume') {
+        if ((b.owner.blocktype == 'setcostume') || (b.owner.blocktype == 'grab')) {
             mu.style.overflowY = 'auto';
         }
         mu.active = b;
@@ -58,7 +59,9 @@ export default class Menu {
 
     static addImageToDropDown (mu, c, block, fcn) {
         var isCostume = block.owner.blocktype == 'setcostume';
-        var img = isCostume ? null : BlockSpecs.getImageFrom('assets/blockicons/' + c, 'svg');
+        // pegar/soltar: os atores da cena viram miniaturas; soltar segue como ícone
+        var isActor = (block.owner.blocktype == 'grab') && (c.indexOf('Grab_') != 0);
+        var img = (isCostume || isActor) ? null : BlockSpecs.getImageFrom('assets/blockicons/' + c, 'svg');
         var cs = newHTML('div', 'ddchoice', mu);
         var micon = newHTML('canvas', undefined, cs);
         var iconSize = 42;
@@ -71,6 +74,8 @@ export default class Menu {
         });
         if (isCostume) {
             drawCostumeChoice(micon, c, scaledIconSize / 64, block.owner.arg.costumeSprite);
+        } else if (isActor) {
+            drawGrabMenuItem(micon, c);
         } else if (!img.complete) {
             img.onload = function () {
                 drawThumbnail(img, micon);
