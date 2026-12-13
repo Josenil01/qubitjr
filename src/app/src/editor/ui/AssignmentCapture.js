@@ -43,8 +43,13 @@ export async function saveAssignmentCaptures(assignmentId, hints, request, progr
     if (result.skipped) return capture.id;
     var index = 0;
     for (var item of capture.expected) {
-        if (String(ScratchJr.currentProject) !== String(editorProject) ||
-            JSON.stringify(Project.getProject(stage.pages[0].id)) !== snapshotText) {
+        var nowText = JSON.stringify(Project.getProject(stage.pages[0].id));
+        if (String(ScratchJr.currentProject) !== String(editorProject) || nowText !== snapshotText) {
+            var at = 0;
+            while (at < nowText.length && nowText[at] === snapshotText[at]) at++;
+            console.warn('[AssignmentCapture] projeto mudou em ' + item.key + ' pos ' + at + ': ' +
+                snapshotText.slice(Math.max(0, at - 60), at + 80) + ' => ' + nowText.slice(Math.max(0, at - 60), at + 80) +
+                ' | currentProject ' + editorProject + ' -> ' + ScratchJr.currentProject);
             throw new Error('O projeto mudou durante a captura. Tente novamente.');
         }
         progress('Gerando imagem ' + (index + 1) + ' de ' + capture.expected.length + '...');
@@ -67,7 +72,7 @@ export async function saveAssignmentCaptures(assignmentId, hints, request, progr
             {method: 'PUT', body: JSON.stringify({data})});
         index++;
     }
-    if (String(ScratchJr.currentProject) !== String(projectId) ||
+    if (String(ScratchJr.currentProject) !== String(editorProject) ||
         JSON.stringify(Project.getProject(stage.pages[0].id)) !== snapshotText) {
         throw new Error('O projeto mudou durante a captura. Tente novamente.');
     }
