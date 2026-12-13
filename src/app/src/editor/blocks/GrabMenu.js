@@ -88,7 +88,7 @@ function drawIcon (ctx, name, scale, done, dx, dy, k) {
 // Miniatura do ator dentro de (x, y, w, h) no canvas (drawMyImage redimensiona
 // o canvas que recebe, então passa por um canvas temporário)
 export function drawActorThumb (ctx, spr, x, y, w, h) {
-    if (!spr || !spr.drawMyImage) {
+    if (!spr || !spr.drawMyImage || !spr.img || !spr.border) {
         return;
     }
     var tmp = document.createElement('canvas');
@@ -101,18 +101,23 @@ export function drawActorThumb (ctx, spr, x, y, w, h) {
 // Ao abrir um projeto os blocos são desenhados ANTES dos atores terminarem de
 // carregar (sem miniatura). Tenta de novo a cada 250ms (até ~15s) até o ator
 // existir com imagem, e redesenha o ícone.
+function actorReady (value) {
+    var a = findActor(value);
+    return !!(a && a.img && a.border); // drawMyImage precisa das duas
+}
+
 function redrawWhenActorReady (value, redraw) {
-    var s = findActor(value);
-    if (s && s.img) {
+    if (actorReady(value)) {
         return;
     }
     var tries = 0;
     var timer = setInterval(function () {
         tries++;
-        var a = findActor(value);
-        if (a && a.img) {
+        if (actorReady(value)) {
             clearInterval(timer);
-            redraw();
+            try {
+                redraw();
+            } catch (e) { /* ator em transição: o próximo redesenho (update) corrige */ }
         } else if (tries > 60) {
             clearInterval(timer);
         }
