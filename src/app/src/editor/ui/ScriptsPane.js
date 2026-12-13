@@ -194,7 +194,7 @@ export default class ScriptsPane {
             var thumb = Palette.getHittedThumb(el, gn('spritecc'));
             ScriptsPane.blockDropped(ScratchJr.getActiveScript(), el.startx, el.starty);
             // copiar o script pra outro ator não pode passar do limite de
-            // pegar/soltar da cena (o script arrastado já voltou pro dono
+            // PEGAR da cena (o script arrastado já voltou pro dono
             // acima, então a contagem atual já o inclui)
             var countGrab = function (strip) {
                 var n = 0;

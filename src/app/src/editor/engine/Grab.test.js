@@ -144,7 +144,7 @@ describe('Grab (bloco pegar/soltar)', () => {
         expect(bag.shown).toBe(true);
         expect(bag.div.style.opacity).toBe(1);
         // na frente (direita, ator não virado) e com a base nos pés do ator
-        expect(bag.xcoor).toBe(100 + 30 + 5);
+        expect(bag.xcoor).toBe(100 + 15); // encostado: centro na metade da frente do ator
         expect(bag.ycoor).toBe(200 + 40 - 10);
         expect(Grab.heldCount()).toBe(0);
         expect(Grab.getSlots()).toEqual([null, null, null, null]);
@@ -153,7 +153,7 @@ describe('Grab (bloco pegar/soltar)', () => {
     it('ator virado (flip) solta do lado esquerdo; ponto fica dentro do palco', () => {
         const boy = actor('menino', 100, 200, {flip: true, w: 60, h: 80});
         const bag = actor('sacola', 0, 0, {w: 20, h: 20});
-        expect(Grab.dropPoint(boy, bag).x).toBe(100 - 30 - 5);
+        expect(Grab.dropPoint(boy, bag).x).toBe(100 - 15);
         const edge = actor('borda', 470, 350, {w: 60, h: 80});
         const pt = Grab.dropPoint(edge, bag);
         expect(pt.x).toBeLessThanOrEqual(480 - 10);
@@ -424,8 +424,8 @@ describe('SOLTAR próprio, colisão com ator e menus de ator', () => {
         expect(opts).not.toContain(me.id);
     });
 
-    it('limite de blocos pegar/soltar por cena é 4', () => {
+    it('limite de blocos PEGAR por cena é 4 (soltar fica livre)', () => {
         expect(Grab.MAX_BLOCKS_PER_SCENE).toBe(4);
-        expect(Grab.BLOCK_TYPES).toEqual(['grab', 'drop']);
+        expect(Grab.BLOCK_TYPES).toEqual(['grab']); // soltar não tem limite
     });
 });

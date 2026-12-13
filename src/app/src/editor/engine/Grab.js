@@ -23,10 +23,11 @@
 ////////////////////////////////////////////////////////////
 
 const MAX_SLOTS = 4;
-// Máximo de blocos PEGAR + SOLTAR somados em uma cena (todos os atores);
-// no limite os dois blocos ficam desabilitados na paleta (Palette.updateGrabLimit).
+// Máximo de blocos PEGAR em uma cena (somando todos os atores) - casa com os
+// 4 quadradinhos. No limite o PEGAR fica desabilitado na paleta
+// (Palette.updateGrabLimit); o SOLTAR nunca é limitado.
 const MAX_BLOCKS_PER_SCENE = 4;
-const GRAB_BLOCK_TYPES = ['grab', 'drop'];
+const GRAB_BLOCK_TYPES = ['grab'];
 
 let slots = [];
 let listener = null;
@@ -174,8 +175,10 @@ export default class Grab {
     }
 
     // Onde o item reaparece: na frente do ator (lado pra onde ele olha -
-    // flip = virado pra esquerda, ver Prims.Back), com a base do item na
-    // altura dos pés do ator. Preso dentro do palco (setPos dá a volta na
+    // flip = virado pra esquerda, ver Prims.Back), ENCOSTADO nele (o centro do
+    // item fica na metade da frente do ator, então o item cobre a frente do
+    // ator e o que ele estiver tocando ali - ex.: a lixeira - e a colisão
+    // acontece), com a base do item na altura dos pés do ator. Preso dentro do palco (setPos dá a volta na
     // borda, ver Sprite.wrapChar, o que jogaria o item do outro lado).
     static dropPoint (holder, item) {
         var dir = holder.flip ? -1 : 1;
@@ -183,7 +186,7 @@ export default class Grab {
         var hh = (holder.h || 0) * (holder.scale || 1) / 2;
         var iw = (item.w || 0) * (item.scale || 1) / 2;
         var ih = (item.h || 0) * (item.scale || 1) / 2;
-        var x = holder.xcoor + dir * (hw + iw * 0.5);
+        var x = holder.xcoor + dir * hw * 0.5;
         var y = holder.ycoor + hh - ih;
         x = Math.max(iw, Math.min(480 - iw, x));
         y = Math.max(ih, Math.min(360 - ih, y));

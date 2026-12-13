@@ -97,7 +97,7 @@ export default class Palette {
                 continue;
             }
             if (ths.grabDisabled && Palette.grabLimitReached()) {
-                // limite de pegar/soltar da cena atingido: bloco desabilitado
+                // limite de PEGAR da cena atingido: bloco desabilitado
                 Palette.openPaletteBalloon(ths, Localization.localize('BLOCK_GRAB_LIMIT'));
                 timeoutid = setTimeout(Palette.closeHelpBalloon, 2000);
                 continue;
@@ -424,7 +424,7 @@ export default class Palette {
         }
     }
 
-    // Blocos PEGAR + SOLTAR somados em todos os atores de uma cena
+    // Blocos PEGAR somados em todos os atores de uma cena (o SOLTAR não conta)
     static grabBlocksInPage (page) {
         page = page || (ScratchJr.stage && ScratchJr.stage.currentPage);
         if (!page || !page.div) {
@@ -445,7 +445,7 @@ export default class Palette {
         return Palette.grabBlocksInPage(page) >= Grab.MAX_BLOCKS_PER_SCENE;
     }
 
-    // Esmaece/reativa PEGAR e SOLTAR na paleta conforme o limite da cena
+    // Esmaece/reativa o PEGAR na paleta conforme o limite da cena
     // (chamado ao montar a paleta e a cada mudança - Undo.update)
     static updateGrabLimit () {
         var pal = gn('palette');
