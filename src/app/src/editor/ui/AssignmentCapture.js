@@ -16,7 +16,17 @@ export async function saveAssignmentCaptures(assignmentId, hints, request, progr
     }
     var snapshot = Project.getProject(stage.pages[0].id);
     var snapshotText = JSON.stringify(snapshot);
-    var projectId = ScratchJr.currentProject;
+    // Modo "admin edita missão existente": o editor usa o sentinela
+    // 'assignment-edit:<id>' como currentProject (ver entry/editor.js); o id
+    // real do projeto, que o servidor exige em POST /captures, vem do
+    // /captures/status e é repassado em options.projectId.
+    var editorProject = ScratchJr.currentProject;
+    var projectId = options.projectId || editorProject;
+    if (/^assignment-edit:/.test(String(projectId))) {
+        var statusResponse = await request('/assignments/' + encodeURIComponent(assignmentId) + '/captures/status');
+        if (!statusResponse.ok) throw new Error('Não foi possível consultar o projeto da missão.');
+        projectId = String((await statusResponse.json()).projectId);
+    }
     var base = '/assignments/' + encodeURIComponent(assignmentId) + '/captures';
     async function api(path, options) {
         var response = await request(path, options);
@@ -33,7 +43,7 @@ export async function saveAssignmentCaptures(assignmentId, hints, request, progr
     if (result.skipped) return capture.id;
     var index = 0;
     for (var item of capture.expected) {
-        if (String(ScratchJr.currentProject) !== String(projectId) ||
+        if (String(ScratchJr.currentProject) !== String(editorProject) ||
             JSON.stringify(Project.getProject(stage.pages[0].id)) !== snapshotText) {
             throw new Error('O projeto mudou durante a captura. Tente novamente.');
         }
@@ -69,6 +79,7 @@ const automaticChecks = new Map();
 
 export function ensureAssignmentCaptures(assignmentId, request, options = {}) {
     var projectId = ScratchJr.currentProject;
+    var editMode = /^assignment-edit:/.test(String(projectId));
     if (!assignmentId || !projectId) return Promise.resolve({status: 'skipped'});
     var key = String(assignmentId) + ':' + String(projectId);
     // force: a missao acabou de ser atualizada nesta sessao - o resultado em
@@ -85,9 +96,11 @@ export function ensureAssignmentCaptures(assignmentId, request, options = {}) {
         var response = await request('/assignments/' + encodeURIComponent(assignmentId) + '/captures/status');
         if (!response.ok) throw new Error('Não foi possível consultar as imagens do projeto.');
         var status = await response.json();
-        if (String(ScratchJr.currentProject) !== String(projectId) || String(status.projectId) !== String(projectId)) {
+        if (String(ScratchJr.currentProject) !== String(projectId) ||
+            (!editMode && String(status.projectId) !== String(projectId))) {
             return {status: 'skipped'};
         }
+        var realProjectId = editMode ? String(status.projectId) : undefined;
         if (status.hasCompletedCapture) return {status: 'existing', captureId: status.captureId};
         if (options.canStart && !options.canStart()) return {status: 'skipped'};
         try {
@@ -96,14 +109,14 @@ export function ensureAssignmentCaptures(assignmentId, request, options = {}) {
             var captureId;
             try {
                 captureId = await saveAssignmentCaptures(assignmentId, status.hints || [], request,
-                    progress, {saveProject: false, onlyIfMissing: true});
+                    progress, {saveProject: false, onlyIfMissing: true, projectId: realProjectId});
             } catch (err) {
                 // Missao antiga nunca salva por este editor: o JSON do banco difere
                 // do que o editor normalizou ao carregar (409). Salva uma vez e tenta
                 // de novo, em vez de deixar o professor/admin sem imagens.
                 if (err.status !== 409 || !/difere do editor/.test(err.message)) throw err;
                 captureId = await saveAssignmentCaptures(assignmentId, status.hints || [], request,
-                    progress, {saveProject: true, onlyIfMissing: true});
+                    progress, {saveProject: true, onlyIfMissing: true, projectId: realProjectId});
             }
             return {status: 'completed', captureId};
         } finally {
