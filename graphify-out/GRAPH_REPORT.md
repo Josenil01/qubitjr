@@ -1,343 +1,406 @@
-# Graph Report - src  (2026-12-12)
+# Graph Report - src  (2026-12-13)
 
 ## Corpus Check
-- 23 files · ~162,958 words
+- 115 files · ~166,384 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 2438 nodes · 6133 edges · 97 communities (45 shown, 52 thin omitted)
-- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 203 edges (avg confidence: 0.85)
+- 2818 nodes · 8094 edges · 108 communities (58 shown, 50 thin omitted)
+- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 276 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Community Hubs (Navigation)
-- Project + Undo
-- Path + SVG2Canvas
-- Scripts + Block
-- Sprite + ScratchJr
-- AssignmentAuthorBar + CaptureRenderer
-- UI
-- Events + ScriptsPane
-- Home + AssignmentNotice
-- PaintAction + Paint
-- WebInterface
-- Paint + IO
-- Library + IO
-- Record + MissionsMenu
-- SVG2Canvas + Camera
-- SVG2Canvas + Camera (2)
-- assignments + projectCaptures
-- iOS
-- BlockSpecs + MediaLib
-- ScratchJr
-- Lobby + Samples
-- SVGTools + PaintAction
-- IO + BlockSpecs
-- teacher
-- Transform + Path
-- ScratchAudio + lib
-- snap.svg-min
-- GalleryRestriction
-- Prims
-- LiveWatch
-- Ghost + PaintAction
-- Layer + Path
-- AssignmentBadge + GalleryRestriction
-- HintEngine
-- Palette + BlockSpecs
-- Stage
-- Grid + lib
-- Thumbs
-- Page
-- Rectangle + Palette
-- lib
-- Grab + Grab.test
-- index
-- BlockArg
-- snapsvg
-- LiveMirror
-- SVGImage + Path
-- index + gettingstarted
-- MyLessons
-- ScratchJr + Stage
-- editor + LiveWatch
-- StagePlacementGhost
-- player + Page_player
-- Runtime + Prims
-- hintExpected.test
-- OfficialCatalog
-- CostumeMenu + lib
-- DrawPath + Alert
-- GenerateActivityModal
-- Stage + GrabHud
-- AssignmentBadge + CenterModal
-- Matrix
-- PaintUndo
-- hintAlignment.test + HintEngine.test
-- publicProjectCaptures + publicProjectCaptures.test
-- Vector + Path
-- TimeTracker
-- PollScheduler
-- jszip
-- Thread
-- IO + iOS
-- PNGCache
-- stream
-- hintInvariants.test
-- hintRegressions.test
-- AssignmentBadge + HintEngine
-- AssignmentBadge
-- AppUsage
-- ZoomGuard
-- decideHintAction.test
-- Page + Thumbs
-- RealtimeClient
-- ScratchJr (3)
+- Community 0
+- Community 1
+- Community 2
+- Community 3
+- Community 4
+- Community 5
+- Community 6
+- Community 7
+- Community 8
+- Community 9
+- Community 10
+- Community 11
+- Community 14
+- Community 15
+- Community 16
+- Community 17
+- Community 18
+- Community 19
+- Community 20
+- Community 21
+- Community 22
+- Community 23
+- Community 24
+- Community 25
+- Community 26
+- Community 27
+- Community 28
+- Community 29
+- Community 30
+- Community 31
+- Community 32
+- Community 33
+- Community 34
+- Community 35
+- Community 36
+- Community 37
+- Community 38
+- Community 39
+- Community 40
+- Community 41
+- Community 42
+- Community 43
+- Community 44
+- Community 45
+- Community 46
+- Community 47
+- Community 48
+- Community 49
+- Community 50
+- Community 51
+- Community 52
+- Community 53
+- Community 54
+- Community 55
+- Community 56
+- Community 57
+- Community 58
+- Community 59
+- Community 60
+- Community 61
+- Community 62
+- Community 63
+- Community 64
+- Community 66
+- Community 69
+- Community 71
+- Community 72
+- Community 74
+- Community 75
+- Community 76
+- Community 77
+- Community 78
+- Community 79
+- Community 80
+- Community 81
+- Community 82
+- Community 83
+- Community 84
+- Community 85
+- Community 86
+- Community 87
+- Community 88
+- Community 89
+- Community 90
+- Community 93
+- Community 94
+- Community 95
+- Community 97
+- Community 98
+- Community 99
+- Community 100
+- Community 101
+- Community 103
 
 ## God Nodes (most connected - your core abstractions)
-1. `gn()` - 225 edges
-2. `Paint` - 114 edges
-3. `ScratchJr` - 95 edges
-4. `SVG2Canvas` - 81 edges
-5. `newHTML()` - 79 edges
+1. `gn()` - 360 edges
+2. `newHTML()` - 142 edges
+3. `ScratchJr` - 119 edges
+4. `Paint` - 118 edges
+5. `SVG2Canvas` - 84 edges
 6. `PaintAction` - 72 edges
-7. `Sprite` - 64 edges
-8. `UI` - 62 edges
-9. `SVGTools` - 59 edges
-10. `iOS` - 55 edges
+7. `Sprite` - 69 edges
+8. `UI` - 69 edges
+9. `iOS` - 68 edges
+10. `setProps()` - 68 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `nextStep2()` --calls--> `gn()`  [EXTRACTED]
-  src/app/src/editor/ui/Undo.js → src/app/src/utils/lib.js
-- `fillWithColor()` --calls--> `rgb2hsb()`  [EXTRACTED]
-  src/app/src/painteditor/SVGTools.js → src/app/src/utils/lib.js
-- `setClassOfElementById()` --calls--> `gn()`  [EXTRACTED]
-  src/app/src/entry/index.js → src/app/src/utils/lib.js
-- `reposition()` --calls--> `gn()`  [EXTRACTED]
-  src/app/src/lobby/MyLessons.js → src/app/src/utils/lib.js
-- `reposition()` --calls--> `gn()`  [EXTRACTED]
-  src/app/src/lobby/OfficialCatalog.js → src/app/src/utils/lib.js
+- `handleTouchStart()` --indirect_call--> `c()`  [INFERRED]
+  src/app/src/editor/blocks/Menu.js → src/app/src/snap/snap.svg-min.js
+- `render()` --indirect_call--> `token()`  [INFERRED]
+  src/app/src/entry/player.js → src/app/src/editor/ui/AssignmentAuthorBar.autocapture.test.js
+- `states()` --calls--> `expectedResultsFor()`  [EXTRACTED]
+  src/app/src/editor/ui/hintRegressions.test.js → src/app/src/editor/ui/HintEngine.js
+- `decide()` --calls--> `decideHintAction()`  [EXTRACTED]
+  src/app/src/editor/ui/hintExpected.test.js → src/app/src/editor/ui/HintEngine.js
+- `doNext()` --indirect_call--> `h()`  [INFERRED]
+  src/app/src/editor/ui/Project.js → src/app/src/snap/snap.svg-min.js
 
 ## Import Cycles
-- 2-file cycle: `src/app/src/editor/engine/Sprite.js -> src/app/src/editor/ui/Project.js -> src/app/src/editor/engine/Sprite.js`
+- 2-file cycle: `src/app/src/editor/ScratchJr.js -> src/app/src/editor/engine/Prims.js -> src/app/src/editor/ScratchJr.js`
+- 2-file cycle: `src/app/src/editor/ScratchJr.js -> src/app/src/editor/engine/Runtime.js -> src/app/src/editor/ScratchJr.js`
+- 2-file cycle: `src/app/src/editor/ScratchJr.js -> src/app/src/editor/ui/Grid.js -> src/app/src/editor/ScratchJr.js`
+- 2-file cycle: `src/app/src/editor/ScratchJr.js -> src/app/src/editor/ui/Library.js -> src/app/src/editor/ScratchJr.js`
+- 2-file cycle: `src/app/src/editor/ScratchJr.js -> src/app/src/editor/ui/Palette.js -> src/app/src/editor/ScratchJr.js`
+- 2-file cycle: `src/app/src/editor/ScratchJr.js -> src/app/src/editor/ui/Project.js -> src/app/src/editor/ScratchJr.js`
+- 2-file cycle: `src/app/src/editor/ScratchJr.js -> src/app/src/editor/ui/Record.js -> src/app/src/editor/ScratchJr.js`
+- 2-file cycle: `src/app/src/editor/ScratchJr.js -> src/app/src/editor/ui/ScriptsPane.js -> src/app/src/editor/ScratchJr.js`
+- 2-file cycle: `src/app/src/editor/ScratchJr.js -> src/app/src/editor/ui/UI.js -> src/app/src/editor/ScratchJr.js`
+- 2-file cycle: `src/app/src/editor/ScratchJr.js -> src/app/src/editor/ui/Undo.js -> src/app/src/editor/ScratchJr.js`
+- 2-file cycle: `src/app/src/editor/ScratchJr.js -> src/app/src/painteditor/Paint.js -> src/app/src/editor/ScratchJr.js`
 - 2-file cycle: `src/app/src/editor/ui/Palette.js -> src/app/src/editor/ui/Record.js -> src/app/src/editor/ui/Palette.js`
-- 2-file cycle: `src/app/src/editor/ui/Palette.js -> src/app/src/editor/ui/Undo.js -> src/app/src/editor/ui/Palette.js`
 - 2-file cycle: `src/app/src/editor/ui/Palette.js -> src/app/src/editor/ui/ScriptsPane.js -> src/app/src/editor/ui/Palette.js`
-- 2-file cycle: `src/app/src/painteditor/Camera.js -> src/app/src/painteditor/Paint.js -> src/app/src/painteditor/Camera.js`
-- 2-file cycle: `src/app/src/painteditor/Camera.js -> src/app/src/painteditor/PaintUndo.js -> src/app/src/painteditor/Camera.js`
-- 2-file cycle: `src/app/src/painteditor/PaintAction.js -> src/app/src/painteditor/Path.js -> src/app/src/painteditor/PaintAction.js`
-- 2-file cycle: `src/app/src/painteditor/PaintAction.js -> src/app/src/painteditor/SVGImage.js -> src/app/src/painteditor/PaintAction.js`
-- 2-file cycle: `src/app/src/painteditor/SVGImage.js -> src/app/src/painteditor/SVGTools.js -> src/app/src/painteditor/SVGImage.js`
-- 2-file cycle: `src/app/src/painteditor/SVGImage.js -> src/app/src/utils/SVG2Canvas.js -> src/app/src/painteditor/SVGImage.js`
-- 2-file cycle: `src/app/src/painteditor/SVGTools.js -> src/app/src/painteditor/Transform.js -> src/app/src/painteditor/SVGTools.js`
-- 2-file cycle: `src/app/src/lobby/Home.js -> src/app/src/lobby/Lobby.js -> src/app/src/lobby/Home.js`
-- 2-file cycle: `src/app/src/painteditor/Ghost.js -> src/app/src/painteditor/Paint.js -> src/app/src/painteditor/Ghost.js`
-- 2-file cycle: `src/app/src/painteditor/Ghost.js -> src/app/src/painteditor/PaintAction.js -> src/app/src/painteditor/Ghost.js`
-- 2-file cycle: `src/app/src/painteditor/Paint.js -> src/app/src/painteditor/PaintAction.js -> src/app/src/painteditor/Paint.js`
-- 2-file cycle: `src/app/src/painteditor/Paint.js -> src/app/src/painteditor/PaintUndo.js -> src/app/src/painteditor/Paint.js`
-- 2-file cycle: `src/app/src/painteditor/Paint.js -> src/app/src/painteditor/Path.js -> src/app/src/painteditor/Paint.js`
-- 2-file cycle: `src/app/src/painteditor/Paint.js -> src/app/src/painteditor/SVGTools.js -> src/app/src/painteditor/Paint.js`
-- 2-file cycle: `src/app/src/painteditor/Paint.js -> src/app/src/painteditor/Transform.js -> src/app/src/painteditor/Paint.js`
-- 2-file cycle: `src/app/src/painteditor/Path.js -> src/app/src/painteditor/SVGImage.js -> src/app/src/painteditor/Path.js`
+- 2-file cycle: `src/app/src/editor/ui/Palette.js -> src/app/src/editor/ui/Undo.js -> src/app/src/editor/ui/Palette.js`
+- 2-file cycle: `src/app/src/iPad/IO.js -> src/app/src/iPad/iOS.js -> src/app/src/iPad/IO.js`
+- 2-file cycle: `src/app/src/iPad/IO.js -> src/app/src/iPad/MediaLib.js -> src/app/src/iPad/IO.js`
+- 2-file cycle: `src/app/src/editor/engine/Page.js -> src/app/src/editor/ui/Project.js -> src/app/src/editor/engine/Page.js`
+- 2-file cycle: `src/app/src/editor/engine/Page.js -> src/app/src/editor/ui/Thumbs.js -> src/app/src/editor/engine/Page.js`
+- 2-file cycle: `src/app/src/editor/engine/Sprite.js -> src/app/src/editor/ui/Project.js -> src/app/src/editor/engine/Sprite.js`
+- 2-file cycle: `src/app/src/editor/ui/Project.js -> src/app/src/editor/ui/UI.js -> src/app/src/editor/ui/Project.js`
 
-## Communities (97 total, 52 thin omitted)
+## Communities (108 total, 50 thin omitted)
 
-### Community 0 - "Project + Undo"
+### Community 0 - "Community 0"
+Cohesion: 0.08
+Nodes (40): actorshapes, costumes, fontcolors, fontsizes, getshapes, loadassets, sendshapes, speeds (+32 more)
+
+### Community 3 - "Community 3"
 Cohesion: 0.05
-Nodes (10): Project, doneProjectLoad(), doNext(), drawLoadedImage(), doNext(), getMD5(), saveDone(), savePNG() (+2 more)
+Nodes (14): apiFetch(), AssignmentNotice, authHeader(), Events, Home, gotScrollsState(), cleanup(), onCancel() (+6 more)
 
-### Community 3 - "Sprite + ScratchJr"
+### Community 4 - "Community 4"
 Cohesion: 0.06
 Nodes (3): Sprite, doNext(), nextStep()
 
-### Community 4 - "AssignmentAuthorBar + CaptureRenderer"
-Cohesion: 0.06
-Nodes (33): apiFetch(), AssignmentAuthorBar, renderList(), authHeader(), mocks, token(), cachedHints, getAuthorId() (+25 more)
+### Community 6 - "Community 6"
+Cohesion: 0.08
+Nodes (22): BlockArg, costumeOptions(), drawCostumeChoice(), drawPlaceholder(), imageCache, loadIO(), menuGrid(), hasActorMenu() (+14 more)
 
-### Community 6 - "Events + ScriptsPane"
-Cohesion: 0.06
-Nodes (4): ScriptsPane, Scroll, Events, CSSTransition3D()
-
-### Community 7 - "Home + AssignmentNotice"
-Cohesion: 0.06
-Nodes (10): apiFetch(), AssignmentNotice, authHeader(), Events, Home, cleanup(), onCancel(), onConfirm() (+2 more)
-
-### Community 11 - "Library + IO"
+### Community 7 - "Community 7"
 Cohesion: 0.07
-Nodes (3): getGalleryRestriction(), Library, holdit()
+Nodes (8): Project, doneProjectLoad(), doNext(), drawLoadedImage(), doNext(), getMD5(), saveDone(), savePNG()
 
-### Community 12 - "Record + MissionsMenu"
+### Community 9 - "Community 9"
+Cohesion: 0.06
+Nodes (8): UI, handleNamePress(), submitChange(), parentalGateClose(), indexGettingstarted(), indexGoSettings(), indexInfo(), indexMoreApps()
+
+### Community 14 - "Community 14"
 Cohesion: 0.07
-Nodes (5): Record, apiFetch(), authHeader(), MissionsMenu, Sound
+Nodes (4): characterThumbSrc(), Library, clearEvents(), clickMe()
 
-### Community 13 - "SVG2Canvas + Camera"
+### Community 15 - "Community 15"
+Cohesion: 0.08
+Nodes (15): nextStep2(), homeMain(), homeStrings(), inappAbout(), inappBlocksGuide(), inappInterfaceGuide(), inappPaintEditorGuide(), indexFirstTime() (+7 more)
+
+### Community 17 - "Community 17"
 Cohesion: 0.10
-Nodes (23): Camera, maskCanvas, maskData, offscreen, targetOffscreen, deltaPoint, initialPoint, pensizes (+15 more)
+Nodes (38): buildExpectedForHints(), buildIntroHint(), buildTranscript(), buildValidationIndex(), characterDescriptor(), characterKey(), CRIS_GENDER_FIXES, ensureFirstHintIsSceneMissing() (+30 more)
 
-### Community 15 - "assignments + projectCaptures"
-Cohesion: 0.06
-Nodes (36): { buildProjectFromPlan }, { buildStagePlacements }, canEditAssignment(), { computeProjectManifest, compareManifests }, { createClient }, express, findOwnedTemplateProject(), { generateActivityPlan } (+28 more)
-
-### Community 17 - "BlockSpecs + MediaLib"
-Cohesion: 0.06
-Nodes (7): BlockSpecs, Menu, MediaLib, catalog, loadLibrary(), portuguese, {requestFromServer}
-
-### Community 19 - "Lobby + Samples"
-Cohesion: 0.10
-Nodes (10): homeMain(), homeStrings(), inappAbout(), inappBlocksGuide(), inappInterfaceGuide(), inappPaintEditorGuide(), Lobby, Samples (+2 more)
-
-### Community 22 - "IO + BlockSpecs"
-Cohesion: 0.10
-Nodes (13): costumes, fontcolors, fontsizes, getshapes, grabshapes, loadassets, sendshapes, speeds (+5 more)
-
-### Community 23 - "teacher"
-Cohesion: 0.12
-Nodes (36): _addReleaseButton(), apiFetch(), authHeader(), _broadcastTeacherPreview(), _connectPresence(), _enableEditingMode(), _endSession(), _fatal() (+28 more)
-
-### Community 25 - "ScratchAudio + lib"
-Cohesion: 0.18
-Nodes (15): slots, onBackButtonCallback, workingCanvas, workingCanvas2, buffer, pinchcenter, frame, isAndroid (+7 more)
-
-### Community 26 - "snap.svg-min"
-Cohesion: 0.25
+### Community 18 - "Community 18"
+Cohesion: 0.17
 Nodes (32): setCostumeRecord(), a(), b(), c(), d(), e(), f(), g() (+24 more)
 
-### Community 27 - "GalleryRestriction"
-Cohesion: 0.09
-Nodes (11): blockBlinkEls, dismissedHintIds, wrongValueAlerted, allCharactersAtLimit(), isCharacterAtLimit(), registerGalleryRestrictionProvider(), registerMissionPendingProvider(), registerStagePlacementGhostRenderer() (+3 more)
+### Community 20 - "Community 20"
+Cohesion: 0.12
+Nodes (21): hopList, Vector, maskCanvas, maskData, offscreen, targetOffscreen, cmdForClick, cmdForMouseDown (+13 more)
 
-### Community 29 - "LiveWatch"
+### Community 21 - "Community 21"
 Cohesion: 0.11
-Nodes (21): acceptControlRequest(), apiPost(), authHeader(), broadcastPreview(), _checkTeacherWatchdog(), _confirmReturnToHelloyotta(), denyControlRequest(), endLocalSession() (+13 more)
+Nodes (12): slots, getGalleryRestriction(), showAssignmentToast(), GrabHud, ScriptsPane, Events, pinchcenter, isTablet (+4 more)
 
-### Community 32 - "AssignmentBadge + GalleryRestriction"
+### Community 22 - "Community 22"
 Cohesion: 0.11
-Nodes (5): apiFetch(), AssignmentBadge, authHeader(), recordHintEvent(), refreshStagePlacementGhosts()
+Nodes (38): _addReleaseButton(), apiFetch(), authHeader(), _broadcastTeacherPreview(), _connectPresence(), _enableEditingMode(), _endSession(), _fatal() (+30 more)
 
-### Community 33 - "HintEngine"
-Cohesion: 0.11
-Nodes (27): ALERT_IDLE_MS, alertText(), alignmentInfo(), ALWAYS_PENDING_WHEN_TYPES, BLOCK_LABELS, blockLabel(), blockMatch(), candidatesFor() (+19 more)
-
-### Community 36 - "Grid + lib"
-Cohesion: 0.13
-Nodes (10): hopList, Grid, drawScaled(), newCanvas(), newDiv(), newForm(), newImage(), newP() (+2 more)
-
-### Community 39 - "Rectangle + Palette"
-Cohesion: 0.13
-Nodes (6): Rectangle, globalx(), globaly(), hitRect(), localx(), localy()
-
-### Community 40 - "lib"
-Cohesion: 0.10
-Nodes (23): css_vh(), css_vw(), CSSTransition(), ensureEditorFrames(), fitInRect(), getDocumentWidth(), getFit(), getHex() (+15 more)
-
-### Community 41 - "Grab + Grab.test"
-Cohesion: 0.14
-Nodes (5): Grab, notify(), setVisible(), slotIndexOfHolder(), slotIndexOfItem()
-
-### Community 42 - "index"
+### Community 23 - "Community 23"
 Cohesion: 0.08
-Nodes (20): allowedOrigins, app, assignmentsRoutes, cors, corsOptions, dbRoutes, envOrigins, express (+12 more)
+Nodes (9): decide(), detailedFor(), intro, ALERT_IDLE_MS, IDLE_BEFORE_HINT_MS, blockHint(), expectedHint(), intro (+1 more)
 
-### Community 44 - "snapsvg"
+### Community 27 - "Community 27"
+Cohesion: 0.11
+Nodes (30): render(), actorLabelFor(), alertText(), alignmentInfo(), ALWAYS_PENDING_WHEN_TYPES, BLOCK_LABELS, blockLabel(), blockMatch() (+22 more)
+
+### Community 29 - "Community 29"
+Cohesion: 0.10
+Nodes (4): renderImage(), SVGTools, fillWithColor(), getIdFor()
+
+### Community 32 - "Community 32"
 Cohesion: 0.09
+Nodes (16): call(), findRoute(), mockDb, mockRes(), path, REQUIREMENTS, STUDENT_PROJECT_DONE, STUDENT_PROJECT_PENDING (+8 more)
+
+### Community 33 - "Community 33"
+Cohesion: 0.08
+Nodes (16): ALL_PROJECTS, allScripts(), CARETS, decide(), expectedHintsFor(), FIXTURE_DIR, fixtures, headOf() (+8 more)
+
+### Community 36 - "Community 36"
+Cohesion: 0.16
+Nodes (29): applyPageList(), hideLockOverlay(), isLockOverlayShown(), reserveFrameTopSpace(), resetMirroredUi(), resetMirrorState(), acceptControlRequest(), apiPost() (+21 more)
+
+### Community 37 - "Community 37"
+Cohesion: 0.08
+Nodes (18): allowedOrigins, app, cors, corsOptions, envOrigins, express, helmet, JWT_USER_HEADER (+10 more)
+
+### Community 38 - "Community 38"
+Cohesion: 0.11
+Nodes (15): apiFetch(), authHeader(), blockBlinkEls, dismissedHintIds, recordHintEvent(), wrongValueAlerted, allCharactersAtLimit(), isCharacterAtLimit() (+7 more)
+
+### Community 39 - "Community 39"
+Cohesion: 0.10
+Nodes (23): gettingStartedMain(), colorToRGBA(), css_vh(), css_vw(), CSSTransition(), ensureEditorFrames(), fitInRect(), getFit() (+15 more)
+
+### Community 40 - "Community 40"
+Cohesion: 0.10
+Nodes (23): fs, getCharacterScale(), loadLegacyMd5s(), loadLibrary(), MEDIA_JSON_PATH, path, PT_LOCALIZATION_PATH, ALL_BLOCK_TYPES (+15 more)
+
+### Community 42 - "Community 42"
+Cohesion: 0.14
+Nodes (24): identityMiddleware(), verifyStudentToken(), { createClient }, crypto, decodeJwtPayloadUnsafe(), getCachedStudentClaims(), getPresenceStatusFromClaims(), getSessionSecret() (+16 more)
+
+### Community 43 - "Community 43"
+Cohesion: 0.12
+Nodes (6): Grab, GRAB_BLOCK_TYPES, notify(), setVisible(), slotIndexOfHolder(), slotIndexOfItem()
+
+### Community 44 - "Community 44"
+Cohesion: 0.12
+Nodes (20): ALLOWED_EMOJIS, { createClient }, crypto, deliverActivityCallback(), express, processActivityDraft(), publicRouter, router (+12 more)
+
+### Community 45 - "Community 45"
+Cohesion: 0.15
+Nodes (18): automaticChecks, ensureAssignmentCaptures(), saveAssignmentCaptures(), manifest, mocks, canvas(), CAPTURE_RENDERER_VERSION, captureActor() (+10 more)
+
+### Community 47 - "Community 47"
+Cohesion: 0.17
+Nodes (17): authorize(), endpoint(), express, canonical(), captureManifest(), { createHash }, currentProjectVersion(), decodePNG() (+9 more)
+
+### Community 48 - "Community 48"
+Cohesion: 0.12
+Nodes (3): Page, doNext(), nextStep()
+
+### Community 49 - "Community 49"
+Cohesion: 0.12
+Nodes (3): isTouchTrigger(), Runtime, Thread
+
+### Community 51 - "Community 51"
+Cohesion: 0.11
+Nodes (4): ZERO_MANIFEST, base, mockCreate, generateHints()
+
+### Community 52 - "Community 52"
+Cohesion: 0.15
+Nodes (5): Undo, getDocumentHeight(), getDocumentWidth(), newDiv(), newHTML()
+
+### Community 53 - "Community 53"
+Cohesion: 0.12
 Nodes (3): SnapElement, SnapPaper, SnapShim
 
-### Community 45 - "LiveMirror"
-Cohesion: 0.16
-Nodes (13): applyHoverTarget(), applyStageState(), applyUiState(), buildMirrorPayload(), fakeTouchEvent(), _findHoverElement(), hideLockOverlay(), _lastSpriteIds (+5 more)
+### Community 54 - "Community 54"
+Cohesion: 0.10
+Nodes (11): BLOCK_CATEGORIES, { createClient }, crypto, express, PERIODS, router, api(), express (+3 more)
 
-### Community 48 - "index + gettingstarted"
+### Community 56 - "Community 56"
 Cohesion: 0.17
-Nodes (12): gettingStartedMain(), indexFirstTime(), indexGettingstarted(), indexGohome(), indexGoSettings(), indexInfo(), indexLoadOptions(), indexLoadStart() (+4 more)
+Nodes (13): canEditAssignment(), { createClient }, express, findOwnedTemplateProject(), getTurmaAndNivel(), HINT_EVENT_TYPES, router, isMissingColumnError() (+5 more)
 
-### Community 50 - "MyLessons"
-Cohesion: 0.23
-Nodes (7): ALL_NIVEIS, apiFetch(), authHeader(), MyLessons, reposition(), NIVEL_LABELS, nivelLabel()
+### Community 57 - "Community 57"
+Cohesion: 0.20
+Nodes (15): buildSystemPrompt(), describeLevelRules(), generateActivityPlan(), requestPlanFromLLM(), stripCodeFences(), COSTUME_VARIANTS, resolveLevelProfile(), validatePlan() (+7 more)
 
-### Community 52 - "editor + LiveWatch"
-Cohesion: 0.18
-Nodes (10): getOwnStudentId(), initLiveWatch(), editorApiFetch(), editorMain(), doNext(), finishBoot(), patchIOForAssignmentEdit(), redirectAdminToMissionEditOrBoot() (+2 more)
+### Community 59 - "Community 59"
+Cohesion: 0.12
+Nodes (9): call(), findRoute(), fs, HINT_EVENT_TYPES, mockDb, mockRes(), path, ROUTES_SRC (+1 more)
 
-### Community 53 - "StagePlacementGhost"
+### Community 60 - "Community 60"
 Cohesion: 0.25
 Nodes (13): getStagePlacements(), buildGhost(), ghostTransform(), isNearTarget(), liveSpritesOf(), matchStagePlacements(), reconcile(), removeAllGhosts() (+5 more)
 
-### Community 54 - "player + Page_player"
+### Community 61 - "Community 61"
+Cohesion: 0.17
+Nodes (15): ABOVE_LOCK_OVERLAY_Z_INDEX, applyHoverTarget(), applyStageState(), applyUiState(), buildMirrorPayload(), fakeTouchEvent(), _findHoverElement(), _lastSpriteIds (+7 more)
+
+### Community 62 - "Community 62"
+Cohesion: 0.18
+Nodes (11): getOwnStudentId(), initLiveWatch(), holdit(), editorApiFetch(), editorMain(), doNext(), finishBoot(), patchIOForAssignmentEdit() (+3 more)
+
+### Community 64 - "Community 64"
+Cohesion: 0.23
+Nodes (7): ALL_NIVEIS, apiFetch(), authHeader(), MyLessons, reposition(), NIVEL_LABELS, nivelLabel()
+
+### Community 66 - "Community 66"
+Cohesion: 0.17
+Nodes (11): { createClient }, express, getAuthorizedSessionProject(), isExpired(), router, serializeSession(), sessionExpiresAt(), getClassroomRoster() (+3 more)
+
+### Community 69 - "Community 69"
+Cohesion: 0.38
+Nodes (11): actorReady(), drawActorMenuItem(), drawActorThumb(), drawBumpChoice(), drawDropChoice(), drawGrabChoice(), drawIcon(), findActor() (+3 more)
+
+### Community 72 - "Community 72"
+Cohesion: 0.20
+Nodes (9): retry(), send(), completionLeaveGuard(), setCompletionPending(), onVisibilityChange(), PollScheduler, scheduleInstantRecompute(), scheduleNext() (+1 more)
+
+### Community 74 - "Community 74"
 Cohesion: 0.24
-Nodes (10): applyPagePlayerPatches(), applySpritePlayerPatches(), applyStagePlayerPatches(), applyScratchJrPlayerPatches(), EMOJIS, LABELS, playerMain(), _prefetchMedia() (+2 more)
+Nodes (12): backendProdFiles(), directlyRequiredSharedMjs(), fs, isCode(), isTest(), path, preloadedSharedFiles(), resolveFrom() (+4 more)
 
-### Community 56 - "hintExpected.test"
-Cohesion: 0.13
-Nodes (6): ALL_PROJECTS, CARETS, FIXTURE_DIR, fixtures, SYNTHETIC, TRIGGERS
+### Community 75 - "Community 75"
+Cohesion: 0.15
+Nodes (6): { createClient }, express, express, { createClient }, getSupabase(), trackUserSeen()
 
-### Community 57 - "OfficialCatalog"
+### Community 76 - "Community 76"
+Cohesion: 0.26
+Nodes (7): resolveAssignmentFields(), resolveBaseFields(), resolveHintsUpdatedAt(), isMissingColumnError(), persistStagePlacements(), readStagePlacements(), PLACEMENTS
+
+### Community 79 - "Community 79"
 Cohesion: 0.27
 Nodes (4): apiFetch(), authHeader(), OfficialCatalog, reposition()
 
-### Community 58 - "CostumeMenu + lib"
-Cohesion: 0.27
-Nodes (8): costumeOptions(), drawCostumeChoice(), drawPlaceholder(), imageCache, loadIO(), menuGrid(), drawThumbnail(), getDocumentHeight()
+### Community 81 - "Community 81"
+Cohesion: 0.23
+Nodes (9): buildMutationQuery(), buildSelectQuery(), countPages(), { createClient }, express, OWNER_TABLES, requireOwnerIdentity(), router (+1 more)
 
-### Community 60 - "DrawPath + Alert"
-Cohesion: 0.27
-Nodes (4): Alert, DrawPath, getStringSize(), writeText()
+### Community 82 - "Community 82"
+Cohesion: 0.18
+Nodes (5): fs, mockCreate, path, rubyScripts(), teacherProject()
 
-### Community 61 - "GenerateActivityModal"
-Cohesion: 0.29
+### Community 84 - "Community 84"
+Cohesion: 0.27
+Nodes (9): BASE_EVENTS(), findRoute(), fs, getDismissed(), mockDb, mockRes(), path, postHints() (+1 more)
+
+### Community 85 - "Community 85"
+Cohesion: 0.24
+Nodes (7): renderList(), authHeader(), cachedHints, getAuthorId(), HINT_WHEN_LABELS, hintWhenLabel(), isAllowedReturnUrl()
+
+### Community 86 - "Community 86"
+Cohesion: 0.33
 Nodes (7): apiFetch(), authHeader(), closeOverlay(), GenerateActivityModal, gotoEditor(), guessDefaultLevel(), MOCK_STUDENT_TOKENS
 
-### Community 66 - "AssignmentBadge + CenterModal"
-Cohesion: 0.22
-Nodes (6): render(), characterThumbSrc(), closeCenterModal(), isCenterModalOpen(), showCenterModal(), actorLabelFor()
+### Community 89 - "Community 89"
+Cohesion: 0.33
+Nodes (6): buildProject(), mockCreate, projectWithAllan(), projectWithoutRuby(), projectWithSetspeed(), twoSceneProject()
 
-### Community 70 - "publicProjectCaptures + publicProjectCaptures.test"
-Cohesion: 0.20
-Nodes (5): { CAPTURE_BUCKET }, { createClient }, express, express, routes
+### Community 94 - "Community 94"
+Cohesion: 0.33
+Nodes (5): actorOptions(), MAX_MENU_ACTORS, actor(), domById, onStage()
 
-### Community 76 - "PollScheduler"
-Cohesion: 0.28
-Nodes (3): PollScheduler, scheduleNext(), trackActivity()
+### Community 95 - "Community 95"
+Cohesion: 0.38
+Nodes (6): mocks, token(), _renderReactions(), onCooldown(), render(), saveLastReacted()
 
-### Community 81 - "stream"
+### Community 98 - "Community 98"
 Cohesion: 0.29
 Nodes (3): Readable, Transform, Writable
 
-### Community 82 - "hintInvariants.test"
-Cohesion: 0.29
-Nodes (3): FIXTURE_DIR, fixtures, KNOWN
-
-### Community 83 - "hintRegressions.test"
-Cohesion: 0.33
-Nodes (3): blockHint(), expectedHint(), intro
-
-### Community 85 - "AssignmentBadge"
-Cohesion: 0.53
-Nodes (4): retry(), send(), completionLeaveGuard(), setCompletionPending()
-
-### Community 87 - "ZoomGuard"
+### Community 101 - "Community 101"
 Cohesion: 0.60
 Nodes (4): installZoomGuard(), onKeydown(), onWheel(), ZOOM_KEYS
 
-### Community 88 - "decideHintAction.test"
-Cohesion: 0.50
-Nodes (3): decide(), detailedFor(), intro
-
 ## Knowledge Gaps
-- **52 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **50 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `gn()` connect `Lobby + Samples` to `Project + Undo`, `Path + SVG2Canvas`, `Events + ScriptsPane`, `Home + AssignmentNotice`, `PaintAction + Paint`, `Paint + IO`, `Record + MissionsMenu`, `SVG2Canvas + Camera`, `SVGTools + PaintAction`, `Path + PaintAction`, `IO + BlockSpecs`, `teacher`, `Transform + Path`, `ScratchAudio + lib`, `GalleryRestriction`, `Ghost + PaintAction`, `Layer + Path`, `Palette + BlockSpecs`, `Grid + lib`, `Rectangle + Palette`, `lib`, `SVGImage + Path`, `Paint`, `index + gettingstarted`, `MyLessons`, `OfficialCatalog`, `Paint + SVGTools`, `PaintUndo`, `Paint + Camera`, `Paint + Events`, `Paint + PaintAction`?**
-  _High betweenness centrality (0.203) - this node is a cross-community bridge._
-- **Should `Project + Undo` be split into smaller, more focused modules?**
-  _Cohesion score 0.05289450484866295 - nodes in this community are weakly interconnected._
-- **Why does `Project` connect `Project + Undo` to `Sprite + ScratchJr`, `Grid + lib`, `AssignmentAuthorBar + CaptureRenderer`, `AssignmentBadge + HintEngine`, `IO + BlockSpecs`, `player + Page_player`, `ScratchAudio + lib`, `GalleryRestriction`?**
-  _High betweenness centrality (0.057) - this node is a cross-community bridge._
-- **Should `Path + SVG2Canvas` be split into smaller, more focused modules?**
-  _Cohesion score 0.06918918918918919 - nodes in this community are weakly interconnected._
-- **Why does `WebInterface` connect `WebInterface` to `GalleryRestriction`?**
-  _High betweenness centrality (0.056) - this node is a cross-community bridge._
-- **Should `Scripts + Block` be split into smaller, more focused modules?**
-  _Cohesion score 0.05794556628621598 - nodes in this community are weakly interconnected._
-- **Should `Sprite + ScratchJr` be split into smaller, more focused modules?**
-  _Cohesion score 0.05970149253731343 - nodes in this community are weakly interconnected._
+- **Why does `gn()` connect `Community 15` to `Community 0`, `Community 2`, `Community 3`, `Community 4`, `Community 6`, `Community 7`, `Community 8`, `Community 9`, `Community 11`, `Community 12`, `Community 13`, `Community 14`, `Community 16`, `Community 20`, `Community 21`, `Community 22`, `Community 24`, `Community 25`, `Community 26`, `Community 28`, `Community 29`, `Community 30`, `Community 31`, `Community 34`, `Community 35`, `Community 38`, `Community 39`, `Community 41`, `Community 43`, `Community 46`, `Community 48`, `Community 50`, `Community 52`, `Community 58`, `Community 61`, `Community 64`, `Community 65`, `Community 67`, `Community 68`, `Community 69`, `Community 70`, `Community 71`, `Community 73`, `Community 79`, `Community 83`, `Community 87`, `Community 92`, `Community 94`, `Community 96`, `Community 97`, `Community 102`?**
+  _High betweenness centrality (0.265) - this node is a cross-community bridge._
+- **Should `Community 0` be split into smaller, more focused modules?**
+  _Cohesion score 0.0759493670886076 - nodes in this community are weakly interconnected._
+- **Why does `newHTML()` connect `Community 52` to `Community 0`, `Community 3`, `Community 6`, `Community 7`, `Community 9`, `Community 11`, `Community 14`, `Community 15`, `Community 20`, `Community 21`, `Community 22`, `Community 26`, `Community 27`, `Community 28`, `Community 31`, `Community 34`, `Community 35`, `Community 36`, `Community 38`, `Community 39`, `Community 46`, `Community 48`, `Community 55`, `Community 63`, `Community 64`, `Community 79`, `Community 83`, `Community 85`, `Community 86`, `Community 87`, `Community 96`, `Community 102`, `Community 103`?**
+  _High betweenness centrality (0.119) - this node is a cross-community bridge._
+- **Should `Community 1` be split into smaller, more focused modules?**
+  _Cohesion score 0.056692242114237 - nodes in this community are weakly interconnected._
+- **Why does `ScratchJr` connect `Community 11` to `Community 0`, `Community 6`, `Community 7`, `Community 9`, `Community 12`, `Community 20`, `Community 21`, `Community 22`, `Community 24`, `Community 36`, `Community 38`, `Community 41`, `Community 45`, `Community 55`, `Community 61`, `Community 67`, `Community 70`, `Community 71`, `Community 83`, `Community 85`, `Community 90`, `Community 91`, `Community 103`?**
+  _High betweenness centrality (0.066) - this node is a cross-community bridge._
+- **Should `Community 2` be split into smaller, more focused modules?**
+  _Cohesion score 0.0733099209833187 - nodes in this community are weakly interconnected._
+- **Should `Community 3` be split into smaller, more focused modules?**
+  _Cohesion score 0.051923076923076926 - nodes in this community are weakly interconnected._
