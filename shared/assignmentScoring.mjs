@@ -41,7 +41,7 @@
 /** Blocks that start a script (always tuple index 0 of a top-level script). */
 import {canonicalCharacterMd5, canonicalizeCountMap} from './characterIdentity.mjs';
 
-const TRIGGER_TYPES = new Set(['onflag', 'onmessage', 'onclick', 'ontouch']);
+const TRIGGER_TYPES = new Set(['onflag', 'onmessage', 'onclick', 'ontouch', 'ontouchwho']);
 
 /**
  * Editor UI artifacts, never real student-placed blocks. Must be excluded
@@ -301,10 +301,10 @@ export function computeProjectManifest (projectJson, options) {
                 const triggerType = Array.isArray(triggerTuple) ? triggerTuple[0] : undefined;
 
                 if (triggerType === 'onmessage') onmessageTriggerCount += 1;
-                else if (triggerType === 'onclick' || triggerType === 'ontouch') onclickOrTouchTriggerCount += 1;
+                else if (triggerType === 'onclick' || triggerType === 'ontouch' || triggerType === 'ontouchwho') onclickOrTouchTriggerCount += 1;
                 else if (triggerType === 'onflag') onflagTriggerCount += 1;
 
-                if (triggerType === 'onclick' || triggerType === 'ontouch') hasInteractiveTrigger = true;
+                if (triggerType === 'onclick' || triggerType === 'ontouch' || triggerType === 'ontouchwho') hasInteractiveTrigger = true;
                 if (triggerType === 'onflag') hasOnflagTrigger = true;
                 if (script.length > 1) hasNonTriggerContent = true;
 

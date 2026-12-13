@@ -28,9 +28,10 @@ let sendshapes = ['LetterSend_Orange', 'LetterSend_Red', 'LetterSend_Yellow', 'L
 
 let speeds = ['speed0', 'speed1', 'speed2'];
 
-// Bloco pegar/soltar (ver engine/Grab.js): menu de imagem ('m') - o valor
-// salvo é o que vem depois do '_' (BlockArg.closePictureMenu): 'pegar' | 'soltar'
-let grabshapes = ['Grab_pegar', 'Grab_soltar'];
+// Blocos PEGAR ('grab') e COLISÃO COM ('ontouchwho'): menu de ATORES da cena,
+// montado na hora de abrir (blocks/GrabMenu.js) - a lista da spec fica vazia.
+// SOLTAR ('drop') é um bloco próprio, sem menu (ver engine/Grab.js).
+let actorshapes = [];
 
 let costumes = []; // Options come from the owning actor's costumes.
 
@@ -193,9 +194,9 @@ export default class BlockSpecs {
 
 
     static setupPalettesDef () {
-        return [['onflag', 'onclick', 'ontouch', 'onmessage', 'message'],
+        return [['onflag', 'onclick', 'ontouch', 'ontouchwho', 'onmessage', 'message'],
             ['forward', 'back', 'up', 'down', 'right', 'left', 'hop', 'home'],
-            ['say', 'space', 'grow', 'shrink', 'same', 'space', 'hide', 'show', 'grab', 'space', 'setcostume'],
+            ['say', 'space', 'grow', 'shrink', 'same', 'space', 'hide', 'show', 'space', 'grab', 'drop', 'space', 'setcostume'],
             [],
             ['wait', 'stopmine', 'setspeed', 'repeat'],
             ['endstack', 'forever']];
@@ -228,6 +229,9 @@ export default class BlockSpecs {
                 BlockSpecs.yellowStart, null, null, BlockSpecs.yellowStartH, null, null, BlockSpecs.startS],
             'ontouch': ['ontouch', BlockSpecs.getImageFrom('assets/blockicons/Bump', 'svg'),
                 BlockSpecs.yellowStart, null, null, BlockSpecs.yellowStartH, null, null, BlockSpecs.startS],
+            // colisão com UM ator escolhido no menu (ver Prims.OnTouchWho)
+            'ontouchwho': ['ontouchwho', actorshapes, BlockSpecs.yellowStart, 'm', '',
+                BlockSpecs.yellowStartH, null, null, BlockSpecs.startS],
             'message': ['message', sendshapes, BlockSpecs.yellowCmd, 'm', 'Orange',
                 BlockSpecs.yellowCmdH, null, null, BlockSpecs.cmdS],
 
@@ -274,8 +278,10 @@ export default class BlockSpecs {
                 BlockSpecs.pinkCmd, null, null, BlockSpecs.pinkCmdH, null, null, BlockSpecs.cmdS],
             'setcostume': ['setcostume', costumes, BlockSpecs.pinkCmd, 'd', 0,
                 BlockSpecs.pinkCmdH, null, null, BlockSpecs.cmdS],
-            'grab': ['grab', grabshapes, BlockSpecs.pinkCmd, 'm', 'pegar',
+            'grab': ['grab', actorshapes, BlockSpecs.pinkCmd, 'm', 'pegar',
                 BlockSpecs.pinkCmdH, null, null, BlockSpecs.cmdS],
+            'drop': ['drop', BlockSpecs.getImageFrom('assets/blockicons/Grab_soltar', 'svg'),
+                BlockSpecs.pinkCmd, null, null, BlockSpecs.pinkCmdH, null, null, BlockSpecs.cmdS],
 
             'playsnd': ['playsnd', BlockSpecs.getImageFrom('assets/blockicons/Speaker', 'svg'),
                 BlockSpecs.limeCmd, 's', 'pop.mp3', BlockSpecs.limeCmdH, null, null, BlockSpecs.cmdS],
@@ -314,6 +320,9 @@ export default class BlockSpecs {
             'ontouch': Localization.localize('BLOCK_DESC_ON_BUMP', {
                 CHARACTER_NAME: spr.name ? spr.name.toUpperCase() : ''
             }),
+            'ontouchwho': Localization.localize('BLOCK_DESC_ON_BUMP_WHO', {
+                CHARACTER_NAME: spr.name ? spr.name.toUpperCase() : ''
+            }),
             'onmessage': Localization.localize('BLOCK_DESC_ON_MESSAGE', {
                 COLOR: Localization.localize('BLOCK_DESC_MESSAGE_COLOR_ORANGE')
             }),
@@ -339,6 +348,7 @@ export default class BlockSpecs {
             'same': Localization.localize('BLOCK_DESC_RESET_SIZE'),
             'setcostume': Localization.localize('BLOCK_DESC_SET_COSTUME'),
             'grab': Localization.localize((str == 'soltar') ? 'BLOCK_DESC_DROP' : 'BLOCK_DESC_GRAB'),
+            'drop': Localization.localize('BLOCK_DESC_DROP'),
             'playsnd': Localization.localize('BLOCK_DESC_PLAY_SOUND', {
                 SOUND_NAME: Localization.localize('BLOCK_DESC_PLAY_SOUND_POP')
             }),

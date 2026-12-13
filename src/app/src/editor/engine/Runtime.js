@@ -3,6 +3,12 @@ import Project from '../ui/Project.js';
 import Prims from './Prims.js';
 import Thread from './Thread.js';
 
+// 'ontouch' (colisão com qualquer um) e 'ontouchwho' (colisão com um ator
+// escolhido) são demônios: ficam esperando o toque, não são interrompidos.
+function isTouchTrigger (type) {
+    return (type == 'ontouch') || (type == 'ontouchwho');
+}
+
 export default class Runtime {
     constructor () {
         this.threadsRunning = [];
@@ -51,11 +57,12 @@ export default class Runtime {
             if (!t) {
                 continue;
             }
-            if (t.isRunning && (t.firstBlock.blocktype != 'ontouch')) {
+            var touchDemon = isTouchTrigger(t.firstBlock.blocktype);
+            if (t.isRunning && !touchDemon) {
                 inactive = false;
             }
-            if ((t.firstBlock.blocktype == 'ontouch') && (t.thisblock != null)
-                && (t.thisblock.blocktype != 'ontouch')) {
+            if (touchDemon && (t.thisblock != null)
+                && !isTouchTrigger(t.thisblock.blocktype)) {
                 inactive = false;
             }
         }
@@ -170,7 +177,7 @@ export default class Runtime {
         for (var i = 0; i < this.threadsRunning.length; i++) {
             if (this.threadsRunning[i].firstBlock == b) {
                 wasRunning = true;
-                if (b.blocktype != 'ontouch') { // on touch demons are special - they are not interruptable
+                if (!isTouchTrigger(b.blocktype)) { // on touch demons are special - they are not interruptable
                     if (this.threadsRunning[i].oldblock != null) {
                         this.threadsRunning[i].oldblock.unhighlight();
                     }

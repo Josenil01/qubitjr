@@ -1,6 +1,6 @@
 import {menuGrid, drawCostumeChoice} from './CostumeMenu.js';
 import BlockSpecs from './BlockSpecs.js';
-import {drawGrabMenuItem} from './GrabMenu.js';
+import {drawActorMenuItem, hasActorMenu} from './GrabMenu.js';
 import {scaleMultiplier, setProps, setCanvasSize, newHTML, isTablet,
     newDiv, getDocumentHeight, drawThumbnail, frame, globalx, globaly} from '../../utils/lib.js';
 
@@ -19,6 +19,7 @@ export default class Menu {
         var size = 50;
         var color = b.owner.blocktype == 'setspeed' ? 'orange' :
             (b.owner.blocktype == 'setcostume' || b.owner.blocktype == 'grab') ? 'purple' : 'yellow';
+        // colisão com: menu amarelo (cor dos blocos de início), igual ao de mensagens
         var list = JSON.parse(b.owner.arg.list);
         var num = b.owner.arg.numperrow;
         var p = b.parentNode;
@@ -47,7 +48,7 @@ export default class Menu {
                 'translate(' + (w / 2) + 'px, ' + (dh / 2) + 'px)'
         });
         mu.setAttribute('class', 'menustyle ' + color);
-        if ((b.owner.blocktype == 'setcostume') || (b.owner.blocktype == 'grab')) {
+        if ((b.owner.blocktype == 'setcostume') || hasActorMenu(b.owner.blocktype)) {
             mu.style.overflowY = 'auto';
         }
         mu.active = b;
@@ -59,8 +60,8 @@ export default class Menu {
 
     static addImageToDropDown (mu, c, block, fcn) {
         var isCostume = block.owner.blocktype == 'setcostume';
-        // pegar/soltar: os atores da cena viram miniaturas; soltar segue como ícone
-        var isActor = (block.owner.blocktype == 'grab') && (c.indexOf('Grab_') != 0);
+        // pegar / colisão com: as opções são atores da cena, desenhados em miniatura
+        var isActor = hasActorMenu(block.owner.blocktype);
         var img = (isCostume || isActor) ? null : BlockSpecs.getImageFrom('assets/blockicons/' + c, 'svg');
         var cs = newHTML('div', 'ddchoice', mu);
         var micon = newHTML('canvas', undefined, cs);
@@ -75,7 +76,7 @@ export default class Menu {
         if (isCostume) {
             drawCostumeChoice(micon, c, scaledIconSize / 64, block.owner.arg.costumeSprite);
         } else if (isActor) {
-            drawGrabMenuItem(micon, c);
+            drawActorMenuItem(micon, c);
         } else if (!img.complete) {
             img.onload = function () {
                 drawThumbnail(img, micon);

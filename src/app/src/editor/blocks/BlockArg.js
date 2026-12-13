@@ -1,5 +1,5 @@
 import {costumeOptions, drawCostumeChoice} from './CostumeMenu.js';
-import {grabOptions, grabValueFromChoice, drawGrabChoice} from './GrabMenu.js';
+import {actorOptions, drawGrabChoice, drawBumpChoice, hasActorMenu} from './GrabMenu.js';
 import ScratchJr from '../ScratchJr.js';
 import BlockSpecs from './BlockSpecs.js';
 import Menu from './Menu.js';
@@ -41,10 +41,12 @@ export default class BlockArg {
             this.argValue = block.spec[4];
             this.list = JSON.stringify(block.spec[1]);
             this.numperrow = 3;
-            if (block.blocktype == 'grab') {
-                // menu = atores da cena + soltar (montado ao abrir, ver GrabMenu.js)
+            if (hasActorMenu(block.blocktype)) {
+                // pegar / colisão com: menu = atores da cena (montado ao abrir,
+                // ver GrabMenu.js)
+                this.list = '[]';
                 this.icon = null;
-                this.div = this.addImageMenu(this.menuCloseGrab);
+                this.div = this.addImageMenu(this.menuCloseActor);
                 break;
             }
             this.icon = this.getIconFrom(block.spec[4], block.spec[1]);
@@ -101,7 +103,7 @@ export default class BlockArg {
             this.costumeSprite = spr;
             this.drawChoice(this.daddy.blockicon);
         }
-        if (this.daddy.blocktype == 'grab') {
+        if (hasActorMenu(this.daddy.blocktype)) {
             // o ator escolhido pode ter terminado de carregar depois do bloco
             this.drawChoice(this.daddy.blockicon);
         }
@@ -281,6 +283,10 @@ export default class BlockArg {
             drawGrabChoice(cnv, this.argValue, this.daddy.scale * window.devicePixelRatio);
             return cnv;
         }
+        if (this.daddy.blocktype == 'ontouchwho') {
+            drawBumpChoice(cnv, this.argValue, this.daddy.scale * window.devicePixelRatio);
+            return cnv;
+        }
         var ctx = cnv.getContext('2d');
         ctx.clearRect(0, 0, cnv.width, cnv.height);
         var icon = BlockSpecs.getImageFrom('assets/blockicons/' + this.icon, 'svg');
@@ -347,9 +353,10 @@ export default class BlockArg {
             this.list = JSON.stringify(costumeOptions(spr));
             if (!JSON.parse(this.list).length) return;
         }
-        if (this.daddy.blocktype == 'grab') {
+        if (hasActorMenu(this.daddy.blocktype)) {
             const spr = this.daddy.div.parentNode?.owner?.spr || ScratchJr.getSprite();
-            this.list = JSON.stringify(grabOptions(spr));
+            this.list = JSON.stringify(actorOptions(spr));
+            if (!JSON.parse(this.list).length) return; // ninguém mais na cena
         }
         Menu.openDropDown(this.daddy.div, fcn);
     }
@@ -457,10 +464,10 @@ export default class BlockArg {
         Menu.openMenu = undefined;
     }
 
-    menuCloseGrab (e, mu, b, c) {
+    menuCloseActor (e, mu, b, c) {
         e.preventDefault();
         var value = b.owner.arg.argValue;
-        b.owner.arg.argValue = grabValueFromChoice(c);
+        b.owner.arg.argValue = c;
         b.owner.arg.drawChoice(b.owner.blockicon);
         if (Menu.openMenu) {
             Menu.openMenu.parentNode.removeChild(Menu.openMenu);
@@ -473,7 +480,7 @@ export default class BlockArg {
                 who: spr.id
             };
             Undo.record(action);
-            ScratchJr.storyStart('BlockArg.prototype.menuCloseGrab');
+            ScratchJr.storyStart('BlockArg.prototype.menuCloseActor');
         }
         Menu.openMenu = undefined;
     }

@@ -69,7 +69,7 @@ import {computeDetailedManifest, scriptTokens, REPEAT_CLOSE} from '../detailedMa
 import {hasExpected} from '../hintAlignment.mjs';
 import {hintConditionHolds, nextProactiveHint, decideHintAction, expectedResultsFor} from '../../src/app/src/editor/ui/HintEngine.js';
 
-const TRIGGERS = new Set(['onflag', 'onclick', 'ontouch', 'onmessage']);
+const TRIGGERS = new Set(['onflag', 'onclick', 'ontouch', 'ontouchwho', 'onmessage']);
 const NON_TASK = new Set(['mission_intro', 'manual']);
 const DEFAULT_CHARACTER = 'HY-Ruby.svg';
 

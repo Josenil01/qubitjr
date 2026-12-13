@@ -22,6 +22,7 @@ export default class Prims {
         Prims.table.onmessage = Prims.Ignore;
         Prims.table.onclick = Prims.Ignore;
         Prims.table.ontouch = Prims.OnTouch;
+        Prims.table.ontouchwho = Prims.OnTouchWho;
         Prims.table.onchat = Prims.Ignore;
         Prims.table.repeat = Prims.Repeat;
         Prims.table.forward = Prims.Forward;
@@ -57,6 +58,7 @@ export default class Prims {
         Prims.table.say = Prims.Say;
         Prims.table.setcostume = Prims.SetCostume;
         Prims.table.grab = Prims.Grab;
+        Prims.table.drop = Prims.Drop;
     }
 
     static Done (strip) {
@@ -622,6 +624,29 @@ export default class Prims {
         }
         strip.waitTimer = tinterval * 2;
         strip.thisblock = strip.thisblock.next;
+    }
+
+    // Bloco SOLTAR ('drop'): larga o item que ESTE ator segura (regras em Grab.js)
+    static Drop (strip) {
+        var s = strip.spr;
+        Grab.drop(s, function (item) {
+            return item.touchingSprites([s]);
+        });
+        strip.waitTimer = tinterval * 2;
+        strip.thisblock = strip.thisblock.next;
+    }
+
+    // COLISÃO COM: igual ao OnTouch (demônio que espera o toque), mas só dispara
+    // quando o ator encosta no ator escolhido no menu (mesma cena, visível).
+    static OnTouchWho (strip) {
+        var s = strip.spr;
+        var target = findActor(strip.thisblock.getArgValue());
+        if (target && target.div && s.div && (target.div.parentNode == s.div.parentNode) &&
+            (s.touchingSprites().indexOf(target) > -1)) {
+            strip.stack.push(strip.firstBlock);
+            strip.thisblock = strip.thisblock.next;
+        }
+        strip.waitTimer = tinterval;
     }
 
     static OnTouch (strip) {

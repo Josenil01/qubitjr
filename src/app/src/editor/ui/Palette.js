@@ -14,6 +14,8 @@ import Rectangle from '../../geom/Rectangle.js';
 import DrawPath from '../../utils/DrawPath.js';
 import ScratchAudio from '../../utils/ScratchAudio.js';
 import Record from './Record.js';
+import Grab from '../engine/Grab.js';
+import Localization from '../../utils/Localization.js';
 import {useZeroBlockDefaults} from './GalleryRestriction.js';
 import {frame, gn, localx, newHTML, scaleMultiplier, isTablet, newDiv,
     setProps, globalx, localy, globaly, drawScaled, newCanvas,
@@ -92,6 +94,12 @@ export default class Palette {
         for (var i = 0; i < pal.childElementCount; i++) {
             var ths = pal.childNodes[i];
             if (!hitRect(ths, pt)) {
+                continue;
+            }
+            if (ths.grabDisabled && Palette.grabLimitReached()) {
+                // limite de pegar/soltar da cena atingido: bloco desabilitado
+                Palette.openPaletteBalloon(ths, Localization.localize('BLOCK_GRAB_LIMIT'));
+                timeoutid = setTimeout(Palette.closeHelpBalloon, 2000);
                 continue;
             }
             if (ScratchJr.shaking && (ScratchJr.shaking == ths)) {
@@ -392,6 +400,7 @@ export default class Palette {
                 dx += betweenblocks;
             }
         }
+        Palette.updateGrabLimit();
         dx += 30;
         if ((n == (BlockSpecs.categories.length - 1)) && (ScratchJr.stage.pages.length > 1)) {
             Palette.addPagesBlocks(dx);
@@ -412,6 +421,46 @@ export default class Palette {
             // paleta de Aparencia agora depende do ator (bloco setcostume so aparece
             // se o ator tiver visuais cadastrados) - precisa recalcular ao trocar de ator
             Palette.selectCategory(2);
+        }
+    }
+
+    // Blocos PEGAR + SOLTAR somados em todos os atores de uma cena
+    static grabBlocksInPage (page) {
+        page = page || (ScratchJr.stage && ScratchJr.stage.currentPage);
+        if (!page || !page.div) {
+            return 0;
+        }
+        var n = 0;
+        for (var i = 0; i < page.div.childElementCount; i++) {
+            var spr = page.div.childNodes[i].owner;
+            var sc = spr && spr.id && gn(spr.id + '_scripts');
+            if (sc && sc.owner && sc.owner.getBlocksType) {
+                n += sc.owner.getBlocksType(Grab.BLOCK_TYPES).length;
+            }
+        }
+        return n;
+    }
+
+    static grabLimitReached (page) {
+        return Palette.grabBlocksInPage(page) >= Grab.MAX_BLOCKS_PER_SCENE;
+    }
+
+    // Esmaece/reativa PEGAR e SOLTAR na paleta conforme o limite da cena
+    // (chamado ao montar a paleta e a cada mudança - Undo.update)
+    static updateGrabLimit () {
+        var pal = gn('palette');
+        if (!pal) {
+            return;
+        }
+        var full = Palette.grabLimitReached();
+        for (var i = 0; i < pal.childElementCount; i++) {
+            var b = pal.childNodes[i];
+            if (!b.owner || (Grab.BLOCK_TYPES.indexOf(b.owner.blocktype) < 0)) {
+                continue;
+            }
+            b.grabDisabled = full;
+            b.style.opacity = full ? 0.35 : '';
+            b.style.filter = full ? 'grayscale(1)' : '';
         }
     }
 

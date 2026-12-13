@@ -23,6 +23,10 @@
 ////////////////////////////////////////////////////////////
 
 const MAX_SLOTS = 4;
+// Máximo de blocos PEGAR + SOLTAR somados em uma cena (todos os atores);
+// no limite os dois blocos ficam desabilitados na paleta (Palette.updateGrabLimit).
+const MAX_BLOCKS_PER_SCENE = 4;
+const GRAB_BLOCK_TYPES = ['grab', 'drop'];
 
 let slots = [];
 let listener = null;
@@ -61,6 +65,14 @@ function notify () {
 export default class Grab {
     static get MAX_SLOTS () {
         return MAX_SLOTS;
+    }
+
+    static get MAX_BLOCKS_PER_SCENE () {
+        return MAX_BLOCKS_PER_SCENE;
+    }
+
+    static get BLOCK_TYPES () {
+        return GRAB_BLOCK_TYPES;
     }
 
     static set onChange (fcn) {

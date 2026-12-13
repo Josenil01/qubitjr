@@ -71,7 +71,7 @@ const SPEED_LABELS = ['lenta', 'normal', 'rápida'];
  * mecanismo próprio (messagesSent/messagesReceived + o hint
  * "message_not_received", ver hintsGeneration.js), não precisam de blockArgs.
  */
-const TRIGGER_TYPES = new Set(['onflag', 'onclick', 'ontouch', 'onmessage']);
+const TRIGGER_TYPES = new Set(['onflag', 'onclick', 'ontouch', 'ontouchwho', 'onmessage']);
 
 const NUMERIC_ARG_TYPES = new Set([
     'forward', 'back', 'up', 'down', 'left', 'right', 'hop',
@@ -214,6 +214,9 @@ function walkScriptForDetail (script, agg) {
             agg.blockSequence.push(`say["${arg}"]`);
         } else if (blockType === 'setspeed' && hasRealNumArg && numArg >= 0 && numArg < SPEED_LABELS.length) {
             agg.blockSequence.push(`setspeed[${SPEED_LABELS[numArg]}]`);
+        } else if (blockType === 'ontouchwho' && hasRealArg) {
+            // colisão com um ator escolhido no menu ('Sacola plástica 1' -> nome)
+            agg.blockSequence.push(`ontouchwho[${String(arg).replace(/\s+\d+$/, '')}]`);
         } else if (blockType === 'grab' && hasRealArg) {
             // pegar/soltar (src/app/src/editor/engine/Grab.js) - 'pegar' |
             // 'soltar' | id do ator escolhido no menu ('Sacola plástica 1' ->

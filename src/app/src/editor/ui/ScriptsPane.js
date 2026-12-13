@@ -3,6 +3,7 @@ import ScratchJr from '../ScratchJr.js';
 import Project from './Project.js';
 import Thumbs from './Thumbs.js';
 import Palette from './Palette.js';
+import Grab from '../engine/Grab.js';
 import Undo from './Undo.js';
 import Events from '../../utils/Events.js';
 import Scroll from './Scroll.js';
@@ -65,7 +66,7 @@ export default class ScriptsPane {
             return;
         }
         ScratchJr.runtime.addRunScript(ScratchJr.getSprite(), b);
-        ScratchJr.startCurrentPageStrips(['ontouch']);
+        ScratchJr.startCurrentPageStrips(['ontouch', 'ontouchwho']);
         ScratchJr.userStart = true;
     }
 
@@ -192,6 +193,25 @@ export default class ScriptsPane {
         case 'library':
             var thumb = Palette.getHittedThumb(el, gn('spritecc'));
             ScriptsPane.blockDropped(ScratchJr.getActiveScript(), el.startx, el.starty);
+            // copiar o script pra outro ator não pode passar do limite de
+            // pegar/soltar da cena (o script arrastado já voltou pro dono
+            // acima, então a contagem atual já o inclui)
+            var countGrab = function (strip) {
+                var n = 0;
+                for (var g = 0; g < strip.length; g++) {
+                    if (Grab.BLOCK_TYPES.indexOf(strip[g][0]) > -1) {
+                        n++;
+                    }
+                    if (Array.isArray(strip[g][4])) {
+                        n += countGrab(strip[g][4]); // dentro do repetir
+                    }
+                }
+                return n;
+            };
+            var grabInStrip = countGrab(Project.encodeStrip(el.owner));
+            if (grabInStrip && ((Palette.grabBlocksInPage(page) + grabInStrip) > Grab.MAX_BLOCKS_PER_SCENE)) {
+                thumb = null;
+            }
             if (thumb && (gn(thumb.owner).owner.type == gn(page.currentSpriteName).owner.type)) {
                 ScratchJr.storyStart('ScriptsPane.dropBlock:library');
                 ScratchAudio.sndFX('copy.wav');

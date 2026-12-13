@@ -401,6 +401,7 @@ export default class Undo {
     }
 
     static update () {
+        Palette.updateGrabLimit(); // limite de pegar/soltar por cena
         if (gn('id_undo')) {
             if (buffer.length == 1) {
                 Undo.tunOffButton(gn('id_undo'));

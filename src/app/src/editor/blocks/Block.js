@@ -180,7 +180,8 @@ export default class Block {
         var ctx = this.blockshape.getContext('2d');
         var x_img =0;
         var y_img = 0;
-        if (this.blocktype == 'onflag' || this.blocktype == 'ontouch' || this.blocktype == 'onclick' || this.blocktype == 'onmessage') {
+        if (this.blocktype == 'onflag' || this.blocktype == 'ontouch' || this.blocktype == 'ontouchwho' ||
+            this.blocktype == 'onclick' || this.blocktype == 'onmessage') {
             x_img = 9;
             y_img = 0;
         }

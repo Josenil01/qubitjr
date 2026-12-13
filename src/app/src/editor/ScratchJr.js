@@ -471,7 +471,7 @@ export default class ScratchJr {
 
     static startGreenFlagThreads () {
         ScratchJr.resetSprites();
-        ScratchJr.startCurrentPageStrips(['onflag', 'ontouch']);
+        ScratchJr.startCurrentPageStrips(['onflag', 'ontouch', 'ontouchwho']);
     }
 
     static startCurrentPageStrips (list) {

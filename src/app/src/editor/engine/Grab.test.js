@@ -9,6 +9,7 @@ const domById = {};
 vi.mock('../../utils/lib.js', () => ({gn: (id) => domById[id] || null}));
 vi.mock('../blocks/BlockSpecs.js', () => ({default: {}}));
 import Prims from './Prims.js';
+import {actorOptions, MAX_MENU_ACTORS} from '../blocks/GrabMenu.js';
 
 // Ator falso: o mínimo que Grab.js/Prims.Grab usam de um Sprite
 function actor (name, x, y, extra) {
@@ -353,5 +354,78 @@ describe('Bloco pegar com ator escolhido no menu', () => {
         expect(items[1].shown).toBe(true);
         expect(Grab.heldBy(holders[0])).toBe(items[0]);
         expect(Grab.heldCount()).toBe(3);
+    });
+});
+
+describe('SOLTAR próprio, colisão com ator e menus de ator', () => {
+    var page;
+    beforeEach(() => {
+        Grab.onChange = null;
+        Grab.clear();
+        Object.keys(domById).forEach((k) => delete domById[k]);
+        page = {sprites: '[]'};
+    });
+    function onStage (name, x, y, extra) {
+        const spr = actor(name, x, y, extra);
+        spr.id = name + ' 1';
+        spr.div = {style: {opacity: 1}, owner: spr, parentNode: {owner: page}};
+        spr.div.parentNode = page.divRef || (page.divRef = {owner: page});
+        domById[spr.id] = spr.div;
+        page.sprites = JSON.stringify(JSON.parse(page.sprites).concat([spr.id]));
+        return spr;
+    }
+    function strip (spr, value) {
+        return {spr: spr, stack: [], firstBlock: {id: 'first'}, thisblock: {getArgValue: () => value, next: {id: 'next'}}};
+    }
+
+    it('bloco SOLTAR (drop) larga o item do próprio ator', () => {
+        const boy = onStage('Menino', 100, 200);
+        const bag = onStage('Sacola', 400, 100);
+        Prims.Grab(strip(boy, 'Sacola 1'));
+        expect(bag.shown).toBe(false);
+        expect(Prims.table.drop).toBe(Prims.Drop);
+        Prims.Drop(strip(boy));
+        expect(bag.shown).toBe(true);
+        expect(Grab.heldCount()).toBe(0);
+    });
+
+    it('colisão com: só dispara encostando NO ator escolhido', () => {
+        const boy = onStage('Menino', 100, 200);
+        const bin = onStage('Lixeira', 140, 200);
+        const can = onStage('Lata', 120, 200);
+        expect(Prims.table.ontouchwho).toBe(Prims.OnTouchWho);
+        boy.touching = [can];
+        let st = strip(boy, 'Lixeira 1');
+        Prims.OnTouchWho(st);
+        expect(st.thisblock.id).toBeUndefined(); // não avançou
+        boy.touching = [can, bin];
+        Prims.OnTouchWho(st);
+        expect(st.thisblock.id).toBe('next');
+        expect(st.stack).toEqual([st.firstBlock]);
+    });
+
+    it('colisão sem ator escolhido não dispara', () => {
+        const boy = onStage('Menino', 100, 200);
+        boy.touching = [onStage('Lata', 120, 200)];
+        const st = strip(boy, '');
+        Prims.OnTouchWho(st);
+        expect(st.stack).toEqual([]);
+    });
+
+    it('menu de atores: ordem de inclusão, sem o próprio ator, no máximo 9', () => {
+        const me = onStage('Eu', 10, 10);
+        const names = [];
+        for (let i = 0; i < 11; i++) {
+            names.push(onStage('A' + i, 20, 20).id);
+        }
+        const opts = actorOptions(me);
+        expect(MAX_MENU_ACTORS).toBe(9);
+        expect(opts).toEqual(names.slice(0, 9));
+        expect(opts).not.toContain(me.id);
+    });
+
+    it('limite de blocos pegar/soltar por cena é 4', () => {
+        expect(Grab.MAX_BLOCKS_PER_SCENE).toBe(4);
+        expect(Grab.BLOCK_TYPES).toEqual(['grab', 'drop']);
     });
 });

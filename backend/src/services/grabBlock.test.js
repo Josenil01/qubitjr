@@ -72,4 +72,11 @@ describe('bloco grab (pegar/soltar) nas missões', () => {
         const req = computeProjectManifest(project([[fx.onflag(), fx.b('grab', 'Sacola plástica 2'), fx.b('grab', 'soltar')]]));
         expect(compareManifests(req, m).blocks.byType.grab.met).toBe(true);
     });
+
+    it('SOLTAR próprio (drop) e colisão com (ontouchwho) entram no manifesto', () => {
+        const m = computeProjectManifest(project([[fx.b('ontouchwho', 'Sacola plástica 1'), fx.b('grab', 'Sacola plástica 1'), fx.b('drop', 'null')]]));
+        expect(m.blocks.byType.drop).toBe(1);
+        expect(m.blocks.byType.ontouchwho).toBe(1);
+        expect(m.blocks.byTypeValue.grab).toEqual({ pegar: 1 });
+    });
 });
