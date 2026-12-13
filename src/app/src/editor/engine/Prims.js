@@ -616,6 +616,8 @@ export default class Prims {
                 return item.touchingSprites([s]).filter(function (o) {
                     return legacyItems.indexOf(o) < 0;
                 });
+            }, null, function (item) {
+                return item.touchingSprites().indexOf(s) > -1;
             });
         } else if (isActorChoice(value)) {
             var item = findActor(value);
@@ -637,11 +639,17 @@ export default class Prims {
         var s = strip.spr;
         var chosen = findActor(strip.thisblock.getArgValue());
         var items = pegarTargets(s.div && s.div.parentNode && s.div.parentNode.owner);
+        var notItem = function (o) {
+            return items.indexOf(o) < 0;
+        };
         Grab.drop(s, function (item) {
-            return item.touchingSprites([s]).filter(function (o) {
-                return items.indexOf(o) < 0;
-            });
-        }, chosen);
+            // deposita se o item caiu em cima de um ator-destino (lixeira) OU se
+            // quem soltou está encostado num (soltou "na frente da lixeira" -
+            // o item fica afastado, os dois não se tocam)
+            return item.touchingSprites([s]).filter(notItem).concat(s.touchingSprites().filter(notItem));
+        }, chosen, function (item) {
+            return item.touchingSprites().indexOf(s) > -1; // item encostou em quem soltou?
+        });
         strip.waitTimer = tinterval * 2;
         strip.thisblock = strip.thisblock.next;
     }

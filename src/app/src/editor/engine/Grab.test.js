@@ -431,6 +431,21 @@ describe('SOLTAR próprio, colisão com ator e menus de ator', () => {
         expect(Grab.itemsOf(boy)).toEqual([b]);
     });
 
+    it('soltar afasta o item até os dois não se tocarem (colisão por pixel)', () => {
+        const boy = onStage('Menino', 100, 200, );
+        const bag = onStage('Sacola', 400, 100);
+        Prims.Grab(strip(boy, 'Sacola 1'));
+        // colisão falsa: tocam enquanto a distância entre os centros < 50
+        bag.touchingSprites = function (exclude) {
+            const near = Math.abs(bag.xcoor - boy.xcoor) < 50;
+            return near && !(exclude || []).includes(boy) ? [boy] : [];
+        };
+        Prims.Drop(strip(boy));
+        expect(Math.abs(bag.xcoor - boy.xcoor)).toBeGreaterThanOrEqual(50);
+        expect(Math.abs(bag.xcoor - boy.xcoor)).toBeLessThan(65); // perto, com folga pequena
+        expect(bag.shown).toBe(true);
+    });
+
     it('colisão com: só dispara encostando NO ator escolhido', () => {
         const boy = onStage('Menino', 100, 200);
         const bin = onStage('Lixeira', 140, 200);

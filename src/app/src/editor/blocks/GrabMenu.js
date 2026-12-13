@@ -98,6 +98,27 @@ export function drawActorThumb (ctx, spr, x, y, w, h) {
     }
 }
 
+// Ao abrir um projeto os blocos são desenhados ANTES dos atores terminarem de
+// carregar (sem miniatura). Tenta de novo a cada 250ms (até ~15s) até o ator
+// existir com imagem, e redesenha o ícone.
+function redrawWhenActorReady (value, redraw) {
+    var s = findActor(value);
+    if (s && s.img) {
+        return;
+    }
+    var tries = 0;
+    var timer = setInterval(function () {
+        tries++;
+        var a = findActor(value);
+        if (a && a.img) {
+            clearInterval(timer);
+            redraw();
+        } else if (tries > 60) {
+            clearInterval(timer);
+        }
+    }, 250);
+}
+
 // Ícone do PEGAR: sem ator escolhido = ícone fixo; ator escolhido = mão +
 // miniatura do ator embaixo da mão
 export function drawGrabChoice (cnv, value, scale) {
@@ -110,6 +131,9 @@ export function drawGrabChoice (cnv, value, scale) {
     drawIcon(ctx, 'Grab_mao', scale, function () {
         // área de baixo do ícone (76x66): x 18..58, y 25..65
         drawActorThumb(ctx, findActor(value), 18 * scale, 25 * scale, 40 * scale, 40 * scale);
+    });
+    redrawWhenActorReady(value, function () {
+        drawGrabChoice(cnv, value, scale);
     });
 }
 
@@ -125,6 +149,9 @@ export function drawDropChoice (cnv, value, scale) {
     drawIcon(ctx, 'Drop_mao', scale, function () {
         drawActorThumb(ctx, findActor(value), 18 * scale, 27 * scale, 38 * scale, 38 * scale);
     });
+    redrawWhenActorReady(value, function () {
+        drawDropChoice(cnv, value, scale);
+    });
 }
 
 // Ícone da COLISÃO COM: sem ator = ícone de colisão; com ator = ícone de
@@ -139,6 +166,9 @@ export function drawBumpChoice (cnv, value, scale) {
     drawIcon(ctx, 'Bump', scale, function () {
         drawActorThumb(ctx, findActor(value), 44 * scale, 12 * scale, 40 * scale, 40 * scale);
     }, 0, 8, 0.7);
+    redrawWhenActorReady(value, function () {
+        drawBumpChoice(cnv, value, scale);
+    });
 }
 
 // Item do menu (canvas quadrado): miniatura do ator

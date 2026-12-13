@@ -189,18 +189,18 @@ export default class Grab {
     }
 
     // Onde o item reaparece: na frente do ator (lado pra onde ele olha -
-    // flip = virado pra esquerda, ver Prims.Back), ENCOSTADO nele (o centro do
-    // item fica na metade da frente do ator, então o item cobre a frente do
-    // ator e o que ele estiver tocando ali - ex.: a lixeira - e a colisão
-    // acontece), com a base do item na altura dos pés do ator. Preso dentro do palco (setPos dá a volta na
+    // flip = virado pra esquerda, ver Prims.Back), com a base do item na
+    // altura dos pés do ator. `offset` = distância horizontal entre os
+    // centros (padrão: a metade da frente do ator); `dir` = 1/-1 força o lado.
+    // Quem solta (drop) afasta o item até os dois não se tocarem. Preso dentro do palco (setPos dá a volta na
     // borda, ver Sprite.wrapChar, o que jogaria o item do outro lado).
-    static dropPoint (holder, item) {
-        var dir = holder.flip ? -1 : 1;
+    static dropPoint (holder, item, offset, dirOverride) {
+        var dir = dirOverride || (holder.flip ? -1 : 1);
         var hw = (holder.w || 0) * (holder.scale || 1) / 2;
         var hh = (holder.h || 0) * (holder.scale || 1) / 2;
         var iw = (item.w || 0) * (item.scale || 1) / 2;
         var ih = (item.h || 0) * (item.scale || 1) / 2;
-        var x = holder.xcoor + dir * hw * 0.5;
+        var x = holder.xcoor + dir * ((offset === undefined) ? hw * 0.5 : offset);
         var y = holder.ycoor + hh - ih;
         x = Math.max(iw, Math.min(480 - iw, x));
         y = Math.max(ih, Math.min(360 - ih, y));
@@ -219,7 +219,7 @@ export default class Grab {
     // sem contar o próprio holder (quem chama já tira os atores "pegáveis" da
     // lista - só ator-destino como a lixeira deposita). Devolve
     // {item, deposited} ou null se não tinha esse item.
-    static drop (holder, overlapsAt, chosen) {
+    static drop (holder, overlapsAt, chosen, touchesHolder) {
         var i = -1;
         if (chosen) {
             i = slotIndexOfItem(chosen);
@@ -238,14 +238,37 @@ export default class Grab {
         }
         var item = slots[i].item;
         slots[i] = null;
-        var pt = Grab.dropPoint(holder, item);
-        if (item.setPos) {
-            item.setPos(pt.x, pt.y);
-        } else {
-            item.xcoor = pt.x;
-            item.ycoor = pt.y;
-        }
+        var place = function (pt) {
+            if (item.setPos) {
+                item.setPos(pt.x, pt.y);
+            } else {
+                item.xcoor = pt.x;
+                item.ycoor = pt.y;
+            }
+        };
+        place(Grab.dropPoint(holder, item));
         item.shown = true;
+        if (touchesHolder) {
+            // os dois personagens não podem se tocar: afasta o item do ator,
+            // de 3 em 3 px, até a colisão (por pixel) sumir; tenta o lado da
+            // frente e, se não der (borda do palco), o lado oposto. Fica uma
+            // folga de 4px depois do último toque.
+            var hw = (holder.w || 0) * (holder.scale || 1) / 2;
+            var iw = (item.w || 0) * (item.scale || 1) / 2;
+            var front = holder.flip ? -1 : 1;
+            var apart = false;
+            var sides = [front, -front];
+            for (var s = 0; (s < sides.length) && !apart; s++) {
+                for (var d = hw * 0.5; d <= (hw + iw + 24); d += 3) {
+                    place(Grab.dropPoint(holder, item, d, sides[s]));
+                    if (!touchesHolder(item)) {
+                        place(Grab.dropPoint(holder, item, d + 4, sides[s]));
+                        apart = !touchesHolder(item);
+                        break;
+                    }
+                }
+            }
+        }
         var others = overlapsAt ? overlapsAt(item) : [];
         var deposited = false;
         for (var j = 0; j < others.length; j++) {
