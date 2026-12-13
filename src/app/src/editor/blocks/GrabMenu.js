@@ -1,5 +1,6 @@
 ////////////////////////////////////////////////////////////
-// Menus de ATOR dos blocos PEGAR ('grab') e COLISÃO COM ('ontouchwho').
+// Menus de ATOR dos blocos PEGAR ('grab'), SOLTAR ('drop') e COLISÃO COM
+// ('ontouchwho').
 //
 // PEGAR - valores do argumento:
 //  - id de um ator (ex.: 'Sacola plástica 1') = pegar ESSE ator: ele some do
@@ -7,10 +8,11 @@
 //  - 'pegar' = valor da paleta / projetos antigos: pega o ator que estiver
 //    tocando (comportamento original);
 //  - 'soltar' = projetos antigos (antes do bloco SOLTAR próprio, 'drop').
+// SOLTAR - valor = id do ator a soltar ('' / 'null' = o último que o ator pegou).
 // COLISÃO COM - valor = id do ator com quem esbarrar ('' = ninguém escolhido
 // ainda: o bloco não dispara).
 //
-// Os dois menus listam os outros atores da MESMA cena (não texto), na ordem
+// Os menus listam os outros atores da MESMA cena (não texto), na ordem
 // em que foram adicionados (Page.getSprites), no máximo MAX_MENU_ACTORS.
 // Limite de blocos pegar/soltar por cena: GrabLimit (engine/Grab.js).
 ////////////////////////////////////////////////////////////
@@ -111,6 +113,20 @@ export function drawGrabChoice (cnv, value, scale) {
     });
 }
 
+// Ícone do SOLTAR: sem ator escolhido = ícone fixo; com ator = mão aberta +
+// miniatura do ator embaixo da mão
+export function drawDropChoice (cnv, value, scale) {
+    var ctx = cnv.getContext('2d');
+    ctx.clearRect(0, 0, cnv.width, cnv.height);
+    if (!isActorChoice(value)) {
+        drawIcon(ctx, 'Grab_soltar', scale);
+        return;
+    }
+    drawIcon(ctx, 'Drop_mao', scale, function () {
+        drawActorThumb(ctx, findActor(value), 18 * scale, 27 * scale, 38 * scale, 38 * scale);
+    });
+}
+
 // Ícone da COLISÃO COM: sem ator = ícone de colisão; com ator = ícone de
 // colisão menor à esquerda + miniatura do ator à direita
 export function drawBumpChoice (cnv, value, scale) {
@@ -135,5 +151,31 @@ export function drawActorMenuItem (cnv, c) {
 
 // Blocos com menu de ator
 export function hasActorMenu (blocktype) {
-    return (blocktype == 'grab') || (blocktype == 'ontouchwho');
+    return (blocktype == 'grab') || (blocktype == 'drop') || (blocktype == 'ontouchwho');
+}
+
+// Atores que algum bloco PEGAR da cena escolhe no menu: são os "itens" - só
+// ator que NÃO está nessa lista (ex.: a lixeira) deposita o que for solto em
+// cima dele. Sem nenhum PEGAR com ator escolhido a lista é vazia (qualquer
+// ator deposita, como no PEGAR antigo "o que estiver tocando").
+export function pegarTargets (page) {
+    var res = [];
+    if (!page || !page.div) {
+        return res;
+    }
+    for (var i = 0; i < page.div.childElementCount; i++) {
+        var spr = page.div.childNodes[i].owner;
+        var sc = spr && spr.id && gn(spr.id + '_scripts');
+        if (!sc || !sc.owner || !sc.owner.getBlocksType) {
+            continue;
+        }
+        var bl = sc.owner.getBlocksType(['grab']);
+        for (var k = 0; k < bl.length; k++) {
+            var t = findActor(bl[k].getArgValue());
+            if (t && (res.indexOf(t) < 0)) {
+                res.push(t);
+            }
+        }
+    }
+    return res;
 }

@@ -28,9 +28,9 @@ let sendshapes = ['LetterSend_Orange', 'LetterSend_Red', 'LetterSend_Yellow', 'L
 
 let speeds = ['speed0', 'speed1', 'speed2'];
 
-// Blocos PEGAR ('grab') e COLISÃO COM ('ontouchwho'): menu de ATORES da cena,
+// Blocos PEGAR ('grab'), SOLTAR ('drop') e COLISÃO COM ('ontouchwho'): menu de ATORES da cena,
 // montado na hora de abrir (blocks/GrabMenu.js) - a lista da spec fica vazia.
-// SOLTAR ('drop') é um bloco próprio, sem menu (ver engine/Grab.js).
+// SOLTAR ('drop') é um bloco próprio, com o mesmo menu: escolhe qual item soltar.
 let actorshapes = [];
 
 let costumes = []; // Options come from the owning actor's costumes.
@@ -280,8 +280,8 @@ export default class BlockSpecs {
                 BlockSpecs.pinkCmdH, null, null, BlockSpecs.cmdS],
             'grab': ['grab', actorshapes, BlockSpecs.pinkCmd, 'm', 'pegar',
                 BlockSpecs.pinkCmdH, null, null, BlockSpecs.cmdS],
-            'drop': ['drop', BlockSpecs.getImageFrom('assets/blockicons/Grab_soltar', 'svg'),
-                BlockSpecs.pinkCmd, null, null, BlockSpecs.pinkCmdH, null, null, BlockSpecs.cmdS],
+            'drop': ['drop', actorshapes, BlockSpecs.pinkCmd, 'm', '',
+                BlockSpecs.pinkCmdH, null, null, BlockSpecs.cmdS],
 
             'playsnd': ['playsnd', BlockSpecs.getImageFrom('assets/blockicons/Speaker', 'svg'),
                 BlockSpecs.limeCmd, 's', 'pop.mp3', BlockSpecs.limeCmdH, null, null, BlockSpecs.cmdS],

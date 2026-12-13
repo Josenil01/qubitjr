@@ -60,15 +60,41 @@ describe('Grab (bloco pegar/soltar)', () => {
         expect(Grab.heldCount()).toBe(0);
     });
 
-    it('cada ator segura no máximo UM item', () => {
+    it('um ator pode segurar vários itens, até os 4 quadradinhos', () => {
         const boy = actor('menino', 100, 200);
+        const items = [1, 2, 3, 4, 5].map((n) => actor('item' + n, 120, 200));
+        expect(Grab.pick(boy, [items[0]])).toBe(items[0]);
+        expect(Grab.pick(boy, [items[1]])).toBe(items[1]);
+        expect(Grab.pick(boy, [items[2]])).toBe(items[2]);
+        expect(Grab.pick(boy, [items[3]])).toBe(items[3]);
+        expect(Grab.pick(boy, [items[4]])).toBe(null); // quadradinhos cheios
+        expect(Grab.heldCount()).toBe(4);
+        expect(Grab.itemsOf(boy)).toEqual(items.slice(0, 4));
+    });
+
+    it('soltar escolhe qual item; sem escolha solta o último que pegou', () => {
+        const boy = actor('menino', 100, 200);
+        const a = actor('a', 120, 200);
+        const b = actor('b', 120, 200);
+        Grab.pick(boy, [a]);
+        Grab.pick(boy, [b]);
+        const r1 = Grab.drop(boy, () => [], a);
+        expect(r1.item).toBe(a);
+        expect(a.shown).toBe(true);
+        expect(b.shown).toBe(false);
+        const r2 = Grab.drop(boy, () => []);
+        expect(r2.item).toBe(b);
+        expect(Grab.drop(boy, () => [])).toBe(null);
+    });
+
+    it('só solta item que o próprio ator segura', () => {
+        const boy = actor('menino', 100, 200);
+        const girl = actor('menina', 300, 200);
         const bag = actor('sacola', 120, 200);
-        const can = actor('lata', 90, 200);
         Grab.pick(boy, [bag]);
-        expect(Grab.pick(boy, [can])).toBe(null);
-        expect(can.shown).toBe(true);
-        expect(Grab.heldBy(boy)).toBe(bag);
-        expect(Grab.heldCount()).toBe(1);
+        expect(Grab.drop(girl, () => [], bag)).toBe(null);
+        expect(bag.shown).toBe(false);
+        expect(Grab.holderOf(bag)).toBe(boy);
     });
 
     it('item já seguro por alguém não pode ser pego por outro', () => {
@@ -387,6 +413,22 @@ describe('SOLTAR próprio, colisão com ator e menus de ator', () => {
         Prims.Drop(strip(boy));
         expect(bag.shown).toBe(true);
         expect(Grab.heldCount()).toBe(0);
+    });
+
+    it('SOLTAR com ator escolhido solta só aquele e ele fica visível mesmo sobre outro item', () => {
+        const boy = onStage('Menino', 100, 200);
+        const a = onStage('Qubit', 400, 100);
+        const b = onStage('Cachorro', 400, 100);
+        Prims.Grab(strip(boy, 'Qubit 1'));
+        Prims.Grab(strip(boy, 'Cachorro 1'));
+        expect(Grab.itemsOf(boy)).toEqual([a, b]);
+        // o Qubit solto cai em cima do Cachorro (também visível) - tudo no centro
+        boy.touching = [];
+        a.touching = [b];
+        Prims.Drop(strip(boy, 'Qubit 1'));
+        expect(a.shown).toBe(true);
+        expect(b.shown).toBe(false);
+        expect(Grab.itemsOf(boy)).toEqual([b]);
     });
 
     it('colisão com: só dispara encostando NO ator escolhido', () => {

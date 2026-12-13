@@ -1,5 +1,5 @@
 import {costumeOptions, drawCostumeChoice} from './CostumeMenu.js';
-import {actorOptions, drawGrabChoice, drawBumpChoice, hasActorMenu} from './GrabMenu.js';
+import {actorOptions, drawGrabChoice, drawDropChoice, drawBumpChoice, hasActorMenu} from './GrabMenu.js';
 import ScratchJr from '../ScratchJr.js';
 import BlockSpecs from './BlockSpecs.js';
 import Menu from './Menu.js';
@@ -281,6 +281,10 @@ export default class BlockArg {
         }
         if (this.daddy.blocktype == 'grab') {
             drawGrabChoice(cnv, this.argValue, this.daddy.scale * window.devicePixelRatio);
+            return cnv;
+        }
+        if (this.daddy.blocktype == 'drop') {
+            drawDropChoice(cnv, this.argValue, this.daddy.scale * window.devicePixelRatio);
             return cnv;
         }
         if (this.daddy.blocktype == 'ontouchwho') {

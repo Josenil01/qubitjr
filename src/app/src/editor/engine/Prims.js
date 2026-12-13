@@ -3,7 +3,7 @@ import ScratchAudio from '../../utils/ScratchAudio.js';
 import Grid from '../ui/Grid.js';
 import Vector from '../../geom/Vector.js';
 import Grab from './Grab.js';
-import {isActorChoice, findActor} from '../blocks/GrabMenu.js';
+import {isActorChoice, findActor, pegarTargets} from '../blocks/GrabMenu.js';
 import {gn} from '../../utils/lib.js';
 
 let tinterval = 1;
@@ -611,8 +611,11 @@ export default class Prims {
         var s = strip.spr;
         var value = strip.thisblock.getArgValue();
         if (value == 'soltar') {
+            var legacyItems = pegarTargets(s.div && s.div.parentNode && s.div.parentNode.owner);
             Grab.drop(s, function (item) {
-                return item.touchingSprites([s]);
+                return item.touchingSprites([s]).filter(function (o) {
+                    return legacyItems.indexOf(o) < 0;
+                });
             });
         } else if (isActorChoice(value)) {
             var item = findActor(value);
@@ -626,12 +629,19 @@ export default class Prims {
         strip.thisblock = strip.thisblock.next;
     }
 
-    // Bloco SOLTAR ('drop'): larga o item que ESTE ator segura (regras em Grab.js)
+    // Bloco SOLTAR ('drop'): larga um item que ESTE ator segura - o escolhido no
+    // menu, ou o último que pegou se nada foi escolhido (regras em Grab.js).
+    // Só deposita (some) se cair em cima de um ator que NÃO é item de nenhum
+    // PEGAR da cena (ex.: a lixeira) - ver GrabMenu.pegarTargets.
     static Drop (strip) {
         var s = strip.spr;
+        var chosen = findActor(strip.thisblock.getArgValue());
+        var items = pegarTargets(s.div && s.div.parentNode && s.div.parentNode.owner);
         Grab.drop(s, function (item) {
-            return item.touchingSprites([s]);
-        });
+            return item.touchingSprites([s]).filter(function (o) {
+                return items.indexOf(o) < 0;
+            });
+        }, chosen);
         strip.waitTimer = tinterval * 2;
         strip.thisblock = strip.thisblock.next;
     }

@@ -2,14 +2,16 @@
 // Bloco PEGAR / SOLTAR (opcode 'grab', argumento 'pegar' | 'soltar')
 //
 // Estado de "quem está segurando o quê" na cena em execução. Regras:
-//  - cada ator segura no máximo UM item;
+//  - um ator pode segurar VÁRIOS itens (todos dentro dos 4 quadradinhos);
 //  - um item já seguro por alguém não pode ser pego por outro;
 //  - um ator que está segurando algo não pode ser pego (evita corrente
 //    ator -> ator -> item);
 //  - no máximo MAX_SLOTS (4) itens seguros ao mesmo tempo na cena - são os
 //    "quadradinhos" do GrabHud.js;
-//  - soltar só larga o PRÓPRIO item. Se o item cair em cima de outro ator
-//    (ex.: a lixeira), ele some ("foi depositado"); senão fica no chão.
+//  - soltar só larga item que o PRÓPRIO ator segura - o bloco SOLTAR escolhe qual
+//    (sem escolha = o último que pegou). Se o item cair em cima de um ator que
+//    não é "pegável" (ex.: a lixeira), ele some ("foi depositado"); senão
+//    fica visível no chão.
 // Regra que bloqueia = o bloco não faz nada (sem erro pra criança).
 //
 // Item seguro fica escondido (shown=false, opacity 0) - assim ele também sai
@@ -99,9 +101,21 @@ export default class Grab {
         return n;
     }
 
+    // Primeiro item que o ator segura (ou null) - compatibilidade
     static heldBy (holder) {
         var i = slotIndexOfHolder(holder);
         return (i < 0) ? null : slots[i].item;
+    }
+
+    // Todos os itens que o ator segura, na ordem em que pegou
+    static itemsOf (holder) {
+        var res = [];
+        for (var i = 0; i < slots.length; i++) {
+            if (slots[i] && (slots[i].holder == holder)) {
+                res.push(slots[i].item);
+            }
+        }
+        return res;
     }
 
     static holderOf (item) {
@@ -154,7 +168,7 @@ export default class Grab {
     // PEGAR: candidates = atores que o holder está tocando (ver
     // Sprite.touchingSprites). Devolve o item pego ou null se nada mudou.
     static pick (holder, candidates) {
-        if (!holder || Grab.isHolding(holder) || Grab.isHeld(holder)) {
+        if (!holder || Grab.isHeld(holder)) {
             return null;
         }
         if (Grab.heldCount() >= MAX_SLOTS) {
@@ -199,11 +213,26 @@ export default class Grab {
         return {x: Math.round(x), y: Math.round(y)};
     }
 
-    // SOLTAR: só o próprio item de quem soltou. overlapsAt(item) devolve os
-    // atores que o item (já reposicionado e visível) está tocando, sem contar
-    // o próprio holder. Devolve {item, deposited} ou null se não tinha item.
-    static drop (holder, overlapsAt) {
-        var i = slotIndexOfHolder(holder);
+    // SOLTAR: só item que o próprio ator segura. `chosen` (opcional) = qual
+    // item soltar; sem ele solta o último que o ator pegou. overlapsAt(item)
+    // devolve os atores que o item (já reposicionado e visível) está tocando,
+    // sem contar o próprio holder (quem chama já tira os atores "pegáveis" da
+    // lista - só ator-destino como a lixeira deposita). Devolve
+    // {item, deposited} ou null se não tinha esse item.
+    static drop (holder, overlapsAt, chosen) {
+        var i = -1;
+        if (chosen) {
+            i = slotIndexOfItem(chosen);
+            if ((i > -1) && (slots[i].holder != holder)) {
+                i = -1;
+            }
+        } else {
+            for (var k = 0; k < slots.length; k++) {
+                if (slots[k] && (slots[k].holder == holder)) {
+                    i = k; // fica com o ÚLTIMO que o ator pegou
+                }
+            }
+        }
         if (i < 0) {
             return null;
         }

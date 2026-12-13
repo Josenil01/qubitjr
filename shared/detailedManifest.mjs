@@ -217,6 +217,9 @@ function walkScriptForDetail (script, agg) {
         } else if (blockType === 'ontouchwho' && hasRealArg) {
             // colisão com um ator escolhido no menu ('Sacola plástica 1' -> nome)
             agg.blockSequence.push(`ontouchwho[${String(arg).replace(/\s+\d+$/, '')}]`);
+        } else if (blockType === 'drop' && hasRealArg) {
+            // soltar um ator escolhido no menu ('Sacola plástica 1' -> nome)
+            agg.blockSequence.push(`drop[${String(arg).replace(/\s+\d+$/, '')}]`);
         } else if (blockType === 'grab' && hasRealArg) {
             // pegar/soltar (src/app/src/editor/engine/Grab.js) - 'pegar' |
             // 'soltar' | id do ator escolhido no menu ('Sacola plástica 1' ->
